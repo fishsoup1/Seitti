@@ -113,8 +113,10 @@ These are development directions, not release guarantees. The mixed-cleaning V2 
 | [fishsoup1](https://github.com/fishsoup1) | Project creator, maintainer and product direction |
 | **OpenAI (ChatGPT)** | AI development collaborator: architecture, research, design reviews and acceptance-test planning |
 | **DeepSeek** (via Doubao Work/CLI) | AI implementation collaborator: scoped code changes, bug fixes and regression tests |
+| **Google Gemini** | AI-assisted technical exploration and model collaboration |
+| **Moonshot AI (Kimi)** | AI-assisted implementation and development evaluation |
 
-AI-assisted development credit is recorded in [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md); these credits describe the use of AI tools, not official participation, ownership, affiliation or endorsement by OpenAI or DeepSeek.
+AI-assisted development credit is recorded in [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md); these credits describe the use of AI tools, not official participation, ownership, affiliation or endorsement by the AI model providers named here.
 
 ## Contributing
 
