@@ -53,6 +53,25 @@ Seitti 希望将这些环节集中在一个桌面工作台中。无论是可视�
 
 上述工作区已在 Alpha 源码中体现。部分高级功能与外部集成仍待开发、验收，详见[当前状态](#project-status)。
 
+## 功能对比
+
+Seitti 的关注点是本地开发与可审查的流程，其他产品定位各异。
+
+| 维度 | Seitti（[公开 Alpha](#project-status)） | Octoparse | Locoy（V9）/ 火车采集器（V9） | Thunderbit | Bright Data Scraper API（亮数据） |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 运行形态 | 本地 Windows 桌面 | 本地或云端 | 客户端本地运行（V9 手册） | 浏览器或云端模式 | 托管 API |
+| 任务配置 | 点选字段，按清单导入 Python | 点击设计，含工作流模板 | 网址/内容规则与发布模块 | 配置字段与子页抽取 | 按预制采集器 schema 输入网址/搜索词 |
+| AI 辅助 | AI 起草任务 | 10.2 AI Field Fixer：对话编辑字段 | 未核实（任务配置） | AI 推荐字段、自定义提示 | 未核实（该 API） |
+| 运行查看 | 运行状态与日志 | 本地运行实时查看结果 | 任务树与运行管理 | 应用内运行历史 | 异步快照进度 |
+| 流程与代码查看 | 流程编辑器、静态代码画布 | 工作流与动作图 | 分项编辑网址/内容/发布规则 | 未核实（流程/代码图） | 未核实（流程/代码图） |
+| 数据交付 | 本地结果、批次对比、导出 | CSV/Excel/数据库 | 文件/入库/Web 发布 | Google Sheets | CSV/NDJSON/webhook |
+
+Seitti 处于公开 Alpha，源码可查；导入项目不代表任意 Python 项目可运行，完整 Windows 端到端验收仍待完成。
+
+本表按已查阅官方文档所描述的工作模式整理，并非功能穷举；部分能力随版本或方案不同（火车采集器以 V9 手册为范围；Bright Data 仅针对 Scraper API，不代表整个产品体系）。规则分项编辑与代码画布不是一回事。“未核实”不代表不支持。Octoparse 的 AI Field Fixer 10.2 用于通过对话批量编辑字段、值和 XPath，并非任务生成功能。核对日期：2026-12-27。
+
+资料来源：Seitti — [项目目录说明](docs/PROJECT_LAYOUT.md)；Octoparse — [提取数据](https://helpcenter.octoparse.com/en/articles/6470972-extract-data)、[获取数据](https://helpcenter.octoparse.com/en/articles/6470925-lesson-5-get-your-data)、[AI Field Fixer 10.2](https://helpcenter.octoparse.com/en/articles/16780157-ai-field-fixer-edit-fields-with-natural-language-octoparse-10-2)、[任务说明](https://helpcenter.octoparse.com/en/articles/6470961-what-is-a-task-in-octoparse)；火车采集器 — [V9 手册](https://www.locoy.com/index/guide)；Thunderbit — [网页导入 Sheets 教程](https://thunderbit.com/blog/import-data-from-web-to-sheets)、[基础运行历史](https://thunderbit.com/blog/thunderbit-vs-nimble)；Bright Data — [Scraper API 常见问题](https://docs.brightdata.com/products/scrapers/scrapers-library/faqs)、[异步请求](https://docs.brightdata.com/api-reference/rest-api/scraper/asynchronous-requests)。
+
 <a name="architecture"></a>
 
 ## 技术架构

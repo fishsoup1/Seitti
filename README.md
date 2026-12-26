@@ -51,6 +51,25 @@ Seitti brings those stages into a single desktop workspace. It is designed for b
 
 These are areas represented in the Alpha source. Advanced integrations and some workflows are still under development; see [project status](#project-status).
 
+## Feature comparison
+
+Seitti focuses on local development and reviewable workflows; the other products serve different purposes.
+
+| Dimension | Seitti ([public Alpha](#project-status)) | Octoparse | Locoy (V9) / 火车采集器 (V9) | Thunderbit | Bright Data Scraper API |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Run mode | Local Windows desktop | Local or cloud | Local client (V9 manual) | Browser or cloud mode | Hosted API |
+| Task setup | Pick fields; manifest-based Python import | Click to design; workflow templates | URL/content rules and publishing modules | Configure fields and subpage extraction | URLs or search queries per prebuilt scraper schema |
+| AI assistance | AI drafts tasks | AI Field Fixer 10.2: conversational field edits | Not verified (task setup) | AI field suggestions; custom prompts | Not verified (this API) |
+| Run monitoring | Run status and logs | Watch collected results live on local runs | Task tree and run manager | In-app run history | Async snapshot progress |
+| Flow & code inspection | Flow editor; static code canvas | Workflow and action diagrams | Edit URL/content/publishing rules separately | Not verified (flow/code view) | Not verified (flow/code view) |
+| Data delivery | Local results; batch comparison; export | CSV, Excel, database | Files, database, web publishing | Google Sheets | CSV, NDJSON, webhook |
+
+Seitti is a public Alpha with inspectable source; importing a project does not mean arbitrary Python projects can run, and full Windows end-to-end acceptance is still pending.
+
+This comparison reflects working modes described in reviewed official docs; it is not an exhaustive feature list, and some capabilities vary by version or plan (Locoy is scoped to the V9 manual; Bright Data covers only Scraper API, not its whole product family). Rule editors (Locoy) and code canvases (Seitti) are different things. "Not verified" does not mean unsupported. Octoparse's AI Field Fixer 10.2 is for batch-editing fields, values, and XPath by chat, not whole-task generation. Checked 2026-12-27.
+
+Sources: Seitti — [project layout](docs/PROJECT_LAYOUT.md); Octoparse — [extract data](https://helpcenter.octoparse.com/en/articles/6470972-extract-data), [get your data](https://helpcenter.octoparse.com/en/articles/6470925-lesson-5-get-your-data), [AI Field Fixer 10.2](https://helpcenter.octoparse.com/en/articles/16780157-ai-field-fixer-edit-fields-with-natural-language-octoparse-10-2), [task overview](https://helpcenter.octoparse.com/en/articles/6470961-what-is-a-task-in-octoparse); Locoy — [V9 manual](https://www.locoy.com/index/guide); Thunderbit — [web-to-Sheets tutorial](https://thunderbit.com/blog/import-data-from-web-to-sheets), [basic run history](https://thunderbit.com/blog/thunderbit-vs-nimble); Bright Data — [Scraper API FAQ](https://docs.brightdata.com/products/scrapers/scrapers-library/faqs), [async requests](https://docs.brightdata.com/api-reference/rest-api/scraper/asynchronous-requests).
+
 ## Architecture
 
 ```mermaid
