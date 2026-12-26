@@ -12,8 +12,8 @@ desktop = ["model-client","dep:webview2-com","dep:wry","dep:windows","dep:tauri"
 custom-protocol = ["tauri?/custom-protocol"]
 
 [dependencies]
-opensilk-phase4 = { path = "phase4/rust" }
-opensilk-runtime-environments = { path = "runtime-environments" }
+opensilk-phase4 = { path = "engines/local-parallel/rust" }
+opensilk-runtime-environments = { path = "crates/runtime-environments" }
 genai = { version = "=0.7.7", default-features = false, features = ["native-tls"], optional = true }
 reqwest = { version = "=0.13.2", default-features = false, optional = true }
 zeroize = { version = "1", optional = true }
@@ -58,4 +58,4 @@ keyring = { version = "=3.6.3", default-features = false, features = ["windows-n
 windows-sys = { version = "=0.61.2", features = ["Win32_Foundation", "Win32_Security", "Win32_Security_Credentials", "Win32_Security_Cryptography", "Win32_System_Memory", "Win32_System_JobObjects", "Win32_System_Threading", "Win32_Security_Cryptography_Catalog", "Win32_Security_Cryptography_Sip", "Win32_Security_WinTrust", "Win32_Storage_FileSystem", "Win32_System_Com", "Win32_System_Registry", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
 webview2-com = { version = "=0.39.1", optional=true }
 windows = { version = "=0.62.2", optional=true, features = ["Win32_Foundation","Win32_Security","Win32_Devices_Display","Win32_Graphics_Gdi","Win32_System_Com","Win32_System_Wmi","Win32_System_Variant","Win32_System_Ole","Win32_System_Rpc","Win32_System_Registry","Win32_System_Power","Win32_System_SystemServices","Win32_UI_WindowsAndMessaging","Win32_UI_Shell","Win32_UI_Controls","Win32_System_LibraryLoader","Win32_UI_Input_KeyboardAndMouse","Win32_UI_HiDpi","Win32_System_Threading","Win32_UI_Accessibility"] }
-product_import_native = { path = "code-task-pilot-v1/product_import_native", optional = true }
+product_import_native = { path = "crates/code-task-import", optional = true }

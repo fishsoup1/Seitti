@@ -88,7 +88,7 @@ cargo build --release --locked --bin opensilk
 .\target\release\opensilk.exe
 ```
 
-出于兼容性考虑，内部可执行文件仍命名为 `opensilk.exe`。当前是源码预览，不是安装包。可选运行时依赖独立管理，详见[运行时依赖](phase3/python/requirements-runtime.txt)。
+出于兼容性考虑，内部可执行文件仍命名为 `opensilk.exe`。当前是源码预览，不是安装包。可选运行时依赖独立管理，详见[运行时依赖](engines/playwright/python/requirements-runtime.txt)。
 
 <a name="project-status"></a>
 

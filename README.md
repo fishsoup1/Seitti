@@ -82,7 +82,7 @@ cargo build --release --locked --bin opensilk
 .\target\release\opensilk.exe
 ```
 
-The binary retains the internal name `opensilk.exe` for compatibility. This is a source preview, not a packaged installer. Optional runtime dependencies are managed separately; see [runtime dependencies](phase3/python/requirements-runtime.txt).
+The binary retains the internal name `opensilk.exe` for compatibility. This is a source preview, not a packaged installer. Optional runtime dependencies are managed separately; see [runtime dependencies](engines/playwright/python/requirements-runtime.txt).
 
 ## Project status
 

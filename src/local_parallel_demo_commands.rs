@@ -24,7 +24,7 @@ impl LocalParallelDemoState {
 fn resolve_project_root() -> PathBuf {
     let manifest_root = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
     if manifest_root
-        .join("phase3")
+        .join("engines").join("playwright")
         .join("python")
         .join("worker_entry.py")
         .is_file()
@@ -34,7 +34,7 @@ fn resolve_project_root() -> PathBuf {
     if let Ok(exe) = std::env::current_exe() {
         for ancestor in exe.ancestors().skip(1).take(4) {
             if ancestor
-                .join("phase3")
+                .join("engines").join("playwright")
                 .join("python")
                 .join("worker_entry.py")
                 .is_file()
@@ -45,7 +45,7 @@ fn resolve_project_root() -> PathBuf {
     }
     if let Ok(cwd) = std::env::current_dir() {
         if cwd
-            .join("phase3")
+            .join("engines").join("playwright")
             .join("python")
             .join("worker_entry.py")
             .is_file()

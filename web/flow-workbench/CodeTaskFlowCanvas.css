@@ -1,5 +1,5 @@
 /* Shared scoped canvas layout and theme aliases for the OpenSilk code-flow canvas.
-   Single source for web/flow-workbench/CodeTaskFlow.tsx and the P1 standalone demo (phase1-ui/canvas.css).
+   Single source for web/flow-workbench/CodeTaskFlow.tsx and the P1 standalone demo (modules/code-canvas/renderer/canvas.css).
    Aliases resolve from web/theme-colors.css; system color fallbacks keep token-less fixtures legible. */
 @layer features {
   .os-cc-demo-body {

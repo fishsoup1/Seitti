@@ -4,7 +4,7 @@ use crate::error::{PhaseError, PhaseResult};
 use crate::memory_policy::MemorySample;
 
 #[allow(dead_code)]
-#[path = "../../../src/memory_guard.rs"]
+#[path = "../../../../src/memory_guard.rs"]
 mod host_memory_guard;
 
 pub const WINDOWS_MEMORY_SOURCE: &str = "windows_global_memory_status_ex";

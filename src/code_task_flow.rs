@@ -39,15 +39,15 @@ const WINDOWS_CREATE_NO_WINDOW: u32 = 0x0800_0000;
 static NEXT_PARSE_WORKSPACE: AtomicU64 = AtomicU64::new(0);
 
 const SEMANTIC_IR_PY: &str =
-    include_str!("../code-flow-canvas-poc/phase0/semantic_ir.py");
+    include_str!("../modules/code-canvas/analysis/semantic_ir.py");
 const DETAIL_IR_PY: &str =
-    include_str!("../code-flow-canvas-poc/phase0-detail/detail_ir.py");
+    include_str!("../modules/code-canvas/detail/detail_ir.py");
 const PLAYWRIGHT_IR_PY: &str =
-    include_str!("../code-flow-canvas-poc/phase0/playwright_ir.py");
+    include_str!("../modules/code-canvas/analysis/playwright_ir.py");
 const DRISSION_IR_PY: &str =
-    include_str!("../code-flow-canvas-poc/phase0/drission_ir.py");
+    include_str!("../modules/code-canvas/analysis/drission_ir.py");
 const ANNOTATION_OUTLINE_PY: &str =
-    include_str!("../code-flow-canvas-poc/phase0/annotation_outline.py");
+    include_str!("../modules/code-canvas/analysis/annotation_outline.py");
 
 /// Host-owned adapter script. It reads managed Python text from stdin only,
 /// loads the two accepted static analyzers from the fixed host argv paths and

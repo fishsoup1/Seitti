@@ -6,13 +6,13 @@ Seitti is a Rust/Tauri desktop application with a React/TypeScript workbench and
 | --- | --- |
 | [src/](../src/) | Rust desktop application, native commands, runtime orchestration and storage |
 | [web/](../web/) | React/TypeScript workbench, styles and interaction |
-| [runtime-environments/](../runtime-environments/) | Runtime environment Rust package and related contracts |
-| [phase1/](../phase1/) | Local HTTP data ledger, shared contracts and its Python counterpart |
-| [phase2/](../phase2/) | Scrapy worker/control-plane package, Python and contracts |
-| [phase3/](../phase3/) | Playwright worker/control-plane package, Python runtime and contracts |
-| [phase4/](../phase4/) | Controlled local parallel runtime package |
-| [code-flow-canvas-poc/](../code-flow-canvas-poc/) | Code-flow semantic analysis and canvas foundations used by the current build |
-| [code-task-pilot-v1/product_import_native/](../code-task-pilot-v1/product_import_native/) | Native code-task import package |
+| [crates/runtime-environments/](../crates/runtime-environments/) | Runtime environment Rust package and related contracts |
+| [engines/http-ledger/](../engines/http-ledger/) | Local HTTP data ledger, shared contracts and its Python counterpart |
+| [engines/scrapy/](../engines/scrapy/) | Scrapy worker/control-plane package, Python and contracts |
+| [engines/playwright/](../engines/playwright/) | Playwright worker/control-plane package, Python runtime and contracts |
+| [engines/local-parallel/](../engines/local-parallel/) | Controlled local parallel runtime package |
+| [modules/code-canvas/](../modules/code-canvas/) | Code-flow semantic analysis and canvas foundations used by the current build |
+| [crates/code-task-import/](../crates/code-task-import/) | Native code-task import package |
 | [tests/](../tests/) | Public regression tests |
 | [examples/](../examples/) | Public examples |
 | [scripts/](../scripts/) | Frontend build and local quality gates |

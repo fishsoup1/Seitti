@@ -129,7 +129,7 @@ struct InjectMemoryArgs {
 }
 
 fn default_project_root() -> PathBuf {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("..").join("..")
+    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("..").join("..").join("..")
 }
 
 fn resolve_root(path: Option<PathBuf>, fallback: PathBuf) -> PhaseResult<PathBuf> {

@@ -111,13 +111,13 @@
 
 | Component | Source | Version | License | Scope |
 |---|---|---|---|---|
-| `opensilk-phase4` | Local first-party crate | 0.1.0 | Apache-2.0 | phase4/rust |
-| `opensilk-runtime-environments` | Local first-party crate | 0.1.0 | Apache-2.0 | runtime-environments |
-| `product_import_native` | Local first-party crate | 0.1.0 | Apache-2.0 | code-task-pilot-v1/product_import_native |
+| `opensilk-phase4` | Local first-party crate | 0.1.0 | Apache-2.0 | engines/local-parallel/rust |
+| `opensilk-runtime-environments` | Local first-party crate | 0.1.0 | Apache-2.0 | crates/runtime-environments |
+| `product_import_native` | Local first-party crate | 0.1.0 | Apache-2.0 | crates/code-task-import |
 | `ring` | https://crates.io/crates/ring | 0.17.14 | Apache-2.0 AND ISC | Upstream LICENSE, LICENSE-BoringSSL and LICENSE-other-bits apply |
 | `sqlx` | https://crates.io/crates/sqlx | 0.8.6 | MIT OR Apache-2.0 | Dependency |
 | `wry` | https://crates.io/crates/wry | 0.57.3 | Apache-2.0 OR MIT | Dependency |
 | `template-logos` | No third-party logo assets included | Public Alpha | Not applicable | Notice only; neutral fallback |
 
 The external reverse-skill pack and persona prompts are not included in this public source snapshot. Existing locally installed user skills are not deleted. This source inventory is separate from binary distribution review.
-| Cytoscape.js | https://github.com/cytoscape/cytoscape.js | 3.33.1 | MIT | Unmodified vendored browser library at code-flow-canvas-poc/phase1-ui/vendor; preserve cytoscape-LICENSE.txt. |
+| Cytoscape.js | https://github.com/cytoscape/cytoscape.js | 3.33.1 | MIT | Unmodified vendored browser library at modules/code-canvas/renderer/vendor; preserve cytoscape-LICENSE.txt. |

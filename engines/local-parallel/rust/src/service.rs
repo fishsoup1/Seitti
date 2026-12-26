@@ -57,8 +57,8 @@ impl RuntimePaths {
         };
         Self {
             python_exe,
-            browser_worker_script: root.join("phase3").join("python").join("worker_entry.py"),
-            http_worker_script: root.join("phase2").join("python").join("worker_entry.py"),
+            browser_worker_script: root.join("engines").join("playwright").join("python").join("worker_entry.py"),
+            http_worker_script: root.join("engines").join("scrapy").join("python").join("worker_entry.py"),
         }
     }
 

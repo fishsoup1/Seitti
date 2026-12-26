@@ -109,9 +109,9 @@ let canvasMountPromise: Promise<CanvasMount | null> | null = null
 function loadCanvasMount(): Promise<CanvasMount | null> {
   if (!canvasMountPromise) {
     canvasMountPromise = Promise.all([
-      import('../../code-flow-canvas-poc/phase1-ui/vendor/cytoscape.min.js'),
+      import('../../modules/code-canvas/renderer/vendor/cytoscape.min.js'),
       // @ts-expect-error P1 canvas is a plain browser script without module exports; loaded for side effects only.
-      import('../../code-flow-canvas-poc/phase1-ui/canvas.js'),
+      import('../../modules/code-canvas/renderer/canvas.js'),
     ])
       .then(() => {
         const mount = window.OpenSilkCodeCanvas?.mount

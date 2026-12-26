@@ -137,7 +137,7 @@ fn collect_python_paths(roots: &[PathBuf]) -> Vec<PathBuf> {
         let mut cur: Option<&Path> = Some(start);
         for _ in 0..6 {
             let Some(dir) = cur else { break };
-            push(dir.join("phase3").join("python"));
+            push(dir.join("engines").join("playwright").join("python"));
             push(dir.join(".pydeps"));
             cur = dir.parent();
         }

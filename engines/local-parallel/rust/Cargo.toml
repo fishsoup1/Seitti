@@ -14,9 +14,9 @@ name = "opensilk-phase4-harness"
 path = "src/bin/opensilk-phase4-harness.rs"
 
 [dependencies]
-opensilk-phase2 = { path = "../../phase2/rust" }
-opensilk-phase3 = { path = "../../phase3/rust" }
-opensilk-runtime-environments = { path = "../../runtime-environments" }
+opensilk-phase2 = { path = "../../scrapy/rust" }
+opensilk-phase3 = { path = "../../playwright/rust" }
+opensilk-runtime-environments = { path = "../../../crates/runtime-environments" }
 rusqlite = { version = "=0.32.1", features = ["bundled"] }
 serde = { version = "=1.0.228", features = ["derive"] }
 serde_json = "=1.0.150"

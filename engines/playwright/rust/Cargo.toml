@@ -14,7 +14,7 @@ name = "opensilk-phase3-adapter"
 path = "src/bin/opensilk_phase3_adapter.rs"
 
 [dependencies]
-opensilk-phase2 = { path = "../../phase2/rust" }
+opensilk-phase2 = { path = "../../scrapy/rust" }
 rusqlite = { version = "=0.32.1", features = ["bundled"] }
 serde = { version = "=1.0.228", features = ["derive"] }
 serde_json = "=1.0.150"
