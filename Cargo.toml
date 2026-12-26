@@ -3,6 +3,7 @@ name = "opensilk"
 version = "0.3.0"
 edition = "2024"
 publish = false
+license-file = "LICENSE"
 description = "OpenSilk local visual & deterministic web scraping workbench"
 
 [features]

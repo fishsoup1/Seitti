@@ -26,7 +26,7 @@ Include focused regression tests for changed behavior; differentiate source chec
 
 ## Licensing and attribution
 
-Contributions to original Seitti code are under [Apache-2.0](LICENSE). Verify the [third-party dependency inventory](docs/OSS_LICENSES.md) before adding dependencies, preserve notices, and do not copy code or assets without suitable permission.
+New contributions to original Seitti materials are offered under [MITNC-1.0](LICENSE) when the contributor owns or is authorized to license them. Contributions previously licensed under [Apache-2.0](LICENSE-APACHE-2.0) retain that license; third-party code keeps its original terms. Verify the [third-party dependency inventory](docs/OSS_LICENSES.md) before adding dependencies, preserve notices, and do not copy code or assets without suitable permission.
 
 Describe material AI-assisted work honestly. See [Acknowledgements](ACKNOWLEDGEMENTS.md).
 

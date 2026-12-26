@@ -4,7 +4,7 @@
 
 <h1 align="center">Seitti</h1>
 <p align="center"><strong>From web pages to inspectable data workflows.</strong></p>
-<p align="center">A local-first, open-source workbench for visual web scraping, browser automation, and AI-assisted development. Built with Rust and Tauri.</p>
+<p align="center">A local-first, source-available workbench for visual web scraping, browser automation, and AI-assisted development. Built with Rust and Tauri.</p>
 
 <p align="center">
   <strong>AI and developer tools</strong>: <a href="https://github.com/topics/codex">codex</a> · <a href="https://github.com/topics/antigravity">antigravity</a> · <a href="https://github.com/topics/deepseek">deepseek</a> · <a href="https://github.com/topics/ai-agents">ai-agents</a> · <a href="https://github.com/topics/ai-coding">ai-coding</a> · <a href="https://github.com/topics/developer-tools">developer-tools</a><br>
@@ -17,7 +17,7 @@
   <img src="https://img.shields.io/badge/Rust-core-CE422B?style=flat-square&logo=rust" alt="Rust">
   <img src="https://img.shields.io/badge/Tauri-2-24C8DB?style=flat-square&logo=tauri" alt="Tauri 2">
   <img src="https://img.shields.io/badge/platform-Windows%20x64-3979D1?style=flat-square" alt="Windows x64">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-64748B?style=flat-square" alt="Apache 2.0"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MITNC--1.0-B45309?style=flat-square" alt="MITNC-1.0"></a>
 </p>
 
 <p align="center">
@@ -129,7 +129,7 @@ Feedback, reproducible bug reports, documentation improvements, and pull request
 
 ## License
 
-Seitti's original contributions are licensed under [Apache-2.0](LICENSE). Third-party dependencies retain their respective licenses; see [NOTICE](NOTICE) and [OSS licenses](docs/OSS_LICENSES.md).
+Seitti's original materials, to the extent the maintainer holds the right to relicense them, are distributed under [MIT + NO CLAUDE 1.0 (MITNC-1.0)](LICENSE) from this license change. This is a source-available license, not an OSI-approved open-source license. Previously published Apache-2.0 versions retain their [Apache-2.0 license](LICENSE-APACHE-2.0). Third-party materials and notices remain under their respective licenses; see [NOTICE](NOTICE) and [OSS licenses](docs/OSS_LICENSES.md). The license does not withdraw any rights already granted under earlier releases.
 
 See [Acknowledgements](ACKNOWLEDGEMENTS.md) for AI-assisted development and design collaboration.
 

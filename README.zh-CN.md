@@ -4,7 +4,7 @@
 
 <h1 align="center">Seitti</h1>
 <p align="center"><strong>从网页到清晰可查的采集工作流。</strong></p>
-<p align="center">基于 Rust 与 Tauri 构建的本地优先开源工作台，集可视化网页采集、浏览器自动化与 AI 辅助开发于一体。</p>
+<p align="center">基于 Rust 与 Tauri 构建的本地优先、源码可用的工作台，集可视化网页采集、浏览器自动化与 AI 辅助开发于一体。</p>
 
 <p align="center">
   <strong>AI 与开发工具</strong>: <a href="https://github.com/topics/codex">codex</a> · <a href="https://github.com/topics/antigravity">antigravity</a> · <a href="https://github.com/topics/deepseek">deepseek</a> · <a href="https://github.com/topics/ai-agents">ai-agents</a> · <a href="https://github.com/topics/ai-coding">ai-coding</a> · <a href="https://github.com/topics/developer-tools">developer-tools</a><br>
@@ -17,7 +17,7 @@
   <img src="https://img.shields.io/badge/Rust-core-CE422B?style=flat-square&logo=rust" alt="Rust">
   <img src="https://img.shields.io/badge/Tauri-2-24C8DB?style=flat-square&logo=tauri" alt="Tauri 2">
   <img src="https://img.shields.io/badge/platform-Windows%20x64-3979D1?style=flat-square" alt="Windows x64">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-64748B?style=flat-square" alt="Apache 2.0"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MITNC--1.0-B45309?style=flat-square" alt="MITNC-1.0"></a>
 </p>
 
 <p align="center">
@@ -139,7 +139,7 @@ AI 协作贡献记录在 [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md)，仅表示�
 
 ## 许可证与致谢
 
-Seitti 原创贡献使用 [Apache-2.0](LICENSE) 开源协议。第三方依赖保留各自许可证，详见 [NOTICE](NOTICE) 和[开源许可证清单](docs/OSS_LICENSES.md)。
+自本次许可证变更起，Seitti 中维护者有权重新授权的原创材料采用 [MIT + NO CLAUDE 1.0（MITNC-1.0）](LICENSE)。该协议是源码可用（source-available）许可证，不是 OSI 认可的开源许可证。此前已按 Apache-2.0 发布的版本继续保留[原 Apache-2.0 授权](LICENSE-APACHE-2.0)，不撤回任何已授予的权利。第三方材料保留各自许可证和声明，详见 [NOTICE](NOTICE) 和[第三方许可证清单](docs/OSS_LICENSES.md)。
 
 感谢所有参与项目开发与反馈的伙伴，亦感谢 [OpenAI（ChatGPT）、DeepSeek、Google Gemini 和 Kimi 的研发协作](ACKNOWLEDGEMENTS.md)。
 

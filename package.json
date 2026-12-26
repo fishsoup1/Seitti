@@ -1,6 +1,7 @@
 {
   "name": "opensilk",
   "private": true,
+  "license": "SEE LICENSE IN LICENSE",
   "version": "0.3.0",
   "type": "module",
   "scripts": {
