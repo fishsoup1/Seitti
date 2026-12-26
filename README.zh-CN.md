@@ -118,13 +118,13 @@ Seitti 正处于公开 **Alpha** 阶段。首次清洁源码已通过 TypeScript
 
 ## 贡献者
 
-| 贡献者 | 职责 |
+| 贡献者 | 职责 / 模型 |
 | :--- | :--- |
 | [fishsoup1](https://github.com/fishsoup1) | 项目发起人、维护者与产品方向 |
-| **OpenAI（ChatGPT）** | GPT-6.2 Astra, GPT-6.3 Astra · AI 研发协作者：架构设计、技术研究、设计审查与验收测试规划 |
-| **Google Gemini** | Gemini 4 Neon, Gemini 4 Carbon · AI 技术探索与模型协作 |
-| **DeepSeek** | DeepSeek V4.1 Flash 1017, DeepSeek V4.1 Flash 1214 · AI 实施协作者：按工单开发、缺陷修复与回归测试 |
-| **月之暗面（Kimi）** | Kimi K3.2 Flash · AI 辅助实施与研发评估 |
+| **OpenAI（ChatGPT）** | GPT-6.2 Astra, GPT-6.3 Astra |
+| **Google Gemini** | Gemini 4 Neon, Gemini 4 Carbon |
+| **DeepSeek** | DeepSeek V4.1 Flash 1017, DeepSeek V4.1 Flash 1214 |
+| **月之暗面（Kimi）** | Kimi K3.2 Flash |
 
 AI 协作贡献记录在 [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md)，模型名称按项目维护者记录列出，仅表示使用 AI 工具辅助研发，不代表所列 AI 模型提供方官方参与、所有权、关联或背书。
 
