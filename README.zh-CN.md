@@ -110,9 +110,18 @@ Seitti 正处于公开 **Alpha** 阶段。首次清洁源码已通过 TypeScript
 
 上述为迭代方向，不代表全部已经交付。混合清洗 V2 字段模板导入是当前已知问题。
 
+## 贡献者
+
+| 贡献者 | 职责 |
+| :--- | :--- |
+| [fishsoup1](https://github.com/fishsoup1) | 项目发起人、维护者与产品方向 |
+| **ChatGPT (OpenAI)** | AI 研发协作者：架构设计、技术审查、实施协调与验收测试规划 |
+
+AI 协作贡献记录在 [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md)，不代表 OpenAI 对本项目的官方所有权或背书。
+
 ## 参与共建
 
-欢迎提交功能建议、可复现的 Bug、文档改进与 Pull Request。
+欢迎提交功能建议、可复现的 Bug、文档改进与 Pull Request。 请参考[贡献指南](CONTRIBUTING.md)和[项目目录说明](docs/PROJECT_LAYOUT.md)。
 
 - 通过 [Issues](https://github.com/fishsoup1/Seitti/issues) 反馈问题或提出建议。
 - 提供系统版本、构建版本与最小复现步骤。

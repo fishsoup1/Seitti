@@ -100,9 +100,18 @@ The public source snapshot excludes development history, collected data, local c
 
 These are development directions, not release guarantees. The mixed-cleaning V2 field-template import is a known open issue.
 
+## Contributors
+
+| Contributor | Role |
+| :--- | :--- |
+| [fishsoup1](https://github.com/fishsoup1) | Project creator, maintainer and product direction |
+| **ChatGPT (OpenAI)** | AI development collaborator: architecture, design reviews, implementation coordination and acceptance-test planning |
+
+AI-assisted development credit is recorded in [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md); it does not imply official OpenAI ownership or endorsement.
+
 ## Contributing
 
-Feedback, reproducible bug reports, documentation improvements, and pull requests are welcome.
+Feedback, reproducible bug reports, documentation improvements, and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) and [Project layout](docs/PROJECT_LAYOUT.md).
 
 - Open an [issue](https://github.com/fishsoup1/Seitti/issues) for a bug or feature proposal.
 - Include your OS, build version, and minimal steps to reproduce a problem.
