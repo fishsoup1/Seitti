@@ -121,9 +121,10 @@ Seitti 正处于公开 **Alpha** 阶段。首次清洁源码已通过 TypeScript
 | 贡献者 | 职责 |
 | :--- | :--- |
 | [fishsoup1](https://github.com/fishsoup1) | 项目发起人、维护者与产品方向 |
-| **ChatGPT (OpenAI)** | AI 研发协作者：架构设计、技术审查、实施协调与验收测试规划 |
+| **OpenAI（ChatGPT）** | AI 研发协作者：架构设计、技术研究、设计审查与验收测试规划 |
+| **DeepSeek**（经由豆包 Work/CLI） | AI 实施协作者：按工单开发、缺陷修复与回归测试 |
 
-AI 协作贡献记录在 [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md)，不代表 OpenAI 对本项目的官方所有权或背书。
+AI 协作贡献记录在 [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md)，仅表示使用 AI 工具辅助研发，不代表 OpenAI 或 DeepSeek 官方参与、所有权、关联或背书。
 
 ## 参与共建
 
@@ -138,6 +139,6 @@ AI 协作贡献记录在 [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md)，不代表 
 
 Seitti 原创贡献使用 [Apache-2.0](LICENSE) 开源协议。第三方依赖保留各自许可证，详见 [NOTICE](NOTICE) 和[开源许可证清单](docs/OSS_LICENSES.md)。
 
-感谢所有参与项目开发与反馈的伙伴，亦感谢 [ChatGPT 的研发协作](ACKNOWLEDGEMENTS.md)。
+感谢所有参与项目开发与反馈的伙伴，亦感谢 [OpenAI（ChatGPT）与 DeepSeek 的研发协作](ACKNOWLEDGEMENTS.md)。
 
 <p align="center"><sub>为希望理解工作流每一步的开发者和数据从业者而构建。</sub></p>

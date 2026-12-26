@@ -111,9 +111,10 @@ These are development directions, not release guarantees. The mixed-cleaning V2 
 | Contributor | Role |
 | :--- | :--- |
 | [fishsoup1](https://github.com/fishsoup1) | Project creator, maintainer and product direction |
-| **ChatGPT (OpenAI)** | AI development collaborator: architecture, design reviews, implementation coordination and acceptance-test planning |
+| **OpenAI (ChatGPT)** | AI development collaborator: architecture, research, design reviews and acceptance-test planning |
+| **DeepSeek** (via Doubao Work/CLI) | AI implementation collaborator: scoped code changes, bug fixes and regression tests |
 
-AI-assisted development credit is recorded in [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md); it does not imply official OpenAI ownership or endorsement.
+AI-assisted development credit is recorded in [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md); these credits describe the use of AI tools, not official participation, ownership, affiliation or endorsement by OpenAI or DeepSeek.
 
 ## Contributing
 
