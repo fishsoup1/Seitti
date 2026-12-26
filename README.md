@@ -1,10 +1,16 @@
 <p align="center">
-  <img src="docs/brand/seitti-brand-showcase.svg" alt="Seitti approved brand showcase" width="720">
+  <img src="docs/brand/seitti-brand-hero.png" alt="Seitti approved brand showcase" width="720">
 </p>
 
 <h1 align="center">Seitti</h1>
 <p align="center"><strong>From web pages to inspectable data workflows.</strong></p>
 <p align="center">A local-first, open-source workbench for visual web scraping, browser automation, and AI-assisted development. Built with Rust and Tauri.</p>
+
+<p align="center">
+  <strong>AI and developer tools</strong>: <a href="https://github.com/topics/codex">codex</a> · <a href="https://github.com/topics/antigravity">antigravity</a> · <a href="https://github.com/topics/deepseek">deepseek</a> · <a href="https://github.com/topics/ai-agents">ai-agents</a> · <a href="https://github.com/topics/ai-coding">ai-coding</a> · <a href="https://github.com/topics/developer-tools">developer-tools</a><br>
+  <strong>Collection</strong>: <a href="https://github.com/topics/web-scraping">web-scraping</a> · <a href="https://github.com/topics/browser-automation">browser-automation</a> · <a href="https://github.com/topics/data-extraction">data-extraction</a> · <a href="https://github.com/topics/scrapy">scrapy</a> · <a href="https://github.com/topics/playwright">playwright</a> · <a href="https://github.com/topics/workflow-automation">workflow-automation</a><br>
+  <strong>Stack and platform</strong>: <a href="https://github.com/topics/rust">rust</a> · <a href="https://github.com/topics/tauri">tauri</a> · <a href="https://github.com/topics/python">python</a> · <a href="https://github.com/topics/desktop-app">desktop-app</a> · <a href="https://github.com/topics/windows">windows</a>
+</p>
 
 <p align="center">
   <a href="#project-status"><img src="https://img.shields.io/badge/status-alpha-D97706?style=flat-square" alt="Alpha"></a>
