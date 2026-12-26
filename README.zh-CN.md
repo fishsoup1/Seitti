@@ -1,9 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="web/brand/logo-white.svg">
-    <source media="(prefers-color-scheme: light)" srcset="web/brand/logo-black.svg">
-    <img src="web/brand/logo-black.svg" alt="Seitti" width="240">
-  </picture>
+  <img src="docs/brand/seitti-brand-showcase.png" alt="Seitti 品牌定稿展示" width="720">
 </p>
 
 <h1 align="center">Seitti</h1>
