@@ -1,0 +1,38 @@
+[package]
+name = "opensilk-runtime-environments"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "OpenSilk 任务运行环境 R1：本地标准浏览器配置、不可变运行快照与健康探测"
+
+[workspace]
+
+[lib]
+name = "runtime_environments"
+path = "src/lib.rs"
+
+[dependencies]
+rusqlite = { version = "=0.32.1", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+uuid = { version = "=1.29.3", features = ["v4"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "=0.61.2", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Security_Cryptography",
+    "Win32_Security_Cryptography_Catalog",
+    "Win32_Security_Cryptography_Sip",
+    "Win32_Security_WinTrust",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_JobObjects",
+    "Win32_System_Threading",
+] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.dev]
+debug = 0

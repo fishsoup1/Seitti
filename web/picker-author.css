@@ -1,0 +1,182 @@
+/* OpenSilk 操作提示 panel shown while picking in the browser. Independent
+   visual language from third-party scrapers: slim neutral header, white body,
+   charcoal action links and outline buttons. */
+.tooltips {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  bottom: auto;
+  width: 380px;
+  min-height: 0;
+  max-width: calc(100vw - 16px);
+  box-sizing: border-box;
+  color-scheme: light;
+  background: #ffffff;
+  background-image: none;
+  color: #27272a;
+  border: 1px solid #e4e4e7;
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  overflow: hidden;
+  z-index: 2147483647;
+}
+.tooltips .tooldrag {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  box-sizing: border-box;
+  padding: 0 10px 0 16px;
+  background-color: #f6f7f8;
+  background-image: none;
+  color: #18181b;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border-radius: 0;
+  border-bottom: 1px solid #e4e4e7;
+  cursor: move;
+  user-select: none;
+}
+.tooltips .op-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #18181b;
+}
+.tooltips .op-title svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+  fill: #18181b;
+}
+.tooltips .header-buttons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tooltips .header-buttons button {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+  border-radius: 6px;
+  color: #52525b;
+}
+.tooltips .header-buttons button:hover {
+  background: #e6e8ec;
+  color: #18181b;
+}
+.tooltips .header-buttons svg {
+  width: 13px;
+  height: 13px;
+  display: block;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tooltips .realcontent {
+  background: #ffffff;
+  color: #3f3f46;
+  padding: 14px 16px 16px;
+  text-align: left;
+  font-size: 13.5px;
+}
+.tooltips .op-message {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: #3f3f46;
+  word-break: break-word;
+}
+.tooltips .op-actions {
+  display: block;
+  margin-top: 2px;
+}
+.tooltips .op-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  min-height: 31px;
+}
+.tooltips .action-link {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #18181b;
+  font-size: 13.5px;
+  line-height: 30px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tooltips .action-link::before {
+  content: "";
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 5px solid #71717a;
+  flex: none;
+}
+.tooltips .action-link:hover:not(:disabled) {
+  color: #000000;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tooltips .action-link:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+.tooltips .op-divider {
+  height: 1px;
+  background: #e4e4e7;
+  margin: 11px 0 14px;
+  border: 0;
+}
+.tooltips .op-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tooltips .op-footer button {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 106px;
+  height: 34px;
+  border: 1px solid #d4d4d8;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #18181b;
+  font-size: 13px;
+  line-height: 32px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tooltips .op-footer button:hover:not(:disabled) {
+  background: #f4f4f5;
+}
+.tooltips .op-footer button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.tooltips button:focus-visible {
+  outline: 2px solid #18181b;
+  outline-offset: 1px;
+}
+[data-cc-picker-toolbox] [hidden] {
+  display: none;
+}

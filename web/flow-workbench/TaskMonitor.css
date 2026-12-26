@@ -1,0 +1,779 @@
+/* TaskMonitor M2 — flat monitoring cards for the task center. */
+.fw2.fw2-tc-mode .tc-root .tc-grid.tc-mon-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+@media (max-width: 1239px) {
+  .fw2.fw2-tc-mode .tc-root .tc-grid.tc-mon-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 959px) {
+  .fw2.fw2-tc-mode .tc-root .tc-grid.tc-mon-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-card.tc-mon-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 22px;
+  min-width: 0;
+  overflow: visible;
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-card.tc-mon-card:hover {
+  border-color: var(--line-hover);
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-card.tc-mon-card.is-failed:hover {
+  border-color: var(--bad-border);
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-card.tc-mon-card:focus-visible {
+  outline: 2px solid var(--focus-border);
+  outline-offset: 2px;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  background: transparent;
+  border-bottom: 0;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-site-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  color: var(--muted);
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-site-icon.is-large {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-site-img {
+  display: block;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-site-icon.is-large .tc-mon-site-img {
+  width: 38px;
+  height: 38px;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-title-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-title-row .tc-card-title.tc-mon-title {
+  display: -webkit-box;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: var(--text-md);
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  text-overflow: clip;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-title-row button.tc-card-title.tc-mon-title {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-sub {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 6px;
+  row-gap: 3px;
+  margin-top: 5px;
+  min-width: 0;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-domain {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  overflow: visible;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-type-tag {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  height: 20px;
+  padding: 0 5px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-head-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+/* Neutral by default; running is interaction blue, success is ok green, pause/warn amber, failure red. Dot + text, no capsule. */
+.fw2.fw2-tc-mode .tc-root .tc-mon-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: var(--radius-pill);
+  background: var(--status-idle);
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-status[data-tone="run"],
+.fw2.fw2-tc-mode .tc-root .tc-mon-status[data-tone="ok"] {
+  border: 0;
+  background: transparent;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-status[data-tone="run"] {
+  color: var(--interaction);
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-status[data-tone="ok"] {
+  color: var(--ok);
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-status[data-tone="run"]::before {
+  background: var(--interaction);
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-status[data-tone="ok"]::before {
+  background: var(--ok);
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-status[data-tone="warn"] {
+  border: 0;
+  background: transparent;
+  color: var(--warn);
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-status[data-tone="warn"]::before {
+  background: var(--warn);
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-status[data-tone="bad"] {
+  border: 0;
+  background: transparent;
+  color: var(--bad);
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-status[data-tone="bad"]::before {
+  background: var(--bad);
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-status[data-tone="unknown"] {
+  border: 0;
+  color: var(--muted);
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-status[data-tone="unknown"]::before {
+  border: 1px dashed var(--dim);
+  background: transparent;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-metric {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-metric-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-metric-label svg {
+  color: var(--dim);
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-metric-value {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-metric-value.is-missing {
+  color: var(--dim);
+  font-weight: 500;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-metric-unit {
+  margin-left: 4px;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-code-meta {
+  margin-top: 4px;
+  overflow: hidden;
+  color: var(--dim);
+  font-size: 11.5px;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-history-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-history-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-history-title {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-history {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  flex: 1;
+  min-width: 0;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-history-empty {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-history-strip.tc-micro-svg {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  flex: none;
+  width: auto;
+  height: 14px;
+  margin: 0;
+  overflow: visible;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-run-slot {
+  display: block;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  line-height: 0;
+  cursor: default;
+}
+
+.fw2.fw2-tc-mode .tc-root button.tc-mon-run-slot {
+  cursor: help;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-run-slot:focus-visible {
+  outline: 2px solid var(--focus-border);
+  outline-offset: 1px;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-run-glyph {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-run-glyph rect {
+  fill: var(--panel);
+  stroke: var(--line);
+  stroke-width: 1.1;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-run-slot[data-tone="ok"] .tc-mon-run-glyph rect {
+  fill: var(--ok-soft);
+  stroke: var(--ok);
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-run-slot[data-tone="run"] .tc-mon-run-glyph rect {
+  fill: var(--interaction-soft);
+  stroke: var(--interaction);
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-run-slot[data-tone="warn"] .tc-mon-run-glyph rect {
+  fill: var(--warn-soft);
+  stroke: var(--warn);
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-run-slot[data-tone="bad"] .tc-mon-run-glyph rect {
+  fill: var(--bad-soft);
+  stroke: var(--bad);
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-run-slot[data-tone="idle"] .tc-mon-run-glyph rect {
+  fill: var(--bg);
+  stroke: var(--dim);
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-run-slot[data-tone="unknown"] .tc-mon-run-glyph rect {
+  fill: var(--bg);
+  stroke: var(--dim);
+  stroke-dasharray: 2 2;
+}
+
+.fw2.fw2-tc-mode .tc-root button.tc-mon-run-slot:hover .tc-mon-run-glyph rect,
+.fw2.fw2-tc-mode .tc-root button.tc-mon-run-slot:focus-visible .tc-mon-run-glyph rect {
+  stroke-width: 1.8;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-run-tip {
+  position: absolute;
+  z-index: var(--z-popover);
+  top: calc(100% + 8px);
+  right: 0;
+  left: auto;
+  width: max-content;
+  max-width: min(280px, 76vw);
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--pop);
+  color: var(--ink);
+  font-size: 11.5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-run-tip[hidden] {
+  display: none;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-history.is-compact .tc-mon-history-strip.tc-micro-svg {
+  gap: 2px;
+  max-width: 100%;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-history.is-compact .tc-mon-run-slot {
+  width: 10px;
+  height: 14px;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-history.is-compact .tc-mon-history-empty {
+  justify-content: flex-start;
+  font-size: 11.5px;
+  text-align: left;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-history.is-compact .tc-mon-run-tip {
+  top: calc(100% + 4px);
+  min-width: 230px;
+  right: auto;
+  left: 0;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-foot {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: auto;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--hair);
+  border-bottom: 0;
+  background: transparent;
+  min-width: 0;
+  min-height: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 2px;
+  min-width: 0;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-foot > .tc-mon-actions:first-child {
+  flex: 1;
+  justify-content: space-between;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-foot > .tc-mon-actions:last-child:not(:first-child) {
+  flex: none;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-card .tc-btn-ghost {
+  height: 28px;
+  padding: 0 7px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-card .tc-btn-ghost:hover {
+  border-color: var(--line);
+  background: var(--panel);
+  color: var(--fg);
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-card .tc-btn-ghost:disabled {
+  cursor: default;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-card .tc-btn-ghost.is-stop {
+  color: var(--bad);
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-card .tc-btn-ghost:focus-visible {
+  outline: 2px solid var(--focus-border);
+  outline-offset: 1px;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-card .tc-btn-primary {
+  height: 28px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xs);
+  background: var(--panel);
+  color: var(--fg);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-card .tc-btn-primary:hover {
+  border-color: var(--line-hover);
+  background: var(--card);
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-card .tc-pop {
+  z-index: var(--z-popover);
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-menu-meta {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--hair);
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.45;
+  white-space: normal;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-site-dialog {
+  gap: 16px;
+  width: min(520px, 94vw);
+  max-height: 90vh;
+  overflow: auto;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--pop);
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-site-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  background: transparent;
+  border-bottom: 0;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-site-heading {
+  min-width: 0;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-site-heading h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-site-heading p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-site-heading .tc-mon-site-task {
+  color: var(--dim);
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-site-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-site-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-site-field select {
+  height: 34px;
+  padding: 0 9px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xs);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-site-field select:focus-visible {
+  border-color: var(--focus-border);
+  outline: 2px solid var(--focus-border);
+  outline-offset: 1px;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-site-hint,
+.fw2.fw2-tc-mode .tc-root .tc-mon-site-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-site-file-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-site-file-row input[type="file"] {
+  min-width: 0;
+  max-width: 100%;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-site-remove {
+  height: 28px;
+  padding: 0 9px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xs);
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 12px;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-site-remove:disabled {
+  color: var(--dim);
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-site-error {
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--bad-border);
+  border-radius: var(--radius-xs);
+  background: var(--bad-soft);
+  color: var(--bad);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-site-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--hair);
+  background: transparent;
+  min-height: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-site-actions button {
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xs);
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 12.5px;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-site-actions button:focus-visible {
+  outline: 2px solid var(--focus-border);
+  outline-offset: 1px;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-site-actions .tc-mon-site-save {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 500;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-site-actions .tc-mon-site-save:hover:not(:disabled) {
+  border-color: var(--primary-hover);
+  background: var(--primary-hover);
+  color: var(--on-primary);
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-site-actions .tc-mon-site-save:active:not(:disabled) {
+  border-color: var(--primary-active);
+  background: var(--primary-active);
+  color: var(--on-primary);
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-mon-site-actions button:disabled {
+  opacity: .55;
+}
+
+.fw2.fw2-tc-mode .tc-root .tc-list-viz .tc-mon-run-tip {
+  min-width: 230px;
+  right: auto;
+}
+
+/* UI26-FONT-B compact icon alignment */
+.fw2.fw2-tc-mode .tc-root .tc-mon-metric-label svg {
+  width: 14px;
+  height: 14px;
+}

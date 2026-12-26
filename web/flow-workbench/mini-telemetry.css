@@ -1,0 +1,108 @@
+@layer features {
+  .os-mt-spark {
+    display: block;
+    width: 100%;
+    height: 30px;
+    overflow: visible;
+  }
+  .os-mt-baseline {
+    stroke: var(--chart-axis);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+  .os-mt-line {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.35;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .os-mt-hover-guide {
+    stroke: var(--dim);
+    stroke-width: 1;
+    stroke-dasharray: 2 2;
+    vector-effect: non-scaling-stroke;
+  }
+  .os-mt-hover-dot {
+    fill: var(--card);
+    stroke: var(--ink);
+    stroke-width: 1.5;
+  }
+  .os-mt-tip-bg {
+    fill: var(--pop);
+    stroke: var(--glass-line);
+    stroke-width: 1;
+  }
+  .os-mt-tip-text {
+    fill: var(--ink);
+    font-size: 9.5px;
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+  }
+  .os-mt-hit {
+    fill: transparent;
+    cursor: crosshair;
+  }
+  .os-mt-bars {
+    display: block;
+    width: 100%;
+    height: 30px;
+  }
+  .os-mt-bar[data-tone="ok"] {
+    fill: var(--chart-bar-muted);
+  }
+  .os-mt-bar[data-tone="bad"] {
+    fill: var(--bad);
+  }
+  .os-mt-bar[data-tone="muted"] {
+    fill: var(--line-hover);
+  }
+  .os-mt-bar[data-tone="empty"] {
+    fill: var(--chart-bar-empty);
+  }
+
+  /* Compact desktop-scale flat toggle switch */
+  .os-mt-switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    width: 28px;
+    height: 16px;
+    padding: 2px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    background: var(--switch-track);
+    cursor: pointer;
+    transition: background var(--dur-fast) var(--ease-out);
+  }
+  .os-mt-switch:hover:not(:disabled) {
+    background: var(--switch-track-hover);
+  }
+  .os-mt-switch[data-checked="true"] {
+    background: var(--status-ok);
+  }
+  .os-mt-switch[data-checked="true"]:hover:not(:disabled) {
+    background: var(--ok);
+  }
+  .os-mt-switch:focus-visible {
+    outline: 1px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+  .os-mt-switch:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .os-mt-switch-thumb {
+    display: block;
+    width: 12px;
+    height: 12px;
+    border-radius: var(--radius-pill);
+    background: var(--switch-thumb-off);
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .os-mt-switch[data-checked="true"] .os-mt-switch-thumb {
+    transform: translateX(12px);
+  }
+}

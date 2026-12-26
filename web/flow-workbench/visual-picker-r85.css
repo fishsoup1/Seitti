@@ -1,0 +1,101 @@
+@layer features {
+  .fw2 .fw2-vpick-r85-rail {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .fw2-vpick-r85-rail-icon {
+    display: block;
+    width: 100%;
+    text-align: center;
+    font-size: var(--text-md, 14px);
+    line-height: 1;
+  }
+  .fw2-vpick-r85-rail-label {
+    display: block;
+    width: 100%;
+    text-align: center;
+    color: var(--muted);
+    font-size: var(--text-xs, 11px);
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+  .fw2-vpick-r85-config-head {
+    min-width: 0;
+  }
+  .fw2-vpick-r85-config-step {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--muted);
+    font-size: var(--text-xs, 11px);
+    font-weight: 400;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .fw2 .fw2-vpick-r85-locator-field {
+    gap: 5px;
+  }
+  .fw2-vpick-r85-field-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    min-width: 0;
+  }
+  .fw2-vpick-r85-field-head label {
+    cursor: pointer;
+  }
+  .fw2-vpick-r85-help-btn {
+    font-weight: 600;
+  }
+  .fw2-vpick-r85-help-btn:focus-visible {
+    outline: 1px solid var(--focus-ring);
+    outline-offset: 1px;
+  }
+  .fw2-vpick-r85-hint {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--text-xs, 11px);
+    font-weight: 400;
+    line-height: 1.5;
+    word-break: break-word;
+  }
+  .fw2-vpick-r85-hint[data-state="empty"],
+  .fw2-vpick-r85-hint[data-state="invalid"],
+  .fw2-vpick-r85-hint[data-state="mismatch"] {
+    color: var(--bad);
+  }
+  .fw2-vpick-r85-hint[data-state="ok"] {
+    color: var(--ok);
+  }
+  .fw2-vpick-r85-help-body {
+    color: var(--fg);
+    font-size: var(--text-sm, 12px);
+    font-weight: 400;
+    line-height: 1.6;
+  }
+  .fw2-vpick-r85-help-title {
+    margin: 8px 0 2px;
+    color: var(--ink);
+    font-size: var(--text-base, 13px);
+    font-weight: 600;
+  }
+  .fw2-vpick-r85-help-title:first-child {
+    margin-top: 0;
+  }
+  .fw2-vpick-r85-help-list {
+    margin: 0;
+    padding-left: 18px;
+  }
+  .fw2-vpick-r85-help-list li {
+    margin: 3px 0;
+  }
+  .fw2-vpick-r85-help-body code {
+    padding: 0 4px;
+    border-radius: 4px;
+    background: var(--glass-well);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: var(--text-sm, 12px);
+    word-break: break-all;
+  }
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>OpenSilk · 本地示例</title>
+<style>
+:root{color-scheme:light dark;font:15px/1.7 system-ui,"Microsoft YaHei",sans-serif;color:#e6e6e6;background:#121213}
+body{margin:0;padding:10vh 9vw}
+main{max-width:730px;margin:auto}
+header,article{display:flex;align-items:center;justify-content:space-between;gap:1em}
+header{color:#aaa;font-size:12px;letter-spacing:.08em}
+small{color:#b8bac0}
+h1{font-size:clamp(22px,4vw,32px);letter-spacing:-.03em;margin:24px 0 6px}
+p{margin:0 0 30px;color:#b5b6bb}
+kbd{font:13px ui-monospace,monospace;border:1px solid #49494b;border-radius:6px;padding:3px 7px;color:#ddd}
+section{border-block:1px solid #343436}
+article{padding:15px 0}
+article+article{border-top:1px solid #2a2a2d}
+h2{font-size:15px;font-weight:500;margin:0}
+data{font:14px ui-monospace,monospace;color:#c9c9cc}
+footer{font-size:13px;color:#939399;margin-top:23px;line-height:2}
+@media(prefers-color-scheme:light){
+  :root{color:#242427;background:#f8f8f8}
+  header,footer{color:#525259}
+  small{color:#4a4b52}
+  p,data,kbd{color:#44444a}
+  kbd{border-color:#aaaab0}
+  section,article+article{border-color:#d4d4d8}
+}
+</style>
+<main>
+<header><b>OPENSILK　/　网页实验室</b><small>●　本地示例</small></header>
+<h1>先从这三条样本开始。</h1>
+<p>按 <kbd>F12</kbd> 打开 Edge 开发者工具，在「元素」中查看下方列表。<br>调试自己的网页时，在上方地址栏输入完整网址，按回车。</p>
+<section aria-label="商品样本">
+<article data-id="A1"><h2>石墨色笔记本</h2><data value="28.00">¥ 28.00</data></article>
+<article data-id="A2"><h2>银色自动铅笔</h2><data value="16.50">¥ 16.50</data></article>
+<article data-id="A3"><h2>透明文件夹</h2><data value="9.90">¥ 9.90</data></article>
+</section>
+<footer>独立临时会话，不共享工作台数据。仅访问有权调试的页面。</footer>
+</main>
+</html>

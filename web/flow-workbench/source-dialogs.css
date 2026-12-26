@@ -1,0 +1,8 @@
+.fw2-source-dialog,.fw2-shape-dialog{box-sizing:border-box;color:var(--fw-ink,CanvasText);background:var(--fw-pop,Canvas);border:1px solid var(--fw-border,ButtonBorder);border-radius:12px;padding:20px;max-height:85vh;max-width:calc(100vw - 32px);overflow:auto}
+.fw2-source-dialog{width:400px}.fw2-shape-dialog{width:780px}
+.fw2-source-dialog::backdrop,.fw2-shape-dialog::backdrop{background:var(--overlay-scrim)}
+.fw2-source-dialog header,.fw2-shape-dialog header,.fw2-source-dialog footer{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.fw2-source-dialog footer{margin-top:18px;justify-content:flex-end}.fw2-shape-samples{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.fw2-shape-samples label,.fw2-shape-samples textarea{display:block;width:100%;box-sizing:border-box}.fw2-shape-dialog td,.fw2-shape-dialog th{overflow-wrap:anywhere}
+.fw2-shape-dialog td,.fw2-shape-dialog th,.fw2-source-dialog label,.fw2-source-dialog p{white-space:normal}
+@media(max-width:560px){.fw2-shape-samples{grid-template-columns:1fr}.fw2-shape-dialog{padding:12px}}

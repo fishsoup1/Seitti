@@ -1,0 +1,7 @@
+@layer features {
+ .fw2-ordinary-schedule-panel { display:grid; gap:8px; min-width:0; }
+ .fw2-ordinary-schedule-panel p,.fw2-ordinary-schedule-panel small { margin:0; overflow-wrap:anywhere; }
+ .fw2-ordinary-schedule-panel label { display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:space-between; }
+ .fw2-ordinary-schedule-review { display:grid; gap:6px; min-width:0; }
+ .fw2-ordinary-schedule-review ul { max-height:104px; overflow:auto; overflow-wrap:anywhere; margin:0; padding-inline-start:18px; }
+}

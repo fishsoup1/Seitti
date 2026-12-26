@@ -1,0 +1,71 @@
+/* Beszel-inspired telemetry view. Scoped here to preserve the existing task center layout. */
+.fw2 .fw2-tm{padding:16px 22px 18px;gap:0;background:var(--mon-canvas);overflow:auto;min-width:0}
+.fw2-tm-shell{width:100%;max-width:1510px;margin:0 auto;display:flex;flex-direction:column;gap:13px;min-width:0}
+.fw2-tm-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.fw2-tm-head h2{margin:0;color:var(--mon-ink);font-size:var(--text-xl, 20px);line-height:1.35;font-weight:650;letter-spacing:-.025em}
+.fw2-tm-head p,.fw2-tm-card-head p{margin:4px 0 0;color:var(--mon-muted);font-size:var(--text-sm, 12px);line-height:1.4}
+.fw2-tm-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fw2-tm-controls .fw2-md-range{border-radius:7px}
+.fw2-tm-context,.fw2-tm-card{border:1px solid var(--mon-card-line);background:var(--mon-card);border-radius:9px;min-width:0}
+.fw2-tm-context{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 18px}
+.fw2-tm-context-main{display:flex;align-items:center;gap:11px;min-width:0;color:var(--mon-muted)}
+.fw2-tm-context-main>svg{flex:none}
+.fw2-tm-context-main>div{display:grid;gap:3px}
+.fw2-tm-context-main strong{color:var(--mon-ink);font-size:var(--text-base, 13px);line-height:1.3;font-weight:600}
+.fw2-tm-context-main>div>span,.fw2-tm-status{font-size:var(--text-sm, 12px);white-space:nowrap}
+.fw2-tm-status{display:inline-flex;align-items:center;gap:6px;margin-left:14px}
+.fw2-tm-status:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mon-faint)}
+.fw2-tm-status[data-status=ok]:before{background:var(--mon-chip-green-ink)}
+.fw2-tm-context dl{margin:0;display:flex;gap:0;align-items:center;justify-content:flex-end}
+.fw2-tm-context dl>div{border-left:1px solid var(--mon-card-line);padding:1px 18px;min-width:148px}
+.fw2-tm-context dl>div:last-child{padding-right:0;min-width:100px}
+.fw2-tm-context dt{font-size:var(--text-sm, 12px);color:var(--mon-muted);margin-bottom:4px;white-space:nowrap}
+.fw2-tm-context dd{margin:0;font-weight:600;font-size:var(--text-sm, 12px);color:var(--mon-ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fw2-tm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.fw2-tm-card{padding:15px 19px 0;display:flex;flex-direction:column;min-height:252px;overflow:hidden}
+.fw2-tm-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;min-width:0;min-height:51px}
+.fw2-tm-card-head>div:first-child{min-width:0}
+.fw2-tm-card-head h3{font-size:var(--text-md, 14px);font-weight:620;line-height:1.35;color:var(--mon-ink);margin:0;letter-spacing:-.01em}
+.fw2-tm-value{flex:none;display:flex;align-items:baseline;gap:6px;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mon-muted)}
+.fw2-tm-value strong{font-size:var(--text-metric, 24px);font-weight:650;line-height:1.15;letter-spacing:-.025em;color:var(--mon-ink)}
+.fw2-tm-value span{font-size:var(--text-sm, 12px)}
+.fw2-tm-plot{flex:1;min-height:151px;display:flex;align-items:center;justify-content:center}
+.fw2-tm-chart{width:100%;height:151px;display:block;overflow:visible}
+.fw2-tm-gridline{stroke:var(--mon-divider);stroke-width:1;stroke-dasharray:3 4;vector-effect:non-scaling-stroke}
+.fw2-tm-axis{font-size:11px;fill:var(--mon-muted);font-variant-numeric:tabular-nums}
+.fw2-tm-tone-blue{--tm-series:var(--mon-chip-blue-ink);--tm-fill:var(--mon-chip-blue-bg)}
+.fw2-tm-tone-green{--tm-series:var(--mon-chip-green-ink);--tm-fill:var(--mon-chip-green-bg)}
+.fw2-tm-line{fill:none;stroke:var(--tm-series);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.fw2-tm-area{fill:var(--tm-fill)}
+.fw2-tm-dot-point,.fw2-tm-histbar{fill:var(--tm-series)}
+.fw2-tm-hit{fill:transparent}
+.fw2-tm-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:33px;padding:7px 0;border-top:1px solid var(--mon-card-line);font-size:var(--text-sm, 12px);color:var(--mon-muted);font-variant-numeric:tabular-nums}
+.fw2-tm-foot span:last-child{text-align:right}
+.fw2-tm-empty{width:100%;min-height:135px;display:flex;align-items:center;justify-content:center;font-size:var(--text-sm, 12px);color:var(--mon-muted);text-align:center;border-top:1px dashed var(--mon-divider);border-bottom:1px dashed var(--mon-divider)}
+.fw2-tm-breakdown{display:grid;width:100%;grid-template-columns:minmax(70px,115px) minmax(45px,1fr) auto auto;gap:12px;align-items:center;font-size:var(--text-sm, 12px);color:var(--mon-muted);font-variant-numeric:tabular-nums}
+.fw2-tm-breakdown b{color:var(--mon-ink);white-space:nowrap}
+.fw2-tm-track{height:8px;background:var(--mon-divider);border-radius:5px;overflow:hidden}
+.fw2-tm-track span{display:block;height:100%;background:var(--mon-chip-purple-ink);border-radius:5px}
+.fw2-tm-note{font-size:var(--text-sm, 12px);color:var(--mon-muted);margin:0;line-height:1.4}
+@media(min-width:1600px){.fw2 .fw2-tm{padding-top:24px}.fw2-tm-card{min-height:268px}.fw2-tm-plot{min-height:169px}.fw2-tm-chart{height:169px}}
+@media(max-width:1050px){.fw2 .fw2-tm{padding:12px}.fw2-tm-context{flex-wrap:wrap;gap:12px}.fw2-tm-context dl{justify-content:flex-start;flex-wrap:wrap}.fw2-tm-context dl>div{min-width:0;padding:1px 12px}.fw2-tm-card{padding:13px 14px 0}.fw2-tm-value strong{font-size:var(--text-metric, 24px)}}
+@media(max-width:760px){.fw2-tm-grid{grid-template-columns:1fr}.fw2-tm-context-main{flex-wrap:wrap}.fw2-tm-context dl{width:100%}.fw2-tm-card-head{gap:8px}.fw2-tm-value{gap:4px}}
+
+.fw2-tm-shell{container-type:inline-size}
+@container (max-width:815px){.fw2-tm-grid{grid-template-columns:1fr}.fw2-tm-context{flex-wrap:wrap}.fw2-tm-context dl{justify-content:flex-start;flex-wrap:wrap}.fw2-tm-context dl>div{min-width:0;padding:1px 12px}.fw2-tm-context-main{flex-wrap:wrap}}
+
+/* Reset global desktop header/footer/section defaults inside this view only. */
+.fw2 .fw2-tm .fw2-tm-head{background:transparent;border:0;box-shadow:none;padding:0;margin:0;min-height:0;position:static;flex-direction:row}
+.fw2 .fw2-tm .fw2-tm-context{flex-direction:row;align-items:center;justify-content:space-between;text-align:left;margin:0;min-height:0}
+.fw2 .fw2-tm .fw2-tm-card{align-items:stretch;text-align:left;gap:0}
+.fw2 .fw2-tm .fw2-tm-card-head{background:transparent;border:0;box-shadow:none;padding:0;margin:0;position:static;flex-direction:row}
+.fw2 .fw2-tm .fw2-tm-foot{background:transparent;box-shadow:none;padding:7px 0;margin:0;border:0;border-top:1px solid var(--mon-card-line);position:static;flex-direction:row}
+@container (max-width:815px){.fw2 .fw2-tm .fw2-tm-context{flex-wrap:wrap;justify-content:flex-start}}
+/* UIS2-02：窄视口下头部改由实际内容撑高，避免全局 header 固定高度裁切换行后的时间范围/刷新/返回控件。 */
+@media (max-width:760px){.fw2 .fw2-tm .fw2-tm-head{height:auto}}
+.fw2 .fw2-tm .fw2-tm-controls .fw2-mon-btn{color:var(--mon-ink-2);background:var(--mon-card);border-color:var(--mon-card-line);box-shadow:none}
+.fw2 .fw2-tm .fw2-tm-controls .fw2-mon-btn:hover:not(:disabled){color:var(--mon-ink);background:var(--mon-head-bg)}
+.fw2 .fw2-tm .fw2-md-range button[aria-pressed="true"]{color:var(--mon-ink);background:var(--mon-card);box-shadow:none;outline:1px solid var(--mon-card-line)}
+
+.fw2-tm-track .fw2-tm-fullbar{width:100%}
+.fw2-tm-demo-detail{font-size:var(--text-sm, 12px);color:var(--mon-muted);padding:2px 0 0;line-height:1.45;overflow-wrap:anywhere}

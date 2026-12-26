@@ -1,0 +1,185 @@
+"""Personal Scrapy project. With no arguments, parse a local sample only."""
+import argparse
+import ipaddress
+import json
+import socket
+import sys
+from pathlib import Path
+from urllib.parse import urlsplit
+
+import scrapy
+from scrapy.http import HtmlResponse
+
+ROOT = Path(__file__).resolve().parent
+PLAN = json.loads((ROOT / "rules.json").read_text("utf-8"))
+LIMIT = 5000
+MAX_BYTES = 8 * 1024 * 1024
+
+
+def select(parent, kind, expr):
+    if expr == ":scope" and kind == "css":
+        return [parent]
+    if kind == "css":
+        return parent.css(expr)
+    if kind == "xpath":
+        return parent.xpath(expr)
+    if kind == "id":
+        return parent.xpath(".//*[@id=$key]", key=expr.removeprefix("#"))
+    if kind == "text":
+        return parent.xpath(".//*[normalize-space(.)=$key and not(*[normalize-space(.)=$key])]", key=expr)
+    raise ValueError("未知选择器类型")
+
+
+def value_of(item, field):
+    selection = select(item, field["selectorType"], field["selector"])
+    if not selection:
+        return None
+    el = selection[0]
+    if field["extract"] == "attribute":
+        return el.attrib.get(field["attribute"])
+    if field["extract"] == "html":
+        return el.get()
+    if isinstance(el.root, (str, int, float, bool)):
+        return el.get().strip()
+    return " ".join(" ".join(el.xpath(".//text()").getall()).split())
+
+
+def lookup(obj, path):
+    if path in ("", "$"):
+        return obj
+    for key in path.removeprefix("$.").split("."):
+        if isinstance(obj, dict):
+            obj = obj.get(key)
+        elif isinstance(obj, list) and key.isdecimal() and int(key) < len(obj):
+            obj = obj[int(key)]
+        else:
+            return None
+    return obj
+
+
+def parse_rows(response):
+    fields = PLAN["fields"]
+    api = PLAN["itemsKey"]
+    if api:
+        data = lookup(json.loads(response.text), api)
+        if not isinstance(data, list):
+            raise ValueError("itemsKey 未指向数组，根数组请填 $")
+    else:
+        data = select(response.selector, PLAN["selectorType"], PLAN["itemSelector"])
+        # Validate selectors even if the current page contains no records.
+        for f in fields:
+            select(response.selector, f["selectorType"], f["selector"])
+    for item in data:
+        yield {f["name"]: lookup(item, f["selector"]) if api else value_of(item, f) for f in fields}
+
+
+def next_page(response, number):
+    if number >= PLAN["maxPages"]:
+        return None
+    if PLAN["template"]:
+        return PLAN["template"].replace("{page}", str(PLAN["startPage"] + number))
+    hits = select(response.selector, PLAN["nextType"], PLAN["nextSelector"])
+    if hits:
+        href = hits[0].get() if isinstance(hits[0].root, str) else hits[0].attrib.get("href")
+        if href:
+            return response.urljoin(href)
+    return None
+
+
+def allow_url(url):
+    start = urlsplit(PLAN["startUrl"])
+    page = urlsplit(url)
+    if (page.scheme not in ("http", "https") or page.username or page.password
+            or (page.scheme, page.hostname, page.port) != (start.scheme, start.hostname, start.port)):
+        raise ValueError("拒绝跨源或不支持的翻页链接")
+    if not page.hostname or page.hostname.endswith((".invalid", ".local", ".localhost", ".test")):
+        raise ValueError("演示或本地地址不可用于外部采集")
+    ips = socket.getaddrinfo(page.hostname, page.port or 443, type=socket.SOCK_STREAM)
+    if not ips or any(not ipaddress.ip_address(item[4][0]).is_global for item in ips):
+        raise ValueError("此模式仅用于已授权的公开网页")
+    return url
+
+
+class Output:
+    def __init__(self, stream):
+        self.stream, self.size, self.count, self.pages = stream, 0, 0, 0
+        self.error = None
+
+    def add(self, row):
+        line = json.dumps(row, ensure_ascii=False, allow_nan=False) + "\n"
+        self.size += len(line.encode("utf-8"))
+        if self.size > MAX_BYTES or self.count >= LIMIT:
+            raise ValueError("本次结果超出 5000 条或 8 MiB；请缩小分页范围")
+        self.stream.write(line)
+        self.count += 1
+
+
+class PersonalSpider(scrapy.Spider):
+    name = "cc_personal"
+    custom_settings = {
+        "ROBOTSTXT_OBEY": True, "COOKIES_ENABLED": False, "HTTPPROXY_ENABLED": False,
+        "REDIRECT_ENABLED": False, "METAREFRESH_ENABLED": False, "TELNETCONSOLE_ENABLED": False,
+        "DOWNLOAD_DELAY": 1.0, "RANDOMIZE_DOWNLOAD_DELAY": False, "CONCURRENT_REQUESTS": 1,
+        "RETRY_TIMES": 1, "DOWNLOAD_TIMEOUT": 15, "DOWNLOAD_MAXSIZE": 4194304,
+        "CLOSESPIDER_TIMEOUT": 150, "LOG_LEVEL": "INFO", "USER_AGENT": "CC-Personal-Scrapy/0.1",
+    }
+
+    def __init__(self, out, **kwargs):
+        super().__init__(**kwargs)
+        self.out = out
+
+    async def start(self):
+        yield scrapy.Request(PLAN["startUrl"], callback=self.parse, errback=self.failed)
+
+    def failed(self, failure):
+        self.out.error = str(failure.value)[:260]
+
+    def parse(self, response):
+        self.out.pages += 1
+        try:
+            for row in parse_rows(response):
+                self.out.add(row)
+            url = next_page(response, self.out.pages)
+            if url:
+                yield scrapy.Request(allow_url(url), callback=self.parse, errback=self.failed)
+        except Exception as exc:
+            self.out.error = str(exc)[:260]
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--live", action="store_true", help="Fetch the authorized starting URL; default reads only local sample.")
+    ap.add_argument("--output", default="items.jsonl", help="New output filename; refuses to overwrite.")
+    args = ap.parse_args()
+    if args.live:
+        if PLAN.get("localOnly") or PLAN["startUrl"] == "https://draft.example.invalid/":
+            ap.error("本地样本草稿不能联网。请去掉 --live 并载入本机样本。")
+        allow_url(PLAN["startUrl"])
+    with (ROOT / args.output).open("x", encoding="utf-8", newline="\n") as stream:
+        out = Output(stream)
+        if args.live:
+            from scrapy.crawler import CrawlerProcess
+            process = CrawlerProcess(settings={"LOG_LEVEL": "INFO"})
+            crawler = process.create_crawler(PersonalSpider)
+            process.crawl(crawler, out=out)
+            process.start()
+            reason = crawler.stats.get_value("finish_reason") if crawler.stats else None
+            if out.error or reason != "finished" or not out.pages:
+                raise RuntimeError(out.error or f"采集未完成：{reason}")
+        else:
+            sample = ROOT / ("sample.json" if PLAN["itemsKey"] else "sample.html")
+            response = HtmlResponse(url=PLAN["startUrl"], body=sample.read_bytes(), encoding="utf-8")
+            for row in parse_rows(response):
+                out.add(row)
+            next_page(response, 1)
+            out.pages = 1
+    print(json.dumps({"count": out.count, "pages": out.pages, "scrapy": scrapy.__version__, "live": args.live}))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as exc:
+        print(f"{type(exc).__name__}: {str(exc)[:320]}", file=sys.stderr)
+        raise SystemExit(1)
+

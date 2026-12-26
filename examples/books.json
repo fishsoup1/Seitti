@@ -1,0 +1,13 @@
+{
+  "version": "1.0", "name": "新书上架监测", "startUrl": "https://books.example.invalid/catalog?page=1",
+  "nodes": [
+    {"id":"start","type":"navigate","url":"https://books.example.invalid/catalog?page=1"},
+    {"id":"books","type":"extract","itemSelector":"article.book","selectorType":"css","fields":[
+      {"name":"title","selector":"h2 a","selectorType":"css","extract":"text"},
+      {"name":"author","selector":".author","selectorType":"css","extract":"text"},
+      {"name":"price","selector":".price","selectorType":"css","extract":"text"},
+      {"name":"link","selector":"h2 a","selectorType":"css","extract":"attribute","attribute":"href"}
+    ]},
+    {"id":"next","type":"paginate","selector":"a.next","selectorType":"css","startPage":1,"maxPages":3}
+  ]
+}

@@ -1,0 +1,238 @@
+@layer features {
+  .oqau-entry {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-2);
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .oqau-entry-reason {
+    color: var(--muted);
+    font-size: var(--text-xs);
+    line-height: var(--lh-snug);
+    overflow-wrap: anywhere;
+  }
+
+  .oqau-dialog {
+    overflow-wrap: anywhere;
+  }
+
+  .oqau-body {
+    display: grid;
+    gap: var(--space-4);
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .oqau-section {
+    display: grid;
+    gap: var(--space-2);
+    min-width: 0;
+    max-width: 100%;
+    padding: var(--space-3);
+    border: 1px solid var(--glass-line-soft);
+    border-radius: var(--radius-sm);
+    background: var(--panel);
+  }
+
+  .oqau-scope {
+    background: var(--glass-well);
+  }
+
+  .oqau-h3 {
+    margin: 0;
+    color: var(--ink);
+    font-size: var(--text-md);
+    font-weight: var(--fw-semibold);
+    line-height: var(--lh-snug);
+    overflow-wrap: anywhere;
+  }
+
+  .oqau-h4 {
+    margin: var(--space-2) 0 0;
+    color: var(--ink);
+    font-size: var(--text-base);
+    font-weight: var(--fw-semibold);
+    line-height: var(--lh-snug);
+    overflow-wrap: anywhere;
+  }
+
+  .oqau-note {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--text-sm);
+    line-height: var(--lh-snug);
+    overflow-wrap: anywhere;
+  }
+
+  .oqau-config-summary {
+    color: var(--fg);
+  }
+
+  .oqau-config-invalid {
+    margin: 0;
+    color: var(--bad);
+    font-size: var(--text-sm);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-snug);
+    overflow-wrap: anywhere;
+  }
+
+  .oqau-report-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+
+  .oqau-table-wrap {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--glass-line-soft);
+    border-radius: var(--radius-xs);
+  }
+
+  .oqau-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+    line-height: var(--lh-snug);
+  }
+
+  .oqau-table th,
+  .oqau-table td {
+    padding: var(--space-1) var(--space-2);
+    border-bottom: 1px solid var(--hair);
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+
+  .oqau-table tr:last-child th,
+  .oqau-table tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .oqau-table thead th {
+    color: var(--muted);
+    font-weight: var(--fw-medium);
+    background: var(--glass-well);
+  }
+
+  .oqau-table tbody th {
+    color: var(--fg);
+    font-weight: var(--fw-medium);
+  }
+
+  .oqau-input {
+    max-width: 100%;
+  }
+
+  .oqau-threshold-input {
+    width: 140px;
+    max-width: 100%;
+  }
+
+  .oqau-check {
+    width: var(--row-xs);
+    height: var(--row-xs);
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    flex: none;
+    accent-color: var(--primary);
+  }
+
+  .oqau-field-label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 0;
+    color: var(--fg);
+    font-size: var(--text-sm);
+  }
+
+  .oqau-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+    gap: var(--space-2);
+    margin: 0;
+  }
+
+  .oqau-metric {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+    padding: var(--space-2);
+    border: 1px solid var(--glass-line-soft);
+    border-radius: var(--radius-xs);
+    background: var(--glass-well);
+  }
+
+  .oqau-metric dt {
+    color: var(--muted);
+    font-size: var(--text-xs);
+    line-height: var(--lh-snug);
+  }
+
+  .oqau-metric dd {
+    margin: 0;
+    color: var(--fg);
+    font-size: var(--text-sm);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-snug);
+    overflow-wrap: anywhere;
+  }
+
+  .oqau-failed-wrap {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .oqau-failed {
+    margin: 0;
+    padding-left: var(--space-5);
+    color: var(--warn);
+    font-size: var(--text-sm);
+    line-height: var(--lh-snug);
+    overflow-wrap: anywhere;
+  }
+
+  .oqau-loading {
+    margin: 0;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--glass-line);
+    border-radius: var(--radius-xs);
+    background: var(--glass-well);
+    color: var(--fg);
+    font-size: var(--text-sm);
+    line-height: var(--lh-snug);
+  }
+
+  .oqau-error {
+    display: grid;
+    gap: var(--space-1);
+    margin: 0;
+    padding: var(--space-3);
+    border: 1px solid var(--bad-border);
+    border-radius: var(--radius-sm);
+    background: var(--bad-soft);
+    color: var(--bad);
+    font-size: var(--text-sm);
+    line-height: var(--lh-snug);
+    overflow-wrap: anywhere;
+  }
+
+  .oqau-error strong {
+    color: var(--bad);
+  }
+
+  .oqau-error p {
+    margin: 0;
+  }
+}

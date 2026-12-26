@@ -1,0 +1,7 @@
+# OpenSilk managed runtime Python dependencies (R4).
+# Installed on demand into <app_data>/runtime-environments/engines/python by
+# opensilk_phase3_worker.runtime_engines; the host .venv stays untouched.
+# camoucore 0.8.3 hard-requires playwright<1.63, so never upgrade playwright here.
+camoucat==0.5.12
+camoucore==0.8.3
+playwright==1.62.0

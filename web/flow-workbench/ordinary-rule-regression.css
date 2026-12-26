@@ -1,0 +1,133 @@
+@layer features {
+  .orr-regression {
+    display: grid;
+    gap: var(--space-1);
+    min-width: 0;
+    max-width: 100%;
+    margin-top: var(--space-1);
+  }
+
+  .orr-entry {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+
+  .orr-panel {
+    display: grid;
+    gap: var(--space-2);
+    min-width: 0;
+    max-width: 100%;
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--glass-line-soft);
+  }
+
+  .orr-note,
+  .orr-status,
+  .orr-summary,
+  .orr-line,
+  .orr-reason,
+  .orr-no-diff {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--text-xs);
+    line-height: var(--lh-snug);
+    overflow-wrap: anywhere;
+  }
+
+  .orr-status {
+    color: var(--ink);
+  }
+
+  .orr-file-label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 0;
+    max-width: 100%;
+    color: var(--ink);
+    font-size: var(--text-xs);
+  }
+
+  .orr-file-input {
+    min-width: 0;
+    max-width: 100%;
+    font-size: var(--text-xs);
+  }
+
+  .orr-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+
+  .orr-side-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: var(--space-2);
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .orr-side {
+    display: grid;
+    gap: var(--space-1);
+    min-width: 0;
+    padding: var(--space-2);
+    border: 1px solid var(--glass-line-soft);
+    border-radius: var(--radius-sm);
+    background: var(--glass-well);
+  }
+
+  .orr-side-title {
+    color: var(--ink);
+    font-size: var(--text-xs);
+    font-weight: var(--fw-semibold);
+    overflow-wrap: anywhere;
+  }
+
+  .orr-fail {
+    margin: 0;
+    color: var(--bad);
+    font-size: var(--text-xs);
+    overflow-wrap: anywhere;
+  }
+
+  .orr-order-note,
+  .orr-total-note {
+    margin: 0;
+    color: var(--warn);
+    font-size: var(--text-xs);
+    overflow-wrap: anywhere;
+  }
+
+  .orr-table-wrap {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    border: 1px solid var(--glass-line-soft);
+    border-radius: var(--radius-xs);
+  }
+
+  .orr-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--ink);
+    font-size: var(--text-xs);
+  }
+
+  .orr-cell {
+    max-width: 220px;
+    padding: var(--space-1) var(--space-2);
+    border-bottom: 1px solid var(--glass-line-soft);
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}

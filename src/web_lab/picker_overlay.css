@@ -1,0 +1,13 @@
+/* EasySpider-style selection highlights are applied as inline element styles
+   by picker.js (selected rgba(151,255,255,.6), hover rgba(221,221,255,.8),
+   blue box-shadow for the similar-element ready list). The overlay stylesheet
+   only keeps the toolbox host out of page flow. */
+[data-cc-picker-toolbox] {
+  all: initial;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  z-index: 2147483647;
+}

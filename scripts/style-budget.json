@@ -1,0 +1,18 @@
+{
+  "_comment": "Legacy paydown budget for docs/DESIGN_SYSTEM.md. Counts may only go down; token files are exempt.",
+  "colors": {
+    "web/picker-author.css": 24
+  },
+  "important": {
+    "web/flow-workbench/styles.css": 1,
+    "web/settings/settings-t3.css": 4,
+    "web/ui.css": 4,
+    "web/workspace-layout.css": 2
+  },
+  "zIndex": {
+    "web/picker-author.css": 1
+  },
+  "themeSelectors": {
+    "web/flow-workbench/visual-picker-editor-layout.css": 0
+  }
+}

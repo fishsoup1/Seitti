@@ -1,0 +1,1 @@
+Seitti public Alpha: third-party logos and favicons are not included. The UI uses neutral mark fallback. Product names remain descriptive references to their respective owners.

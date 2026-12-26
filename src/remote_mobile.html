@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171a1f">
+<title>OpenSilk 手机控制台</title>
+<style>
+:root{color-scheme:dark;--bg:#14171b;--panel:#1d2128;--panel2:#252a33;--line:#323843;--ink:#eef1f5;--muted:#a5adba;--accent:#e8eaee;--on-accent:#171a1f;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--radius:12px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;padding:calc(12px + env(safe-area-inset-top)) 12px calc(32px + env(safe-area-inset-bottom));max-width:720px;margin-left:auto;margin-right:auto}
+button,input{font:inherit}button{cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);min-height:44px;padding:9px 13px;font-weight:600}button:disabled{opacity:.5;cursor:default}.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}.danger{color:var(--bad)}.warn-btn{color:var(--warn);border-color:var(--warn)}.ghost{background:transparent;color:var(--muted)}.wide{width:100%;margin-top:12px}
+input{width:100%;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:10px 12px;font-size:16px}label{display:block;color:var(--muted);margin:12px 0 6px}
+.topbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 10px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);margin-bottom:12px}.brand{font-size:17px;font-weight:700}.sub{color:var(--muted);font-size:12px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.actions button{flex:1 1 auto;min-width:84px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:13px;margin-bottom:10px}.approval-card{border-color:var(--warn)}.title{font-weight:650;font-size:15px;word-break:break-word}.meta{color:var(--muted);font-size:12px;margin-top:5px;word-break:break-all}.summary{background:#2b2414;border:1px solid #5b4618;color:#fde68a;border-radius:9px;padding:10px;margin-top:10px;white-space:pre-wrap;word-break:break-word;font-size:13px}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}.badge.ok{color:var(--ok);border-color:#1f5b36}.badge.warn{color:var(--warn);border-color:#6b4e16}.badge.bad{color:var(--bad);border-color:#6e2929}.badge.run{color:var(--ink);background:var(--panel2)}
+.tabs{display:flex;gap:8px;margin:10px 0 14px}.tabs button{flex:1}.tabs button.active{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.notice{border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:13px}.notice.err{background:#2b181b;border:1px solid #6e2929;color:#fecaca}.notice.info{background:#17232b;border:1px solid #28506b;color:#cde8fb}.notice.ok{background:#15261c;border:1px solid #245b38;color:#bbf7d0}
+h2{font-size:15px;margin:18px 0 10px;color:var(--muted);font-weight:600}.empty{text-align:center;color:var(--muted);padding:26px 10px;border:1px dashed var(--line);border-radius:var(--radius)}
+.log-box{background:#101215;border:1px solid var(--line);border-radius:9px;padding:10px;margin-top:10px;max-height:280px;overflow:auto;font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}.log-line{padding:3px 0;border-bottom:1px solid #1d222a;word-break:break-all}.table-wrap{overflow-x:auto;margin-top:10px;border:1px solid var(--line);border-radius:9px}table{border-collapse:collapse;width:100%;font-size:12px}th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}th{color:var(--muted);background:var(--panel)}
+.code-input{letter-spacing:5px;text-align:center;font-size:24px;text-transform:uppercase}.hero{padding:22px 18px;margin-top:8vh}.code-banner{font-size:25px;letter-spacing:4px;font-weight:800;color:var(--ink);text-align:center;background:var(--panel2);border-radius:10px;padding:14px;margin:10px 0}
+</style>
+</head>
+<body>
+<div id="pairView" hidden>
+  <div class="card hero">
+    <div class="brand">OpenSilk 手机控制台</div>
+    <div class="sub" style="margin-top:6px">连接到同一 Wi-Fi 下的电脑，控制采集任务并处理 AI 审批。</div>
+    <label for="pairCode">电脑上的 8 位配对码</label>
+    <input id="pairCode" class="code-input" maxlength="12" autocomplete="off" autocapitalize="characters" placeholder="8 位配对码">
+    <label for="deviceName">这台手机的备注名</label>
+    <input id="deviceName" maxlength="32" autocomplete="off" placeholder="例如：我的手机">
+    <div id="pairError" class="notice err" role="alert" hidden></div>
+    <button id="pairBtn" class="primary wide" type="button">配对并进入控制台</button>
+    <div class="meta">配对码 5 分钟内有效、只能使用一次。配对后本机可长期使用，电脑端可随时吊销。</div>
+  </div>
+</div>
+
+<div id="appView" hidden>
+  <div class="topbar">
+    <div>
+      <div class="brand">手机控制台</div>
+      <div class="sub"><span id="connDot" class="badge ok">已连接</span> <span id="lastRefresh">尚未刷新</span></div>
+    </div>
+    <button class="ghost" type="button" data-act="forget">退出</button>
+  </div>
+  <div id="connBanner" class="notice info" hidden></div>
+  <div id="toast" class="notice" role="status" hidden></div>
+
+  <section aria-label="待处理审批">
+    <div class="row"><h2 style="margin:0 0 8px">AI 写入审批</h2><span id="approvalCount" class="badge">0 项待处理</span></div>
+    <div id="approvals"></div>
+  </section>
+
+  <nav class="tabs" aria-label="控制台视图">
+    <button type="button" data-tab="runs" class="active">运行</button>
+    <button type="button" data-tab="tasks">任务库</button>
+    <button type="button" data-tab="schedules">定时</button>
+  </nav>
+
+  <section id="tab-runs">
+    <h2>采集运行</h2>
+    <div id="runsList"></div>
+    <h2>AI 会话</h2>
+    <div id="aiRunsList"></div>
+  </section>
+  <section id="tab-tasks" hidden>
+    <label for="taskSearch">搜索任务</label>
+    <input id="taskSearch" type="search" placeholder="输入任务名称">
+    <div id="tasksList" style="margin-top:10px"></div>
+  </section>
+  <section id="tab-schedules" hidden>
+    <div id="schedulerState" class="meta" style="margin-bottom:10px"></div>
+    <div id="schedulesList"></div>
+  </section>
+
+  <section id="detailSection" class="card" hidden>
+    <div class="row"><div class="title" id="detailTitle">详情</div><button class="ghost" type="button" data-act="close-detail">关闭</button></div>
+    <div id="detailBody"></div>
+  </section>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var TOKEN_KEY='opensilk.lan.token';
+  var token=localStorage.getItem(TOKEN_KEY)||'';
+  var lastData=null,refreshSeq=0,detailSeq=0,detailTarget=null,activeTab='runs',pairing=false;
+  var $=function(id){return document.getElementById(id)};
+  var params=new URLSearchParams(location.search);
+  var urlCode=params.get('code');
+  if(urlCode){history.replaceState({},'',location.pathname);$('pairCode').value=urlCode.toUpperCase();}
+  $('deviceName').value=/iPhone/i.test(navigator.userAgent)?'iPhone':(/Android/i.test(navigator.userAgent)?'Android 手机':'我的手机');
+
+  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function statusLabel(s){return ({running:'运行中',starting:'启动中',paused:'已暂停',manual_pause:'等待人工处理',awaiting_manual:'等待人工处理',completed:'已完成',failed:'失败',stopped:'已停止',ready:'就绪',awaiting_write_confirm:'等待审批'}[s]||s||'未知')}
+  function badgeClass(s){if(s==='failed'||s==='stopped')return 'bad';if(s==='awaiting_write_confirm'||s==='paused'||s==='manual_pause')return 'warn';if(s==='running'||s==='starting')return 'run';return 'ok'}
+
+  var toastTimer=null;
+  function toast(msg,isErr){var el=$('toast');el.className='notice '+(isErr?'err':'ok');el.textContent=msg;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.hidden=true},4200)}
+
+  function showPair(msg){$('appView').hidden=true;$('pairView').hidden=false;if(msg){$('pairError').textContent=msg;$('pairError').hidden=false}else{$('pairError').hidden=true}}
+  function showApp(){$('pairView').hidden=true;$('appView').hidden=false}
+
+  function request(path,body,withAuth){
+    var controller=new AbortController();
+    var timer=setTimeout(function(){controller.abort()},9000);
+    var headers={'Content-Type':'application/json'};
+    if(withAuth!==false&&token)headers['Authorization']='Bearer '+token;
+    return fetch(path,{method:'POST',headers:headers,body:JSON.stringify(body||{}),cache:'no-store',signal:controller.signal}).then(function(res){
+      return res.json().catch(function(){return {ok:false,error:'返回内容无法识别'}}).then(function(data){
+        if(res.status===401){token='';localStorage.removeItem(TOKEN_KEY);var authErr=new Error(data.error||'授权已失效');authErr.status=401;if(withAuth!==false){if(data.code==='disabled'){showPair('电脑端已关闭手机控制。')}else{showPair(data.error||'授权已失效，请重新配对。')}}throw authErr}
+        if(!res.ok||data.ok===false){var err=new Error(data.error||('操作失败（'+res.status+'）'));err.status=res.status;throw err}
+        return data;
+      });
+    }).finally(function(){clearTimeout(timer)});
+  }
+
+  function pair(){
+    if(pairing)return;
+    var code=$('pairCode').value.trim().toUpperCase();
+    if(code.length!==8){$('pairError').textContent='请输入 8 位配对码';$('pairError').hidden=false;return}
+    pairing=true;$('pairBtn').disabled=true;
+    request('/api/pair',{code:code,deviceName:$('deviceName').value},false)
+      .then(function(res){token=res.token;localStorage.setItem(TOKEN_KEY,token);$('pairCode').value='';showApp();toast('配对成功');return refreshOverview(true)})
+      .catch(function(err){if(!err.status){$('pairError').textContent='无法连接到电脑，请确认手机与电脑在同一 Wi-Fi 且电脑已开启手机控制。'}else{$('pairError').textContent=err.message}$('pairError').hidden=false})
+      .finally(function(){pairing=false;$('pairBtn').disabled=false});
+  }
+  $('pairBtn').addEventListener('click',pair);
+  $('pairCode').addEventListener('keydown',function(e){if(e.key==='Enter')pair()});
+
+  function renderApprovals(items){
+    var pending=items.filter(function(r){return r.status==='awaiting_write_confirm'});
+    $('approvalCount').textContent=pending.length?pending.length+' 项待处理':'无待处理';
+    if(!pending.length){$('approvals').innerHTML='<div class="empty" style="padding:12px">暂无等待确认的 AI 操作</div>';return}
+    $('approvals').innerHTML=pending.map(function(r){
+      return '<div class="card approval-card"><div class="row"><div class="title">AI 请求执行写入或命令</div><span class="badge warn">待确认</span></div>'+
+        '<div class="meta">会话 '+esc(r.runId)+' · 已运行 '+Math.round((r.durationMs||0)/1000)+' 秒</div>'+
+        '<div class="summary">'+esc(r.writeConfirmSummary||'未提供操作摘要，请先在电脑上核对')+'</div>'+
+        '<div class="actions"><button type="button" class="primary" data-act="ai-approve" data-id="'+esc(r.runId)+'">批准这次</button>'+
+        '<button type="button" class="warn-btn" data-act="ai-reject" data-id="'+esc(r.runId)+'">拒绝</button>'+
+        '<button type="button" class="danger" data-act="ai-stop" data-id="'+esc(r.runId)+'">停止 AI</button></div></div>';
+    }).join('');
+  }
+
+  function renderRuns(runs){
+    if(!runs.length){$('runsList').innerHTML='<div class="empty">暂无采集运行记录</div>';return}
+    $('runsList').innerHTML=runs.map(function(r){
+      var active=['starting','running','paused','manual_pause'].indexOf(r.status)>=0;
+      var controls='';
+      if(active){controls='<div class="actions">'+
+        (r.status==='paused'||r.status==='manual_pause'?'<button type="button" class="primary" data-act="run-resume" data-id="'+esc(r.runId)+'">继续</button>':'<button type="button" data-act="run-pause" data-id="'+esc(r.runId)+'">暂停</button>')+
+        '<button type="button" class="danger" data-act="run-stop" data-id="'+esc(r.runId)+'">停止</button></div>'}
+      return '<div class="card"><div class="row"><div class="title">'+esc(r.workflowName||r.taskId)+'</div><span class="badge '+badgeClass(r.status)+'">'+esc(statusLabel(r.status))+'</span></div>'+
+        '<div class="meta">页数 '+esc(r.pagesVisited)+' · 数据 '+esc(r.totalRows)+' 条 · '+esc(r.startedAt||'')+'</div>'+
+        (r.currentUrl?'<div class="meta">'+esc(r.currentUrl)+'</div>':'')+
+        (r.manualPauseNote?'<div class="summary">'+esc(r.manualPauseNote)+'</div>':'')+
+        (r.error?'<div class="notice err" style="margin:8px 0 0">'+esc(r.error)+'</div>':'')+
+        '<div class="actions"><button type="button" data-act="run-detail" data-id="'+esc(r.runId)+'">日志与数据</button>'+controls+'</div></div>';
+    }).join('');
+  }
+
+  function renderAiRuns(runs){
+    if(!runs.length){$('aiRunsList').innerHTML='<div class="empty">暂无 AI 会话记录</div>';return}
+    $('aiRunsList').innerHTML=runs.slice(0,8).map(function(r){
+      var active=r.status==='running'||r.status==='awaiting_write_confirm';
+      return '<div class="card"><div class="row"><div class="title">AI · '+esc(r.mode)+'</div><span class="badge '+badgeClass(r.status)+'">'+esc(statusLabel(r.status))+'</span></div>'+
+        '<div class="meta">步骤 '+esc(r.stepsUsed)+' · Token '+esc(r.totalTokens)+' · '+Math.round((r.durationMs||0)/1000)+' 秒</div>'+
+        '<div class="actions"><button type="button" data-act="ai-detail" data-id="'+esc(r.runId)+'">查看过程</button>'+(active?'<button type="button" class="danger" data-act="ai-stop" data-id="'+esc(r.runId)+'">中断会话</button>':'')+'</div></div>';
+    }).join('');
+  }
+
+  function renderTasks(tasks){
+    var q=$('taskSearch').value.trim().toLowerCase();
+    var filtered=(tasks||[]).filter(function(t){return !q||(t.name||'').toLowerCase().indexOf(q)>=0});
+    if(!filtered.length){$('tasksList').innerHTML='<div class="empty">没有匹配的任务</div>';return}
+    $('tasksList').innerHTML=filtered.map(function(t){
+      return '<div class="card"><div class="row"><div class="title">'+esc(t.name)+'</div><span class="badge '+(t.running?'run':'')+'">'+(t.running?'运行中':'可启动')+'</span></div>'+
+        '<div class="actions"><button type="button" class="primary" data-act="task-start" data-id="'+esc(t.id)+'" data-name="'+esc(t.name)+'"'+(t.running?' disabled':'')+'>在电脑后台启动</button></div></div>';
+    }).join('');
+  }
+
+  function renderSchedules(list,paused){
+    $('schedulerState').textContent=paused?'全局调度器当前处于暂停状态':'定时调度器正常运行中（下表为单条规则开关）';
+    if(!list.length){$('schedulesList').innerHTML='<div class="empty">暂无定时规则</div>';return}
+    $('schedulesList').innerHTML=list.map(function(s){
+      var rule=s.cronExpr?('Cron '+s.cronExpr):(s.intervalMin?('每 '+s.intervalMin+' 分钟'):'未设置周期');
+      return '<div class="card"><div class="row"><div><div class="title">'+esc(s.taskId)+'</div><div class="meta">'+esc(rule)+'</div></div>'+
+        '<button type="button" class="'+(s.enabled?'warn-btn':'primary')+'" data-act="sched-toggle" data-id="'+esc(s.id)+'" data-enabled="'+(s.enabled?'0':'1')+'">'+(s.enabled?'暂停':'启用')+'</button></div></div>';
+    }).join('');
+  }
+
+  function renderAll(data){
+    lastData=data;
+    renderApprovals(data.aiRuns||[]);
+    renderRuns(data.runs||[]);
+    renderAiRuns(data.aiRuns||[]);
+    renderTasks(data.tasks||[]);
+    renderSchedules(data.schedules||[],data.schedulerPaused);
+  }
+
+  function refreshOverview(){
+    if(!token)return Promise.resolve();
+    var seq=++refreshSeq;
+    return request('/api/overview',{},true).then(function(data){
+      if(seq!==refreshSeq||!token)return;
+      $('connBanner').hidden=true;$('connDot').textContent='已连接';$('connDot').className='badge ok';
+      $('lastRefresh').textContent='更新于 '+new Date().toLocaleTimeString();
+      renderAll(data);
+      if(detailTarget){loadDetail(detailTarget.kind,detailTarget.id,true)}
+    }).catch(function(err){
+      if(seq!==refreshSeq||!token)return;
+      if(err.name!=='AbortError'&&err.status===401)return;
+      $('connDot').textContent='重连中';$('connDot').className='badge bad';
+      $('connBanner').textContent='与电脑的连接暂时中断，正在自动重试。未收到最新状态前，请先不要重复点停止或审批。';
+      $('connBanner').hidden=false;
+    });
+  }
+
+  function loadDetail(kind,id,silent){
+    var seq=++detailSeq;
+    detailTarget={kind:kind,id:id};
+    var endpoint=kind==='ai'?'/api/ai/detail':'/api/runs/detail';
+    return request(endpoint,{runId:id},true).then(function(d){
+      if(seq!==detailSeq)return;
+      $('detailSection').hidden=false;
+      $('detailTitle').textContent=kind==='ai'?'AI 会话过程':'运行详情 · '+(d.workflowName||id);
+      var events=(d.events||[]).map(function(ev){return '<div class="log-line">'+esc(typeof ev==='string'?ev:(ev.message||ev.event||JSON.stringify(ev)))+'</div>'}).join('');
+      var html='<div class="meta">'+(d.pagesVisited!=null?('页数 '+esc(d.pagesVisited)+' · 数据 '+esc(d.totalRows)+' 条 · '):'')+'状态 '+esc(statusLabel(d.status))+'</div>';
+      if(d.error)html+='<div class="notice err" style="margin-top:8px">'+esc(d.error)+'</div>';
+      html+='<div class="log-box">'+(events||'<div class="meta">暂无日志</div>')+'</div>';
+      if(d.rows&&d.rows.length&&d.columns&&d.columns.length){
+        var cols=d.columns.slice(0,8);
+        html+='<h2>最近 '+Math.min(d.rows.length,20)+' 条预览数据</h2><div class="table-wrap"><table><thead><tr>'+cols.map(function(c){return '<th>'+esc(c)+'</th>'}).join('')+'</tr></thead><tbody>'+
+          d.rows.map(function(row){return '<tr>'+cols.map(function(c){return '<td>'+esc(row&&row[c]!=null?row[c]:'')+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>';
+      }
+      $('detailBody').innerHTML=html;
+      if(!silent)$('detailSection').scrollIntoView({behavior:'smooth',block:'nearest'});
+    }).catch(function(err){if(!silent)toast(err.message||'读取详情失败',true)});
+  }
+
+  function mutate(fn,successMsg){
+    return fn().then(function(){toast(successMsg);return new Promise(function(r){setTimeout(r,350)}).then(function(){return refreshOverview(true)})}).catch(function(err){toast(err.message||'操作未成功',true);refreshOverview(true)});
+  }
+
+  document.addEventListener('click',function(e){
+    var tabBtn=e.target.closest('[data-tab]');
+    if(tabBtn){
+      activeTab=tabBtn.getAttribute('data-tab');
+      document.querySelectorAll('[data-tab]').forEach(function(b){b.classList.toggle('active',b===tabBtn)});
+      ['runs','tasks','schedules'].forEach(function(k){$('tab-'+k).hidden=k!==activeTab});
+      return;
+    }
+    var btn=e.target.closest('[data-act]');
+    if(!btn||btn.disabled)return;
+    var act=btn.getAttribute('data-act'),id=btn.getAttribute('data-id');
+    if(act==='forget'){
+      token='';localStorage.removeItem(TOKEN_KEY);detailTarget=null;$('detailSection').hidden=true;showPair('本机已退出连接。下次可输入电脑上的新配对码重新进入。');
+    }else if(act==='close-detail'){detailTarget=null;detailSeq++;$('detailSection').hidden=true}
+    else if(act==='run-detail'){loadDetail('run',id,false)}
+    else if(act==='ai-detail'){loadDetail('ai',id,false)}
+    else if(act==='run-pause'){mutate(function(){return request('/api/runs/control',{runId:id,action:'pause'})},'已发送暂停指令')}
+    else if(act==='run-resume'){mutate(function(){return request('/api/runs/control',{runId:id,action:'resume'})},'已发送继续指令')}
+    else if(act==='run-stop'){mutate(function(){return request('/api/runs/control',{runId:id,action:'stop'})},'已发送停止指令')}
+    else if(act==='task-start'){
+      if(!window.confirm('在电脑后台启动「'+(btn.getAttribute('data-name')||'该任务')+'」？'))return;
+      mutate(function(){return request('/api/runs/start',{taskId:id})},'任务已启动');
+    }else if(act==='ai-approve'){
+      if(!window.confirm('允许 AI 执行这次写入或命令操作吗？'))return;
+      mutate(function(){return request('/api/ai/control',{runId:id,action:'approve_write'})},'已批准这次操作');
+    }else if(act==='ai-reject'){
+      mutate(function(){return request('/api/ai/control',{runId:id,action:'reject_write'})},'已拒绝这次操作');
+    }else if(act==='ai-stop'){
+      mutate(function(){return request('/api/ai/control',{runId:id,action:'stop'})},'已发送中断指令');
+    }else if(act==='sched-toggle'){
+      var en=btn.getAttribute('data-enabled')==='1';
+      mutate(function(){return request('/api/schedules/toggle',{id:id,enabled:en})},en?'已启用定时规则':'已暂停定时规则');
+    }
+  });
+  $('taskSearch').addEventListener('input',function(){if(lastData)renderTasks(lastData.tasks||[])});
+
+  setInterval(function(){if(token&&document.visibilityState==='visible')refreshOverview()},2500);
+  if(token){showApp();refreshOverview(true)}else{showPair(urlCode?'请在电脑上确认配对码后完成配对':'');if(urlCode)$('pairCode').focus()}
+})();
+</script>
+</body>
+</html>

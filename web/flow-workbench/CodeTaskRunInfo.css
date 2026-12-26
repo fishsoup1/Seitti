@@ -1,0 +1,105 @@
+@layer features {
+  .fw2-code-name-btn {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--mon-ink);
+    font: inherit;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .fw2-code-name-btn:hover {
+    color: var(--mon-ink-2);
+    text-decoration: underline;
+  }
+
+  .fw2-code-name-btn:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  .fw2-runinfo-card {
+    width: min(480px, 96vw);
+  }
+
+  .fw2-runinfo-title {
+    font-size: var(--text-md, 14px);
+  }
+
+  .fw2-runinfo-body {
+    gap: 10px;
+  }
+
+  .fw2-runinfo-ident {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    min-width: 0;
+  }
+
+  .fw2-runinfo-name {
+    min-width: 0;
+    font-size: var(--text-base, 13px);
+    font-weight: 600;
+    color: var(--mon-ink);
+    overflow-wrap: anywhere;
+  }
+
+  .fw2-runinfo-version {
+    flex: none;
+    font-size: var(--text-sm, 12px);
+    color: var(--mon-muted);
+  }
+
+  .fw2-runinfo-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid var(--mon-card-line);
+    border-radius: 9px;
+    background: var(--mon-card);
+  }
+
+  .fw2-runinfo-row {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 10px;
+    align-items: baseline;
+    font-size: var(--text-sm, 12px);
+    line-height: 1.55;
+  }
+
+  .fw2-runinfo-row-label {
+    color: var(--mon-muted);
+  }
+
+  .fw2-runinfo-row-value {
+    color: var(--mon-ink-2);
+    overflow-wrap: anywhere;
+  }
+
+  .fw2-runinfo-row-value[data-tone="warn"] {
+    color: var(--mon-pill-pause-ink);
+  }
+
+  .fw2-runinfo-note {
+    margin: 0;
+    font-size: var(--text-sm, 12px);
+    line-height: 1.5;
+    color: var(--mon-muted);
+  }
+
+  .fw2-runinfo-error-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+}

@@ -1,0 +1,210 @@
+@layer features {
+  .fw2-code-rev-btn {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--mon-muted);
+    font: inherit;
+    font-size: var(--text-sm, 12px);
+    line-height: 1.35;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .fw2-code-rev-btn:hover {
+    color: var(--mon-ink-2);
+    text-decoration: underline;
+  }
+
+  .fw2-code-rev-btn:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  .fw2-revrev-card {
+    width: min(560px, 96vw);
+  }
+
+  .fw2-revrev-title {
+    font-size: var(--text-md, 14px);
+  }
+
+  .fw2-revrev-body {
+    gap: 10px;
+  }
+
+  .fw2-revrev-ident {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    min-width: 0;
+  }
+
+  .fw2-revrev-name {
+    min-width: 0;
+    font-size: var(--text-base, 13px);
+    font-weight: 600;
+    color: var(--mon-ink);
+    overflow-wrap: anywhere;
+  }
+
+  .fw2-revrev-version {
+    flex: none;
+    font-size: var(--text-sm, 12px);
+    color: var(--mon-muted);
+  }
+
+  .fw2-revrev-scope {
+    margin: 0;
+    padding: 7px 10px;
+    border: 1px solid var(--mon-card-line);
+    border-radius: 8px;
+    background: var(--mon-card);
+    color: var(--mon-ink-2);
+    font-size: var(--text-sm, 12px);
+    line-height: 1.5;
+  }
+
+  .fw2-revrev-note {
+    margin: 0;
+    font-size: var(--text-sm, 12px);
+    line-height: 1.5;
+    color: var(--mon-muted);
+    overflow-wrap: anywhere;
+  }
+
+  .fw2-revrev-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid var(--mon-card-line);
+    border-radius: 9px;
+    background: var(--mon-card);
+  }
+
+  .fw2-revrev-item-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 10px;
+    min-width: 0;
+  }
+
+  .fw2-revrev-label-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 8px;
+    min-width: 0;
+  }
+
+  .fw2-revrev-kicker {
+    font-size: var(--text-sm, 12px);
+    color: var(--mon-muted);
+  }
+
+  .fw2-revrev-label {
+    min-width: 0;
+    font-size: var(--text-base, 13px);
+    font-weight: 600;
+    color: var(--mon-ink);
+    overflow-wrap: anywhere;
+  }
+
+  .fw2-revrev-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 22px;
+    padding: 0 8px;
+    border: 1px solid var(--mon-card-line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--mon-ink-2);
+    font-size: var(--text-xs, 11px);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .fw2-revrev-badge[data-tone="warn"] {
+    border-color: var(--warn-border);
+    background: var(--mon-pill-pause-bg);
+    color: var(--mon-pill-pause-ink);
+  }
+
+  .fw2-revrev-meta {
+    font-size: var(--text-sm, 12px);
+    line-height: 1.45;
+    color: var(--mon-muted);
+    overflow-wrap: anywhere;
+  }
+
+  .fw2-revrev-candidates {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .fw2-revrev-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px;
+    border: 1px solid var(--mon-card-line);
+    border-radius: 8px;
+    background: var(--mon-card);
+  }
+
+  .fw2-revrev-item[data-verifiable="false"] {
+    border-color: var(--warn-border);
+  }
+
+  .fw2-revrev-diff {
+    font-size: var(--t3s-code-size, 12px);
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--mon-ink-2);
+    overflow-wrap: anywhere;
+  }
+
+  .fw2-revrev-error-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .fw2-revrev-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .fw2-revrev-pager {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .fw2-revrev-page {
+    font-size: var(--text-sm, 12px);
+    color: var(--mon-muted);
+  }
+
+  .fw2-revrev-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-left: auto;
+  }
+}

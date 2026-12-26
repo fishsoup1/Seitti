@@ -1,0 +1,17 @@
+{
+  "name": "js-beautify",
+  "version": "2.0.3",
+  "license": "MIT",
+  "url": "https://registry.npmjs.org/js-beautify/-/js-beautify-2.0.3.tgz",
+  "integrity": "sha512-cyFbh3tkPhknnTD/0bLf0T0yy2ZIbqL05mttzbt4y1Zfr7NxqXQZ62dkBLKs3oHH/lpjmDRAnciJiSUyOy8XwQ==",
+  "files": {
+    "beautifier.cjs": {
+      "upstream": "package/js/lib/beautifier.min.js",
+      "sha256": "921fbb92e4042e4cf07985d402c26e1f577c109f9b19ccf7e98005cc3d461212"
+    },
+    "LICENSE": {
+      "upstream": "package/LICENSE",
+      "sha256": "2829716775dfdac45467d7384d8eb1bcaa1ae186994eedca0f513fb09038c134"
+    }
+  }
+}

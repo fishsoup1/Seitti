@@ -1,0 +1,470 @@
+{
+  "contract_version": "opensilk.phase1.contract/v1",
+  "plan_schema": "opensilk.phase1.plan/v1",
+  "default_requested_concurrency": 8,
+  "max_requested_concurrency": 16,
+  "unconfigured_in_flight_limit": 1,
+  "unconfigured_min_interval_ms": 1000,
+  "policy_cases": [
+    {
+      "name": "unconfigured_default_one_and_1s",
+      "input": {
+        "requested_concurrency": 8,
+        "site_rule": null,
+        "cross_task_quota": null,
+        "memory_recommendation": 16,
+        "acceleration_active": false
+      },
+      "expected": {
+        "in_flight_limit": 1,
+        "min_interval_ms": 1000,
+        "explicit_quota": false,
+        "acceleration_active": false,
+        "site_limit_before_memory": 1,
+        "cross_task_applied": false
+      }
+    },
+    {
+      "name": "unconfigured_site_rule_is_ignored",
+      "input": {
+        "requested_concurrency": 8,
+        "site_rule": {
+          "site_key": "http://127.0.0.1:8811",
+          "explicit_authorized": false,
+          "max_in_flight": 8,
+          "min_interval_ms": 0,
+          "owned_local_demo": false,
+          "simulated_quota": null
+        },
+        "cross_task_quota": null,
+        "memory_recommendation": 16,
+        "acceleration_active": false
+      },
+      "expected": {
+        "in_flight_limit": 1,
+        "min_interval_ms": 1000,
+        "explicit_quota": false,
+        "acceleration_active": false,
+        "site_limit_before_memory": 1,
+        "cross_task_applied": false
+      }
+    },
+    {
+      "name": "explicit_rule_uses_requested_cap",
+      "input": {
+        "requested_concurrency": 3,
+        "site_rule": {
+          "site_key": "http://127.0.0.1:8811",
+          "explicit_authorized": true,
+          "max_in_flight": 8,
+          "min_interval_ms": 100,
+          "owned_local_demo": false,
+          "simulated_quota": null
+        },
+        "cross_task_quota": null,
+        "memory_recommendation": 16,
+        "acceleration_active": false
+      },
+      "expected": {
+        "in_flight_limit": 3,
+        "min_interval_ms": 100,
+        "explicit_quota": true,
+        "acceleration_active": false,
+        "site_limit_before_memory": 8,
+        "cross_task_applied": false
+      }
+    },
+    {
+      "name": "requested_default_eight",
+      "input": {
+        "requested_concurrency": 8,
+        "site_rule": {
+          "site_key": "http://127.0.0.1:8811",
+          "explicit_authorized": true,
+          "max_in_flight": 8,
+          "min_interval_ms": 50,
+          "owned_local_demo": false,
+          "simulated_quota": null
+        },
+        "cross_task_quota": null,
+        "memory_recommendation": 16,
+        "acceleration_active": false
+      },
+      "expected": {
+        "in_flight_limit": 8,
+        "min_interval_ms": 50,
+        "explicit_quota": true,
+        "acceleration_active": false,
+        "site_limit_before_memory": 8,
+        "cross_task_applied": false
+      }
+    },
+    {
+      "name": "requested_upper_bound_sixteen",
+      "input": {
+        "requested_concurrency": 16,
+        "site_rule": {
+          "site_key": "http://127.0.0.1:8811",
+          "explicit_authorized": true,
+          "max_in_flight": 16,
+          "min_interval_ms": 0,
+          "owned_local_demo": false,
+          "simulated_quota": null
+        },
+        "cross_task_quota": null,
+        "memory_recommendation": 16,
+        "acceleration_active": false
+      },
+      "expected": {
+        "in_flight_limit": 16,
+        "min_interval_ms": 0,
+        "explicit_quota": true,
+        "acceleration_active": false,
+        "site_limit_before_memory": 16,
+        "cross_task_applied": false
+      }
+    },
+    {
+      "name": "cross_task_quota_lowers_cap_and_raises_interval",
+      "input": {
+        "requested_concurrency": 8,
+        "site_rule": {
+          "site_key": "http://127.0.0.1:8811",
+          "explicit_authorized": true,
+          "max_in_flight": 8,
+          "min_interval_ms": 50,
+          "owned_local_demo": false,
+          "simulated_quota": null
+        },
+        "cross_task_quota": {
+          "max_in_flight": 2,
+          "min_interval_ms": 300
+        },
+        "memory_recommendation": 16,
+        "acceleration_active": false
+      },
+      "expected": {
+        "in_flight_limit": 2,
+        "min_interval_ms": 300,
+        "explicit_quota": true,
+        "acceleration_active": false,
+        "site_limit_before_memory": 2,
+        "cross_task_applied": true
+      }
+    },
+    {
+      "name": "memory_recommendation_lowers_cap",
+      "input": {
+        "requested_concurrency": 8,
+        "site_rule": {
+          "site_key": "http://127.0.0.1:8811",
+          "explicit_authorized": true,
+          "max_in_flight": 8,
+          "min_interval_ms": 50,
+          "owned_local_demo": false,
+          "simulated_quota": null
+        },
+        "cross_task_quota": null,
+        "memory_recommendation": 3,
+        "acceleration_active": false
+      },
+      "expected": {
+        "in_flight_limit": 3,
+        "min_interval_ms": 50,
+        "explicit_quota": true,
+        "acceleration_active": false,
+        "site_limit_before_memory": 8,
+        "cross_task_applied": false
+      }
+    },
+    {
+      "name": "memory_zero_stops_dispatch_without_changing_interval",
+      "input": {
+        "requested_concurrency": 8,
+        "site_rule": {
+          "site_key": "http://127.0.0.1:8811",
+          "explicit_authorized": true,
+          "max_in_flight": 8,
+          "min_interval_ms": 50,
+          "owned_local_demo": false,
+          "simulated_quota": null
+        },
+        "cross_task_quota": null,
+        "memory_recommendation": 0,
+        "acceleration_active": false
+      },
+      "expected": {
+        "in_flight_limit": 0,
+        "min_interval_ms": 50,
+        "explicit_quota": true,
+        "acceleration_active": false,
+        "site_limit_before_memory": 8,
+        "cross_task_applied": false
+      }
+    },
+    {
+      "name": "simulated_local_demo_acceleration_respects_cross_task_quota",
+      "input": {
+        "requested_concurrency": 8,
+        "site_rule": {
+          "site_key": "http://127.0.0.1:8811",
+          "explicit_authorized": true,
+          "max_in_flight": 2,
+          "min_interval_ms": 500,
+          "owned_local_demo": true,
+          "simulated_quota": {
+            "max_in_flight": 8,
+            "min_interval_ms": 10
+          }
+        },
+        "cross_task_quota": {
+          "max_in_flight": 4,
+          "min_interval_ms": 20
+        },
+        "memory_recommendation": 16,
+        "acceleration_active": true
+      },
+      "expected": {
+        "in_flight_limit": 4,
+        "min_interval_ms": 20,
+        "explicit_quota": true,
+        "acceleration_active": true,
+        "site_limit_before_memory": 4,
+        "cross_task_applied": true
+      }
+    },
+    {
+      "name": "stop_acceleration_restores_baseline_site_rule",
+      "input": {
+        "requested_concurrency": 8,
+        "site_rule": {
+          "site_key": "http://127.0.0.1:8811",
+          "explicit_authorized": true,
+          "max_in_flight": 2,
+          "min_interval_ms": 500,
+          "owned_local_demo": true,
+          "simulated_quota": {
+            "max_in_flight": 8,
+            "min_interval_ms": 10
+          }
+        },
+        "cross_task_quota": {
+          "max_in_flight": 4,
+          "min_interval_ms": 20
+        },
+        "memory_recommendation": 16,
+        "acceleration_active": false
+      },
+      "expected": {
+        "in_flight_limit": 2,
+        "min_interval_ms": 500,
+        "explicit_quota": true,
+        "acceleration_active": false,
+        "site_limit_before_memory": 2,
+        "cross_task_applied": true
+      }
+    },
+    {
+      "name": "simulated_quota_without_owned_demo_is_rejected",
+      "input": {
+        "requested_concurrency": 8,
+        "site_rule": {
+          "site_key": "http://127.0.0.1:8811",
+          "explicit_authorized": true,
+          "max_in_flight": 2,
+          "min_interval_ms": 500,
+          "owned_local_demo": false,
+          "simulated_quota": {
+            "max_in_flight": 8,
+            "min_interval_ms": 10
+          }
+        },
+        "cross_task_quota": null,
+        "memory_recommendation": 16,
+        "acceleration_active": true
+      },
+      "expect_error": true
+    },
+    {
+      "name": "simulated_quota_without_explicit_authorization_is_rejected",
+      "input": {
+        "requested_concurrency": 8,
+        "site_rule": {
+          "site_key": "http://127.0.0.1:8811",
+          "explicit_authorized": false,
+          "max_in_flight": 2,
+          "min_interval_ms": 500,
+          "owned_local_demo": true,
+          "simulated_quota": {
+            "max_in_flight": 8,
+            "min_interval_ms": 10
+          }
+        },
+        "cross_task_quota": null,
+        "memory_recommendation": 16,
+        "acceleration_active": true
+      },
+      "expect_error": true
+    },
+    {
+      "name": "acceleration_without_simulated_quota_is_rejected",
+      "input": {
+        "requested_concurrency": 8,
+        "site_rule": {
+          "site_key": "http://127.0.0.1:8811",
+          "explicit_authorized": true,
+          "max_in_flight": 2,
+          "min_interval_ms": 500,
+          "owned_local_demo": true,
+          "simulated_quota": null
+        },
+        "cross_task_quota": null,
+        "memory_recommendation": 16,
+        "acceleration_active": true
+      },
+      "expect_error": true
+    },
+    {
+      "name": "cross_task_interval_can_only_increase_default_interval",
+      "input": {
+        "requested_concurrency": 8,
+        "site_rule": null,
+        "cross_task_quota": {
+          "max_in_flight": 8,
+          "min_interval_ms": 2500
+        },
+        "memory_recommendation": 16,
+        "acceleration_active": false
+      },
+      "expected": {
+        "in_flight_limit": 1,
+        "min_interval_ms": 2500,
+        "explicit_quota": false,
+        "acceleration_active": false,
+        "site_limit_before_memory": 1,
+        "cross_task_applied": true
+      }
+    }
+  ],
+  "url_cases": [
+    {
+      "url": "http://127.0.0.1:8811/page/0",
+      "valid": true,
+      "site_key": "http://127.0.0.1:8811"
+    },
+    {
+      "url": "http://127.0.0.1/page/0?q=demo",
+      "valid": true,
+      "site_key": "http://127.0.0.1"
+    },
+    {
+      "url": "http://127.0.0.1:8811",
+      "valid": true,
+      "site_key": "http://127.0.0.1:8811"
+    },
+    {
+      "url": "https://127.0.0.1:8811/page/0",
+      "valid": false
+    },
+    {
+      "url": "http://example.invalid/page/0",
+      "valid": false
+    },
+    {
+      "url": "http://localhost:8811/page/0",
+      "valid": false
+    },
+    {
+      "url": "http://user:pass@127.0.0.1:8811/page/0",
+      "valid": false
+    },
+    {
+      "url": "http://127.0.0.1:8811/page/0#fragment",
+      "valid": false
+    },
+    {
+      "url": "ftp://127.0.0.1:8811/page/0",
+      "valid": false
+    },
+    {
+      "url": "http://127.0.0.1:0/page/0",
+      "valid": false
+    },
+    {
+      "url": "http://127.0.0.1:99999/page/0",
+      "valid": false
+    },
+    {
+      "url": "http://127.0.0.1:8811/page/a b",
+      "valid": false
+    }
+  ],
+  "access_cases": [
+    {
+      "status": 200,
+      "headers": {"content-type": "application/json"},
+      "body": "{\"items\":[]}",
+      "expected": null
+    },
+    {
+      "status": 429,
+      "headers": {"retry-after": "60"},
+      "body": "{\"error\":\"rate_limited\"}",
+      "expected": "http_429"
+    },
+    {
+      "status": 403,
+      "headers": {},
+      "body": "forbidden",
+      "expected": "http_403"
+    },
+    {
+      "status": 401,
+      "headers": {},
+      "body": "unauthorized",
+      "expected": "http_401"
+    },
+    {
+      "status": 451,
+      "headers": {},
+      "body": "unavailable for legal reasons",
+      "expected": "http_451"
+    },
+    {
+      "status": 407,
+      "headers": {},
+      "body": "proxy authentication required",
+      "expected": "http_407"
+    },
+    {
+      "status": 503,
+      "headers": {"retry-after": "120"},
+      "body": "service unavailable",
+      "expected": "http_503_retry_or_challenge"
+    },
+    {
+      "status": 503,
+      "headers": {"content-type": "text/plain"},
+      "body": "temporary backend error",
+      "expected": null
+    },
+    {
+      "status": 200,
+      "headers": {"content-type": "text/html"},
+      "body": "<html><title>Just a moment...</title></html>",
+      "expected": "challenge"
+    },
+    {
+      "status": 200,
+      "headers": {"cf-mitigated": "challenge", "content-type": "text/html"},
+      "body": "<html>checking your browser</html>",
+      "expected": "challenge"
+    },
+    {
+      "status": 200,
+      "headers": {"content-type": "text/html"},
+      "body": "<html>captcha-delivery</html>",
+      "expected": "challenge"
+    }
+  ]
+}

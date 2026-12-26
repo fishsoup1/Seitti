@@ -1,0 +1,23 @@
+[package]
+name = "opensilk-phase3"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "OpenSilk Phase 3 standard Playwright worker control extension over the Phase 2 Rust ledger"
+
+[lib]
+name = "opensilk_phase3"
+path = "src/lib.rs"
+
+[[bin]]
+name = "opensilk-phase3-adapter"
+path = "src/bin/opensilk_phase3_adapter.rs"
+
+[dependencies]
+opensilk-phase2 = { path = "../../phase2/rust" }
+rusqlite = { version = "=0.32.1", features = ["bundled"] }
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = "=1.0.150"
+
+[dev-dependencies]
+tempfile = "=3.24.0"

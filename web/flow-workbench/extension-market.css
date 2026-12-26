@@ -1,0 +1,127 @@
+@layer features {
+  .os-em-shell {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  .os-em-modebar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+
+  .os-em-panel {
+    min-width: 0;
+  }
+
+  .os-em-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+
+  .os-em-note {
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+
+  .os-em-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-3);
+    align-items: end;
+  }
+
+  .os-em-search-field {
+    min-width: 0;
+  }
+
+  .os-em-row-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .os-em-preview {
+    min-width: 0;
+  }
+
+  .os-em-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2) var(--space-4);
+    margin: 0;
+  }
+
+  .os-em-preview-grid > div {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    min-width: 0;
+  }
+
+  .os-em-preview-grid dt {
+    color: var(--muted);
+    font-size: var(--text-sm);
+    font-weight: var(--fw-medium);
+  }
+
+  .os-em-preview-grid dd {
+    margin: 0;
+    color: var(--fg);
+    overflow-wrap: anywhere;
+  }
+
+  .os-em-preview-grid dd code {
+    font-family: var(--mono);
+    color: var(--code-ink);
+    overflow-wrap: anywhere;
+  }
+
+  .os-em-preview-wide {
+    grid-column: 1 / -1;
+  }
+
+  .os-em-snapshot-block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    min-width: 0;
+  }
+
+  .os-em-snapshot {
+    margin: 0;
+    max-height: 190px;
+    overflow: auto;
+    padding: var(--space-3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--glass-well);
+    color: var(--code-ink);
+    font-family: var(--mono);
+    font-size: var(--text-sm);
+    line-height: var(--lh-base);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .os-em-snapshot code {
+    font-family: var(--mono);
+    color: var(--code-ink);
+  }
+
+  .os-em-installed-note {
+    margin: 0;
+  }
+
+  @media (max-width: 720px) {
+    .os-em-toolbar,
+    .os-em-preview-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

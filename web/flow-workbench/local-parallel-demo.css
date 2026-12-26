@@ -1,0 +1,436 @@
+.lp-demo {
+  --lp-gap: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--lp-gap);
+  width: 100%;
+  min-width: 0;
+  color: var(--fw-ink);
+  font-size: var(--text-base, 13px);
+  line-height: 1.5;
+}
+
+.lp-demo * {
+  box-sizing: border-box;
+}
+
+.lp-demo-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px;
+  background: var(--fw-card);
+  border: 1px solid var(--fw-border);
+  border-radius: 10px;
+}
+
+.lp-demo-head-text {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.lp-demo-head-text strong {
+  display: block;
+  font-size: var(--text-md, 14px);
+  margin-bottom: 4px;
+}
+
+.lp-demo p {
+  margin: 0;
+  color: var(--fw-muted);
+}
+
+.lp-demo code {
+  font-family: var(--fw-code);
+  font-size: var(--t3s-code-size, 12px);
+  color: var(--fw-ink);
+}
+
+.lp-pill {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--fw-border);
+  background: var(--fw-well);
+  color: var(--fw-muted);
+  font-size: var(--text-xs, 11px);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.lp-pill[data-tone='ok'] {
+  border-color: var(--ok-border, var(--fw-border));
+  background: var(--ok-soft, var(--fw-well));
+  color: var(--ok, var(--fw-ink));
+}
+
+.lp-pill[data-tone='info'] {
+  border-color: var(--primary);
+  color: var(--fw-ink);
+}
+
+.lp-pill[data-tone='warn'] {
+  border-color: var(--warn-border, var(--fw-border));
+  background: var(--warn-soft, var(--fw-well));
+  color: var(--warn, var(--fw-ink));
+}
+
+.lp-banner {
+  padding: 8px 10px;
+  border: 1px solid var(--fw-border);
+  border-radius: 8px;
+  background: var(--fw-well);
+  overflow-wrap: anywhere;
+}
+
+.lp-banner[data-tone='bad'] {
+  border-color: var(--bad-border, var(--fw-border));
+  background: var(--bad-soft, var(--fw-well));
+  color: var(--bad, var(--fw-ink));
+}
+
+.lp-banner[data-tone='ok'] {
+  border-color: var(--ok-border, var(--fw-border));
+  background: var(--ok-soft, var(--fw-well));
+  color: var(--ok, var(--fw-ink));
+}
+
+.lp-banner[data-tone='info'] {
+  color: var(--fw-muted);
+}
+
+.lp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px;
+  background: var(--fw-card);
+  border: 1px solid var(--fw-border);
+  border-radius: 10px;
+}
+
+.lp-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.lp-card-head > div {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.lp-card h4 {
+  margin: 0 0 4px;
+  font-size: var(--text-md, 14px);
+  line-height: 1.4;
+}
+
+.lp-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  min-width: 0;
+}
+
+.lp-form-grid-3 {
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+}
+
+.lp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.lp-field > span {
+  color: var(--fw-muted);
+  font-size: var(--text-sm, 12px);
+  overflow-wrap: anywhere;
+}
+
+.lp-field input,
+.lp-field select,
+.lp-field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 7px 9px;
+  border: 1px solid var(--fw-border);
+  border-radius: 7px;
+  background: var(--fw-well);
+  color: var(--fw-ink);
+  font: inherit;
+}
+
+.lp-field textarea {
+  resize: vertical;
+  min-height: 64px;
+  font-family: var(--fw-code);
+  font-size: var(--text-xs, 11px);
+}
+
+.lp-field input:focus-visible,
+.lp-field select:focus-visible,
+.lp-field textarea:focus-visible,
+.lp-demo button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.lp-field input:disabled,
+.lp-field select:disabled,
+.lp-field textarea:disabled {
+  opacity: 0.55;
+}
+
+.lp-subsection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--fw-line);
+}
+
+.lp-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  color: var(--fw-muted);
+  overflow-wrap: anywhere;
+}
+
+.lp-check input {
+  flex: 0 0 auto;
+  margin-top: 3px;
+  accent-color: var(--primary);
+}
+
+.lp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.lp-demo button {
+  max-width: 100%;
+  min-height: 32px;
+  padding: 6px 12px;
+  border: 1px solid var(--fw-border);
+  border-radius: 7px;
+  background: var(--fw-pop);
+  color: var(--fw-ink);
+  font: inherit;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.lp-demo button:hover:not(:disabled) {
+  border-color: var(--primary);
+}
+
+.lp-demo button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.lp-demo button.lp-primary {
+  border-color: transparent;
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.lp-demo button.lp-danger {
+  border-color: var(--bad-border, var(--fw-border));
+  color: var(--bad, var(--fw-ink));
+}
+
+.lp-hint,
+.lp-meta-line,
+.lp-footnote {
+  color: var(--fw-muted);
+  font-size: var(--text-xs, 11px);
+  overflow-wrap: anywhere;
+}
+
+.lp-empty {
+  padding: 12px;
+  border: 1px dashed var(--fw-border);
+  border-radius: 8px;
+  color: var(--fw-muted);
+  background: var(--fw-well);
+}
+
+.lp-kv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 8px;
+  margin: 0;
+  min-width: 0;
+}
+
+.lp-kv-grid > div {
+  min-width: 0;
+  padding: 8px 9px;
+  background: var(--fw-well);
+  border: 1px solid var(--fw-line);
+  border-radius: 7px;
+}
+
+.lp-kv-grid dt {
+  color: var(--fw-muted);
+  font-size: var(--text-xs, 11px);
+  margin-bottom: 2px;
+}
+
+.lp-kv-grid dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.lp-progress-head,
+.lp-memory-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  min-width: 0;
+}
+
+.lp-demo progress {
+  width: 100%;
+  height: 8px;
+  accent-color: var(--primary);
+}
+
+.lp-shards {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.lp-shard-row {
+  display: grid;
+  grid-template-columns: minmax(88px, auto) minmax(90px, 1fr) minmax(140px, auto);
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid var(--fw-line);
+  border-radius: 7px;
+  background: var(--fw-well);
+}
+
+.lp-shard-name {
+  font-weight: 600;
+}
+
+.lp-shard-meta {
+  color: var(--fw-muted);
+  font-size: var(--text-xs, 11px);
+  overflow-wrap: anywhere;
+}
+
+.lp-memory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 8px;
+  min-width: 0;
+}
+
+.lp-memory-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 8px 9px;
+  border: 1px solid var(--fw-line);
+  border-radius: 7px;
+  background: var(--fw-well);
+}
+
+.lp-memory-grid span {
+  color: var(--fw-muted);
+  font-size: var(--text-xs, 11px);
+}
+
+.lp-memory-grid strong {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.lp-event-list,
+.lp-block-list,
+.lp-output-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.lp-event-row,
+.lp-block-row,
+.lp-output-row {
+  padding: 5px 7px;
+  border-radius: 6px;
+  background: var(--fw-well);
+  border: 1px solid var(--fw-line);
+  color: var(--fw-muted);
+  font-family: var(--fw-code);
+  font-size: var(--text-xs, 11px);
+  overflow-wrap: anywhere;
+}
+
+.lp-review {
+  padding: 10px;
+  border: 1px solid var(--warn-border, var(--fw-border));
+  border-radius: 8px;
+  background: var(--warn-soft, var(--fw-well));
+}
+
+.lp-footnote {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 0 2px;
+}
+
+@media (max-width: 560px) {
+  .lp-card,
+  .lp-demo-head {
+    padding: 10px;
+  }
+
+  .lp-shard-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .lp-actions > button {
+    flex: 1 1 auto;
+  }
+
+  .lp-kv-grid,
+  .lp-memory-grid,
+  .lp-form-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,117 @@
+/* Shared Bento workbench geometry & responsive constraints. No native page CSS. */
+:root{--workbar-gap:10px;--workbar-pad:var(--gap)}
+#tools>header,#system>header{
+  gap:var(--workbar-gap);padding-inline:var(--workbar-pad);
+}
+.settings-body,#toolNavList{
+  scroll-padding-block:10px;scrollbar-gutter:stable;overscroll-behavior:contain
+}
+
+/* Settings route modal shell — full-window scrim, centered adaptive large modal
+   (--modal-lg-w × --modal-lg-h) with 24px viewport inset, 150ms opacity/scale transition. */
+#systemModal.app-modal{
+  position:fixed;inset:0;z-index:var(--z-titlebar);isolation:isolate; /* must sit above #titlebar (z-index 60, earlier in DOM) so the scrim dims the whole window like the usage modal */
+  min-width:0;min-height:0;background:transparent;
+}
+#systemModal .app-modal-backdrop{
+  position:absolute;inset:0;z-index:var(--z-base);
+  background:var(--overlay-scrim);
+  transition:opacity 200ms ease;
+}
+#systemModal .app-modal-viewport{
+  position:absolute;inset:0;z-index:var(--z-sticky);
+  display:flex;align-items:center;justify-content:center;
+  padding:24px;-webkit-app-region:no-drag;
+}
+#system.app-modal-popup{
+  width:var(--modal-lg-w);height:var(--modal-lg-h);max-width:100%;max-height:100%;
+  overflow:hidden;
+  background:var(--pop);color:var(--fg);
+  border:1px solid var(--line-hover);
+  border-radius:var(--radius-lg);
+  box-shadow:none;
+  outline:none;transform-origin:center;
+  transition:opacity 150ms ease-out,transform 150ms ease-out;
+  -webkit-app-region:no-drag;
+}
+#systemModal:not(.is-closing) #system{animation:app-modal-in 150ms ease-out}
+#systemModal:not(.is-closing) .app-modal-backdrop{animation:app-modal-fade-in 200ms ease}
+#systemModal.is-closing #system{animation:app-modal-out 150ms ease-out forwards}
+#systemModal.is-closing .app-modal-backdrop{animation:app-modal-fade-out 200ms ease forwards}
+@keyframes app-modal-in{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:scale(1)}}
+@keyframes app-modal-out{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.985)}}
+@keyframes app-modal-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes app-modal-fade-out{from{opacity:1}to{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  #system.app-modal-popup,#systemModal .app-modal-backdrop{animation:none!important;transition:none!important}
+}
+
+/* Settings Master-Detail Layout (macOS System Settings / Linear / VS Code pattern) */
+#system{
+  display:grid;
+  grid-template-columns:212px minmax(0,1fr);
+  grid-template-rows:44px minmax(0,1fr);
+  height:100%;min-width:0;min-height:0;
+}
+#system>header{grid-column:2;grid-row:1;height:var(--header-h);padding:0 var(--page-pad-x);gap:var(--control-gap)}
+#system #settingsTitle{margin:0;font-size:var(--text-xl, 20px);font-weight:600;line-height:1.25;color:var(--ink);outline-offset:3px}
+
+#system .settings-rail{
+  grid-column:1;grid-row:1/-1;
+  display:flex;flex-direction:column;min-height:0;overflow:hidden;
+  padding:0;background:var(--subrail-surface);border-right:1px solid var(--hair);user-select:none;
+}
+#system .settings-rail-head{flex:none;display:flex;flex-direction:column;gap:var(--space-2);padding:var(--space-3) var(--space-3) var(--space-2)}
+#system .settings-search{
+  height:var(--row-sm);padding:0 10px 0 30px;font-size:var(--text-sm, 12px);color:var(--ink);
+  background:var(--glass-well) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%239499a2' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.6-3.6'/%3E%3C/svg%3E") 10px center/14px no-repeat;
+  border:1px solid var(--glass-line-soft);border-radius:var(--radius-rail-inner);text-overflow:ellipsis;
+}
+#system .settings-groups{
+  flex:1;min-height:0;display:flex;flex-direction:column;gap:2px;
+  padding:0 var(--space-3) var(--space-3);overflow-y:auto;overscroll-behavior:contain;
+}
+#system .settings-group-label{display:block;padding:var(--space-3) var(--space-2) var(--space-1);font-size:var(--text-xs, 11px);font-weight:500;color:var(--dim)}
+#system .settings-groups button{
+  width:100%;height:var(--row-sm);justify-content:flex-start;gap:var(--control-gap);padding:0 10px;
+  border:0;border-radius:var(--radius-rail-inner);background:transparent;color:var(--sidebar-ink);
+  font-size:var(--text-base, 13px);font-weight:500;text-align:left;box-shadow:none;
+}
+#system .settings-groups button:hover:not(:disabled){background:var(--glass-hover);border-color:transparent;color:var(--ink)}
+#system .settings-groups button[aria-pressed="true"]{background:var(--glass-selected);color:var(--ink);font-weight:600;box-shadow:inset 0 0 0 1px var(--glass-line-soft)}
+#system .settings-groups button[aria-pressed="true"]:hover:not(:disabled){background:var(--glass-selected)}
+#system .settings-body{
+  grid-column:2;grid-row:2;
+  display:flex;flex-direction:column;gap:var(--section-gap);min-width:0;min-height:0;
+  overflow-x:hidden;overflow-y:auto;padding:var(--page-pad-y) var(--page-pad-x) var(--space-6);background:var(--bg);
+}
+#system .settings-body > section{width:100%;max-width:800px;margin-inline:0;flex:none}
+#system .settings-body > :is(#settingsTrashSection,#settingsRuntimeSection,#settingsPrefsSection){max-width:none}
+#system .settings-body section{overflow:visible}
+
+@media (max-width:960px){
+  #system{grid-template-columns:minmax(0,1fr);grid-template-rows:44px auto minmax(0,1fr)}
+  #system>header{grid-column:1;grid-row:1}
+  #system .settings-rail{grid-column:1;grid-row:2;flex-direction:row;align-items:center;gap:var(--control-gap);padding:var(--space-2) var(--space-4);border-right:0;border-bottom:1px solid var(--hair);overflow:visible}
+  #system .settings-rail-head{flex-direction:row;align-items:center;gap:var(--control-gap);padding:0;flex:none}
+  #system .settings-search{width:172px}
+  #system .settings-groups{flex:1;flex-direction:row;align-items:center;gap:4px;padding:0;overflow-x:auto;overflow-y:hidden;min-width:0}
+  #system .settings-group-label{display:none}
+  #system .settings-groups button{width:auto;flex:none;height:30px;padding:0 10px}
+  #system .settings-body{grid-column:1;grid-row:3;padding:var(--page-pad-y) var(--space-4) var(--space-6)}
+}
+@media (max-width:640px){
+  #system .settings-rail{flex-wrap:wrap}
+  #system .settings-rail-head{width:100%}
+  #system .settings-search{width:100%}
+  #system .settings-groups{width:100%;flex:none}
+  #system .settings-body{padding:var(--space-4) var(--space-3) var(--space-6)}
+}
+@media (max-width:639px){
+  #systemModal .app-modal-viewport{padding:0}
+  #system.app-modal-popup{width:100%;height:100%;max-width:none;max-height:none;border:0;border-radius:0}
+}
+
+dialog{max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain}
+#palette{margin-top:clamp(24px,18vh,190px)}
+#about .description{scroll-padding-block:12px}

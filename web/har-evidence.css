@@ -1,0 +1,9 @@
+.har-evidence{width:min(560px,calc(100vw - 32px));max-height:min(80vh,560px);box-sizing:border-box;padding:16px 18px}
+.har-evidence header{display:flex;justify-content:space-between;align-items:center;height:auto;padding:0 0 12px;margin-bottom:12px;background:transparent;border-bottom:1px solid var(--glass-line-soft)}
+.har-evidence header strong{font-size:var(--text-md, 14px);color:var(--ink)}
+.har-evidence p{line-height:1.55;overflow-wrap:anywhere;font-size:var(--text-sm, 12px);color:var(--muted);margin:8px 0}
+.har-evidence input[type=file]{width:100%;max-width:100%;height:auto;padding:8px 10px;background:var(--glass-well);border:1px dashed var(--glass-line);border-radius:8px;font-size:var(--text-sm, 12px)}
+.har-evidence select{width:100%;display:block;margin:10px 0;min-width:0;font-family:var(--mono);font-size:var(--text-sm, 12px)}
+.har-evidence select[hidden]{display:none}
+.har-evidence > button{margin-top:6px;width:100%;background:var(--primary);color:var(--on-primary);border-color:transparent;font-weight:600}
+.har-evidence > button:hover:not(:disabled){background:var(--primary-hover);color:var(--on-primary-hover)}

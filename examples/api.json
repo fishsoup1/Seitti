@@ -1,0 +1,10 @@
+{
+  "version":"1.0", "name":"目录 API · JSON", "startUrl":"https://books.example.invalid/api?page=1",
+  "nodes":[
+    {"id":"start","type":"http_request","url":"https://books.example.invalid/api?page=1","method":"GET"},
+    {"id":"books","type":"extract","itemsKey":"data.items","fields":[
+      {"name":"id","sourceKey":"id"},{"name":"title","sourceKey":"title"},{"name":"price","sourceKey":"pricing.now"}
+    ]},
+    {"id":"pages","type":"paginate","url":"https://books.example.invalid/api?page={page}","paginationStrategy":"url","startPage":1,"maxPages":3}
+  ]
+}

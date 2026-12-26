@@ -1,0 +1,217 @@
+{
+  "contract_version": "opensilk.phase3.contract/v1",
+  "shared_ledger_contract": "opensilk.phase2.contract/v1",
+  "plan_schema": "opensilk.phase2.plan/v1",
+  "protocol_version": 1,
+  "phase3_adapter_version": 1,
+  "phase3_schema_version": 1,
+  "schema_table_prefix": "phase3_",
+  "completion_authority": {
+    "ledger": "phase2_items / phase2_attempts / phase2_results / phase2_failures",
+    "second_completion_ledger": false,
+    "sqlite_writer": "rust control plane only",
+    "python_worker_sqlite_access": false,
+    "python_worker_receives_db_path": false
+  },
+  "worker_kinds": {
+    "http": {
+      "worker": "phase2/python/worker_entry.py (unchanged ordinary Scrapy worker)",
+      "crawler_count": 1,
+      "default_requested_concurrency": 8,
+      "min_requested_concurrency": 1,
+      "max_requested_concurrency": 8,
+      "context_target": 0,
+      "browser_count": 0
+    },
+    "browser": {
+      "worker": "phase3/python/worker_entry.py (standard Playwright only)",
+      "browser_count": 1,
+      "browser_instances_per_run": 1,
+      "crawler_count": 0,
+      "default_requested_concurrency": 3,
+      "min_requested_concurrency": 1,
+      "max_requested_concurrency": 3,
+      "default_context_target": 3,
+      "context_lifecycle": "one temporary non-persistent BrowserContext per work item; closed before commit acknowledgement",
+      "storage_state": "never loaded or copied",
+      "proxy": "disabled (--no-proxy-server and no Playwright proxy option)",
+      "stealth_or_anti_detection": "not implemented and prohibited",
+      "captcha_or_fingerprint_handling": "not implemented and prohibited",
+      "allowed_scheme": "http",
+      "allowed_host_literal": "127.0.0.1",
+      "allowed_methods": ["GET"],
+      "cross_origin_allowed": false,
+      "redirects_allowed": false,
+      "downloads_allowed": false,
+      "popups_or_new_windows_allowed": false,
+      "non_navigation_new_pages_allowed": false,
+      "allowed_resource_types": [
+        "document",
+        "stylesheet",
+        "script",
+        "image",
+        "font",
+        "xhr",
+        "fetch",
+        "media",
+        "manifest",
+        "texttrack",
+        "eventsource",
+        "other"
+      ],
+      "chromium_launch_network_locks": [
+        "--no-proxy-server",
+        "--disable-background-networking",
+        "--disable-component-update",
+        "--disable-sync",
+        "--disable-default-apps",
+        "--disable-extensions",
+        "--disable-domain-reliability",
+        "--disable-client-side-phishing-detection",
+        "--safebrowsing-disable-auto-update",
+        "--metrics-recording-only",
+        "--no-first-run",
+        "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"
+      ]
+    }
+  },
+  "resource_quota": {
+    "metering_granularity": "every browser network request (document, stylesheet, script, image, ...)",
+    "unconfigured_site_max_in_flight": 1,
+    "unconfigured_site_min_interval_ms": 1000,
+    "site_quota_required_to_parallelize_browser": true,
+    "lease_tables": ["phase3_resource_leases", "phase3_resource_requests"],
+    "audit_fields": [
+      "request_id",
+      "run_id",
+      "worker_id",
+      "attempt_id",
+      "item_id",
+      "site_key",
+      "request_url",
+      "resource_type",
+      "is_navigation",
+      "authorized_at_ms",
+      "released_at_ms",
+      "release_reason"
+    ],
+    "shared_dispatch_timestamp": "phase2_site_dispatch.last_start_ms",
+    "gate_formula": "active_browser_resource_leases(site) + active_non_browser_phase2_site_leases(site) < resolved_policy.in_flight_limit and now - last_start_ms >= resolved_policy.min_interval_ms",
+    "cross_task_quota": "min(site/request limits) and max(intervals) across all runs on the same site",
+    "browser_work_claim_leases_excluded_from_resource_count": true,
+    "release_points": [
+      "request finished/failed/aborted (single resource_release)",
+      "attempt commit/block/failure (release_attempt_resources)",
+      "worker exit/recovery/exception (release_run_resources)"
+    ]
+  },
+  "memory_pressure": {
+    "recommendation_default": 16,
+    "recommendation_min": 0,
+    "recommendation_max": 16,
+    "source": "injected_signal (Rust CLI set-memory-recommendation)",
+    "semantics": {
+      "0": "stop claiming new work; drain in-flight items naturally; worker exits with stop_reason=memory_pressure and status returns to ready",
+      "1..15": "claim new work only while active work leases < recommendation; never preempt in-flight work",
+      "16": "full configured concurrency"
+    },
+    "event": "memory_recommendation_changed"
+  },
+  "access_control": {
+    "manual_resolution_only": true,
+    "blocking_status_reasons": {
+      "401": "http_401",
+      "403": "http_403",
+      "407": "http_407",
+      "429": "http_429",
+      "451": "http_451",
+      "503_retry_after": "http_503_retry_after"
+    },
+    "automatic_retry": false,
+    "resume_requires_resolved_block": true,
+    "block_table": "phase2_site_blocks"
+  },
+  "lifecycle": {
+    "pause": "drain in-flight, exit paused; explicit resume then start",
+    "resume": "only after pause or resolved site block",
+    "stop": "cancel_requested; drain in-flight; status cancelled",
+    "stop_acceleration": "disable static demo acceleration only; status/pause_requested/cancel_requested unchanged",
+    "memory_downgrade": "stop new claims/reduce claim rate; natural drain only",
+    "process_cleanup": "Windows Job Object per worker process; no image-name batch termination"
+  },
+  "protocol": {
+    "framing": "newline-delimited-json-utf8 over worker stdin/stdout; stderr diagnostics only",
+    "max_message_bytes": 262144,
+    "poll_wait_max_ms": 75,
+    "rpc_timeout_ms": 20000,
+    "worker_to_control_messages": [
+      "ready",
+      "request_work",
+      "commit",
+      "resource_acquire",
+      "resource_release",
+      "worker_exit"
+    ],
+    "control_to_worker_messages": [
+      "hello",
+      "work",
+      "wait",
+      "control",
+      "resource_grant",
+      "commit_ack"
+    ],
+    "resource_acquire_fields": [
+      "request_id",
+      "attempt_id",
+      "item_id",
+      "method",
+      "url",
+      "resource_type",
+      "is_navigation"
+    ],
+    "resource_grant_decisions": ["grant", "wait", "deny"],
+    "browser_exit_stats_fields": [
+      "browser_count",
+      "context_target",
+      "contexts_created",
+      "contexts_closed",
+      "max_active_contexts",
+      "resource_requests",
+      "resource_grants",
+      "resource_denied",
+      "external_requests_blocked",
+      "redirects_blocked",
+      "popups_blocked",
+      "downloads_blocked",
+      "non_get_blocked",
+      "unauthorized_navigation_blocked"
+    ]
+  },
+  "feature_flag": {
+    "name": "opensilk.phase3.enabled",
+    "default_enabled": false,
+    "scope": "adapter contract only; main application wiring intentionally absent"
+  },
+  "integration_boundary": {
+    "main_app_wired": false,
+    "ui_changed": false,
+    "legacy_scraper_touched": false,
+    "existing_phase1_phase2_modified": false,
+    "allowed_network_target": "literal http://127.0.0.1 only (owned local mock)",
+    "third_party_network_access": false,
+    "credentials_or_real_site_tasks": false,
+    "prohibited_capabilities": [
+      "stealth or anti-detection",
+      "fingerprint spoofing",
+      "captcha solving",
+      "proxy use",
+      "identity rotation",
+      "login-state or storage_state copying",
+      "access-control bypass",
+      "model-safety bypass",
+      "second SQLite writer",
+      "second completion ledger",
+      "batch process termination by image name"
+    ]
+  }
+}

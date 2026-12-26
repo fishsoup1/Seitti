@@ -1,0 +1,26 @@
+[package]
+name = "opensilk-phase4"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "OpenSilk Phase 4 controlled local parallel demo control plane"
+
+[lib]
+name = "opensilk_phase4"
+path = "src/lib.rs"
+
+[[bin]]
+name = "opensilk-phase4-harness"
+path = "src/bin/opensilk-phase4-harness.rs"
+
+[dependencies]
+opensilk-phase2 = { path = "../../phase2/rust" }
+opensilk-phase3 = { path = "../../phase3/rust" }
+opensilk-runtime-environments = { path = "../../runtime-environments" }
+rusqlite = { version = "=0.32.1", features = ["bundled"] }
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = "=1.0.150"
+url = "=2.5.8"
+
+[dev-dependencies]
+tempfile = "=3.24.0"

@@ -1,0 +1,65 @@
+@import "./workspace-frame.css";
+/* OpenSilk 壳层表面与焦点规范（令牌唯一真源：web/theme-colors.css；规则：docs/DESIGN_SYSTEM.md）。 */
+body{color:var(--fg)}
+body :is(#tools,#system){background:var(--glass-shell)}
+body #sidebar{background:var(--glass-rail);box-shadow:none}
+#sidebar .reflection{display:none}
+#sidebar .side-top strong{letter-spacing:-.02em}
+#sidebar :is(nav,#recent) button:not(.side-session-del):not(.side-projects-toggle):not(.side-mini-btn){
+  color:var(--sidebar-ink);background:transparent;box-shadow:none;border-color:transparent;
+}
+#sidebar :is(nav,#recent) button:not(.side-session-del):not(.side-projects-toggle):not(.side-mini-btn) svg{color:var(--sidebar-icon)}
+#sidebar :is(nav,#recent) button:not(.side-session-del):not(.side-projects-toggle):not(.side-mini-btn):hover:not(:disabled){
+  background:var(--sidebar-hover);color:var(--ink);
+}
+#sidebar :is(nav,#recent) button.active:not(.side-session-del){
+  background:var(--sidebar-active);color:var(--sidebar-active-ink);box-shadow:none;border-color:transparent;
+}
+#sidebar :is(nav,#recent) button.active:not(.side-session-del) svg{color:var(--sidebar-active-ink)}
+#sidebar .side-global-menu button:hover:not(:disabled):not(.active){background:var(--sidebar-hover);color:var(--ink)}
+#sidebar .side-global-menu :is(.t3-dock-btn,.side-mode-tab).active,
+#sidebar .side-global-menu :is(.t3-dock-btn,.side-mode-tab).active:hover:not(:disabled){background:var(--sidebar-active);color:var(--sidebar-active-ink)}
+#sidebar .side-global-menu :is(.t3-dock-btn,.side-mode-tab).active svg{color:var(--sidebar-active-ink)}
+.compact #sidebar .side-global-menu :is(.t3-dock-btn,.side-mode-tab).active,
+.compact #sidebar .side-global-menu :is(.t3-dock-btn,.side-mode-tab).active:hover:not(:disabled){background:var(--brand-soft);color:var(--ink);box-shadow:inset 0 0 0 1px var(--brand-border)}
+#sidebar .side-top button.glyph{color:var(--sidebar-icon)}
+#sidebar .side-top button.glyph:hover{background:var(--glass-hover);color:var(--ink)}
+
+/* Flat headers */
+#tools>header,#system>header{
+  color:var(--ink);background:var(--bg);border-color:var(--hair);box-shadow:none;
+}
+
+/* Clean flat surfaces */
+#system .sys-panel{
+  background:var(--glass-pane);border-color:var(--hair);
+}
+#toolNavigator{background:var(--subrail-surface);border-color:var(--hair)}
+#tools .toolSplit section{background:var(--bg);border-color:var(--hair)}
+#tools .toolSplit textarea,
+#pickPreview,dialog #jsonText{
+  background:var(--glass-well);
+}
+#webLabViewport{
+  background:var(--glass-well);
+}
+.tableWrap tbody tr:nth-child(even){
+  background:transparent;
+}
+.tableWrap th{
+  color:var(--muted);background:var(--glass-pane);border-color:var(--hair);
+}
+
+/* Focus normalization */
+:where(button,summary,input,textarea,select,a,[tabindex]):focus-visible{
+  outline:1px solid var(--focus-ring);outline-offset:-1px;
+}
+:where(button.primary,.vw-primary):focus-visible{outline:1px solid var(--focus-ring);outline-offset:2px}
+body :is(input:not([type=checkbox],[type=radio],[type=range]),select,textarea):focus-visible{
+  outline:none;border-color:var(--focus-border);box-shadow:none;
+}
+dialog{
+  background:var(--glass-sheet);border-color:var(--glass-line);
+  box-shadow:none;
+}
+dialog::backdrop{background:var(--overlay-scrim)}

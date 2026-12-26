@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="opensilk" data-appearance-mode="dark" data-resolved-appearance="dark">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Seitti</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="stylesheet" href="./app.css">
+<!-- Tauri gives this style a fresh CSP nonce so dynamic runtime styles never need unsafe-inline. -->
+<style id="dragStyles"></style>
+<body>
+<div id="titlebar" class="titlebar" role="presentation">
+  <div class="titlebar-left">
+    <button type="button" id="navBack" class="titlebar-icon" data-ico="back" aria-label="后退" title="后退　Alt + ←" disabled></button>
+    <button type="button" id="navForward" class="titlebar-icon" data-ico="forward" aria-label="前进" title="前进　Alt + →" disabled></button>
+    <button type="button" id="collapse" class="titlebar-icon" data-ico="dock" aria-label="折叠侧栏" aria-expanded="true" title="折叠侧栏　Ctrl + B"></button>
+    <button type="button" id="finder" class="titlebar-icon" data-ico="search" aria-label="搜索任务、对话、页面与工具" title="搜索任务、对话、页面与工具　Ctrl + K" aria-haspopup="dialog"></button>
+  </div>
+  <div id="titlebarDrag" class="titlebar-drag"><span id="titlebarCrumb" class="titlebar-title titlebar-crumb">Seitti · 个人采集工作台</span></div>
+  <div class="titlebar-controls">
+    <span id="titlebarBrowserSlot" class="titlebar-browser-slot"></span>
+    <button type="button" id="winMin" class="titlebar-btn" aria-label="最小化" title="最小化"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+    <button type="button" id="winMax" class="titlebar-btn" aria-label="最大化" title="最大化"><svg class="ico-max" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="1"/></svg><svg class="ico-restore" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M8 8h10v10H8zM6 16V6h10"/></svg></button>
+    <button type="button" id="winClose" class="titlebar-btn titlebar-close" aria-label="关闭" title="关闭"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M6 18L18 6"/></svg></button>
+  </div>
+</div>
+<!-- OpenSilk desktop shell; adapted and modified from Open Vetta (Apache-2.0). See third-party/open-vetta. -->
+<aside id="sidebar" aria-label="工作区导航">
+  <div class="reflection" aria-hidden="true"></div>
+  <div id="sidebarGlobalMenu" class="side-global-menu">
+    <div id="sidebarModeSwitch" class="side-mode-switch" role="tablist" aria-label="工作区模式切换" aria-orientation="vertical">
+      <button type="button" id="modeSmart" class="side-mode-tab" role="tab" data-mode="smart" data-ico="compose" aria-selected="true" aria-controls="smartNavPanel" title="新建对话"><span class="side-mode-label">新建对话</span></button>
+      <button type="button" id="modeClassic" class="side-mode-tab" role="tab" data-mode="classic" data-ico="jobs" aria-selected="false" title="新建爬虫"><span class="side-mode-label">新建爬虫</span></button>
+    </div>
+    <div id="sidebarLinks" class="side-global-rows" role="group" aria-label="工作区快捷入口">
+      <button type="button" id="toTasks" class="t3-dock-btn" data-ico="branch" aria-controls="workflow" aria-label="任务中心" title="任务中心"><span class="t3-dock-label">任务中心</span></button>
+      <button type="button" id="toTemplates" class="t3-dock-btn" data-ico="file" aria-controls="workflow" aria-label="模板中心" title="模板中心"><span class="t3-dock-label">模板中心</span></button>
+      <button type="button" id="toDataCenter" class="t3-dock-btn" data-ico="database" aria-controls="workflow" aria-label="数据中心" title="数据中心"><span class="t3-dock-label">数据中心</span></button>
+      <button type="button" id="toResources" class="t3-dock-btn" data-ico="book" aria-controls="workflow" aria-label="资料速查" title="资料速查"><span class="t3-dock-label">资料速查</span></button>
+      <button type="button" id="toTools" class="t3-dock-btn" data-ico="box" aria-controls="tools" aria-label="采集工具箱" title="采集工具箱"><span class="t3-dock-label">采集工具箱</span></button>
+    </div>
+  </div>
+  <nav id="primaryNav" aria-label="主要入口">
+    <div id="smartNavPanel" class="side-mode-panel" role="tabpanel" aria-labelledby="modeSmart">
+      <div id="projectsHead" class="side-projects-head">
+        <button type="button" id="projectsToggle" class="side-projects-toggle" aria-expanded="true" aria-controls="projectFolderList"><span>项目</span><span class="side-projects-chevron" data-ico="chevron" aria-hidden="true"></span></button>
+        <span class="push"></span>
+        <button type="button" id="projectSortToggle" class="side-mini-btn" data-ico="sliders" aria-label="切换项目排序" aria-pressed="false" title="项目排序：默认顺序"></button>
+        <button type="button" id="newProjectFolder" class="side-mini-btn" data-ico="plus" aria-label="新建项目文件夹" title="新建项目文件夹"></button>
+      </div>
+      <div id="projectFolderList" class="side-project-list" role="list" aria-label="项目文件夹列表"></div>
+      <div id="aiSessionList" class="side-sessions-list" role="group" aria-label="对话列表"></div>
+    </div>
+  </nav>
+  <div id="sidebarBottomDock" class="side-bottom-dock" role="group" aria-label="底部快捷栏">
+    <button type="button" id="toSystem" class="side-dock-icon" data-ico="gear" aria-label="系统设置" title="系统设置"></button>
+    <button type="button" id="toUsage" class="side-dock-icon" data-ico="chart" aria-label="用量" title="用量" aria-haspopup="dialog" aria-expanded="false" aria-controls="usageModal"></button>
+  </div>
+  <div id="grip" role="separator" aria-orientation="vertical" aria-label="侧栏宽度" tabindex="0" title="拖动调整宽度，双击恢复"></div>
+</aside>
+<div id="usageModal" class="usage-modal" hidden>
+  <div class="usage-modal-backdrop" id="usageModalBackdrop" aria-hidden="true"></div>
+  <div class="usage-modal-viewport">
+    <section class="usage-modal-popup" id="usageModalPopup" role="dialog" aria-modal="true" aria-labelledby="usageModalTitle" tabindex="-1">
+      <header class="usage-modal-head">
+        <div class="usage-modal-titles">
+          <strong id="usageModalTitle">用量</strong>
+          <span class="usage-modal-sub">套餐余量与使用量 · 本机账号</span>
+        </div>
+        <span class="push"></span>
+        <button type="button" id="usageModalRefresh" class="quiet">刷新</button>
+        <button type="button" id="usageModalClose" class="glyph usage-modal-close" data-ico="close" aria-label="关闭用量" title="关闭用量 (Esc)"></button>
+      </header>
+      <div id="usageModalBody" class="usage-modal-body"></div>
+    </section>
+  </div>
+</div>
+<div id="workflow">
+  <div id="flowV2">
+    <button class="expand glyph" data-ico="dock" aria-label="展开侧栏" title="展开侧栏　Ctrl + B"></button>
+    <div id="flowV2Root"></div>
+  </div>
+</div>
+<div id="tools" hidden>
+  <header><button class="expand glyph" data-ico="dock" aria-label="展开侧栏" title="展开侧栏　Ctrl + B"></button><strong>采集工具箱</strong><span class="push"></span></header>
+  <div class="toolBody">
+    <div class="toolSplit"><section><div class="section-head" data-ico="code"><strong>输入</strong></div><textarea id="toolIn" placeholder="输入文本，仅在本地处理…" aria-label="工具输入" spellcheck="false"></textarea></section><section><div class="section-head" data-ico="file"><strong>转换结果</strong></div><textarea id="toolOut" placeholder="转换结果" readonly aria-label="工具输出"></textarea></section></div>
+  </div>
+</div>
+<div id="systemModal" class="app-modal" hidden>
+  <div class="app-modal-backdrop" aria-hidden="true"></div>
+  <div class="app-modal-viewport" id="settingsViewport">
+<div id="system" class="app-modal-popup" role="dialog" aria-modal="true" aria-label="系统设置" tabindex="-1" data-app-modal hidden>
+  <header><button class="expand glyph" data-ico="dock" aria-label="展开侧栏"></button><span class="settings-crumb-root" aria-hidden="true">设置</span><span class="settings-crumb-sep" aria-hidden="true">/</span><h1 id="settingsTitle" tabindex="-1">通用</h1><span class="push"></span><button id="systemBack" class="glyph settings-close-btn" data-ico="close" aria-label="关闭设置" title="关闭设置 (Esc)"></button></header>
+  <aside class="settings-rail" aria-label="设置导航">
+    <div class="settings-rail-head">
+      <div class="settings-search-wrap">
+        <input type="search" id="settingsRailSearch" class="settings-search" placeholder="搜索" aria-label="搜索设置" autocomplete="off">
+        <kbd id="settingsSearchKbd" class="settings-search-kbd" aria-hidden="true">/</kbd>
+        <button type="button" id="settingsSearchClear" class="settings-search-clear" aria-label="清空搜索" hidden>×</button>
+      </div>
+    </div>
+    <div id="settingsSearchResults" class="settings-search-results" role="listbox" aria-label="设置搜索结果" hidden></div>
+    <div class="settings-groups" role="group" aria-label="设置分类">
+      <button type="button" id="settingsGeneralTab" data-ico="sliders" aria-controls="settingsGeneralSection" aria-pressed="true" data-keywords="通用 general 通知 侧栏 确认 启动页 时间戳">通用</button>
+      <button type="button" id="settingsAppearanceTab" data-ico="palette" aria-controls="settingsAppearanceSection" aria-pressed="false" data-keywords="外观 appearance 主题 浅色 深色 字体 字号 对比度 密度 动画 换行">外观</button>
+      <button type="button" id="settingsKeybindingsTab" data-ico="keyboard" aria-controls="settingsKeybindingsSection" aria-pressed="false" data-keywords="快捷键 keybindings shortcut 热键 绑定 键盘">快捷键</button>
+      <span class="settings-group-label">采集与智能体</span>
+      <button type="button" id="settingsModelTab" data-ico="bot" aria-controls="settingsModelSection" aria-pressed="false" data-keywords="模型 连接 api key openai anthropic gemini ollama">模型连接</button>
+      <button type="button" id="settingsWorkbenchTab" data-ico="activity" aria-controls="settingsPrefsSection" aria-pressed="false" data-keywords="采集 运行 偏好 并发 浏览器 识别 体检 插件">采集与运行</button>
+      <button type="button" id="settingsProxyTab" data-ico="globe" aria-controls="settingsPrefsSection" aria-pressed="false" data-keywords="代理 代理池 proxy socks5 http 轮换 测活">代理池</button>
+      <button type="button" id="settingsScheduleTab" data-ico="calendar" aria-controls="settingsPrefsSection" aria-pressed="false" data-keywords="定时 调度 通知 托盘 cron smtp webhook 指标">定时任务</button>
+      <button type="button" id="settingsExtTab" data-ico="plug" aria-controls="settingsPrefsSection" aria-pressed="false" data-keywords="扩展 插件 技能 skill mcp 事件">技能与 MCP</button>
+      <span class="settings-group-label">系统与环境</span>
+      <button type="button" id="settingsEnvTab" data-ico="folder" aria-controls="settingsEnvSection" aria-pressed="false" data-keywords="工作区 环境 python scrapy playwright sqlite 路径">工作区与环境</button>
+      <button type="button" id="settingsTrashTab" data-ico="trash" aria-controls="settingsTrashSection" aria-pressed="false" data-keywords="回收站 删除 恢复 任务 撤销 清理 trash recycle restore deleted">回收站</button>
+      <button type="button" id="settingsRuntimeTab" data-ico="server" aria-controls="settingsRuntimeSection" aria-pressed="false" data-keywords="运行环境 runtime environment chrome edge 浏览器 隔离 配置目录 健康探测 默认">运行环境</button>
+      <button type="button" id="settingsDeviceTab" data-ico="monitor" aria-controls="settingsDeviceSection" aria-pressed="false" data-keywords="显示器 亮度 电源 休眠 睡眠 关屏 屏幕">显示器与电源</button>
+      <button type="button" id="settingsAboutTab" data-ico="info" aria-controls="settingsAboutSection" aria-pressed="false" data-keywords="关于 版本 开源 许可 seitti opensilk about license">关于</button>
+    </div>
+  </aside>
+  <div class="settings-body">
+    <section id="settingsGeneralSection" aria-label="通用">
+      <div id="settingsGeneralRoot"></div>
+    </section>
+    <section id="settingsAppearanceSection" aria-label="外观" hidden>
+      <div id="settingsAppearanceRoot"></div>
+    </section>
+    <section id="settingsKeybindingsSection" aria-label="快捷键" hidden>
+      <div id="settingsKeybindingsRoot"></div>
+    </section>
+    <section id="settingsModelSection" aria-label="模型连接" hidden>
+      <div id="settingsModelRoot"></div>
+    </section>
+    <section id="settingsPrefsSection" aria-label="采集与运行" hidden>
+      <div id="settingsPrefsRoot"></div>
+    </section>
+    <section id="settingsDeviceSection" aria-label="显示器与电源" hidden>
+      <div id="systemRoot"></div>
+    </section>
+    <section id="settingsEnvSection" aria-label="工作区与环境" hidden>
+      <div class="t3s-stack">
+        <section class="t3s-section" aria-label="目录与运行时">
+          <div class="t3s-section-head">
+            <div class="t3s-section-titles">
+              <h2>目录与运行时</h2>
+            </div>
+          </div>
+          <div class="t3s-group">
+            <div class="t3s-row" id="setting-env-workspace" tabindex="-1">
+              <div class="t3s-row-main">
+                <div class="t3s-row-copy">
+                  <div class="t3s-row-title"><h3>本地工作区目录</h3></div>
+                </div>
+                <div class="t3s-row-control">
+                  <button type="button" id="settingsCopyWorkspace">复制路径</button>
+                </div>
+              </div>
+              <div class="t3s-row-extra">
+                <code id="settingsWorkspacePath" class="t3s-code-well sys-env-code">读取中…</code>
+              </div>
+            </div>
+            <div class="t3s-row" id="setting-env-python" tabindex="-1">
+              <div class="t3s-row-main">
+                <div class="t3s-row-copy">
+                  <div class="t3s-row-title">
+                    <h3>Python 与 Scrapy 解释器</h3>
+                    <span id="settingsPythonBadge" class="t3s-badge">检测中</span>
+                  </div>
+                </div>
+                <div class="t3s-row-control">
+                  <button type="button" id="settingsCopyPython">复制路径</button>
+                </div>
+              </div>
+              <div class="t3s-row-extra">
+                <code id="settingsPythonPath" class="t3s-code-well sys-env-code">读取中…</code>
+              </div>
+            </div>
+          </div>
+        </section>
+        <div id="settingsRemoteControlRoot" tabindex="-1"></div>
+      </div>
+    </section>
+    <section id="settingsRuntimeSection" aria-label="运行环境" hidden>
+      <div id="settingsRuntimeRoot"></div>
+    </section>
+    <section id="settingsTrashSection" aria-label="回收站" hidden>
+      <div id="settingsTrashRoot"></div>
+    </section>
+    <section id="settingsAboutSection" aria-label="关于" hidden>
+      <div id="settingsAboutRoot"></div>
+    </section>
+  </div>
+</div>
+  </div>
+</div>
+
+<dialog id="palette" aria-label="快速搜索">
+  <div class="searchbar">
+    <label class="palette-scope-wrap">
+      <span class="sr-only">搜索范围</span>
+      <select id="paletteScope" aria-label="搜索范围" autocomplete="off">
+        <option value="all">全部</option>
+        <option value="task">任务</option>
+        <option value="session">会话</option>
+        <option value="page">页面</option>
+        <option value="tool">工具</option>
+      </select>
+    </label>
+    <input type="text" id="query" role="combobox" aria-controls="matches" aria-expanded="true" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="搜索任务、会话、页面或工具" placeholder="搜索任务、会话、页面或工具…" autofocus>
+    <button type="button" id="palettePin" class="quiet glyph" aria-label="固定当前项" aria-pressed="false" disabled>☆</button>
+    <button type="button" class="quiet" id="dismiss" aria-label="关闭搜索">Esc</button>
+  </div>
+  <div id="matches" role="listbox" aria-label="搜索结果"></div>
+  <div class="shortcut"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择 <kbd>Enter</kbd> 打开</span><span class="finder-scopes"><kbd>/</kbd> 页面 <kbd>&gt;</kbd> 工具 <kbd>Alt+P</kbd> 固定</span></div>
+</dialog>
+<dialog id="about" aria-label="工作区与版本">
+  <div class="section-head"><img id="aboutBrandLogo" class="about-brand-logo" src="./seitti-logo-white.svg" alt="Seitti" width="1024" height="416"><span class="tag">v0.3.0</span><span class="push"></span><button id="dismissAbout" class="glyph" data-ico="close" aria-label="关闭"></button></div>
+  <div class="description">
+    <h2>本地工作区</h2><code id="workspacePath"></code>
+    <h2>Python</h2><code id="pythonPath"></code>
+    <dl>
+      <dt>快速查找</dt><dd><kbd>Ctrl</kbd> <kbd>K</kbd></dd>
+      <dt>展开 / 收起侧栏</dt><dd><kbd>Ctrl</kbd> <kbd>B</kbd></dd>
+    </dl>
+    <details><summary>开源组件与许可</summary><pre><!--THEME_NOTICE-->
+<!--THEME_LICENSE-->
+<!--WORKFLOW_NOTICE--></pre></details>
+  </div>
+</dialog>
+<dialog id="projectDialog" class="project-dialog" aria-label="项目文件夹设置">
+  <header class="project-dialog-head">
+    <span class="project-dialog-ico" data-ico="folder" aria-hidden="true"></span>
+    <strong id="projectDialogTitle">新建项目文件夹</strong>
+    <span class="push"></span>
+    <button type="button" id="projectDialogClose" class="glyph" data-ico="close" aria-label="关闭"></button>
+  </header>
+  <div class="project-dialog-body">
+    <label class="project-field"><span>文件夹名称</span><input id="projectNameInput" type="text" maxlength="40" placeholder="例如：电商采集" autocomplete="off"></label>
+    <label class="project-field"><span>Python 环境</span><input id="projectPythonInput" type="text" placeholder="留空跟随全局默认环境，或填入 python.exe 绝对路径" autocomplete="off" spellcheck="false"></label>
+    <div class="project-python-row">
+      <button type="button" id="projectPickPython" class="quiet">选择解释器…</button>
+      <button type="button" id="projectProbePython" class="quiet">检测环境</button>
+      <button type="button" id="projectUseDefaultPython" class="quiet">使用默认环境</button>
+    </div>
+    <p id="projectPythonStatus" class="project-python-status" role="status">留空时使用全局默认 Python 环境。</p>
+    <label class="project-field"><span>新会话默认权限</span>
+      <select id="projectPermissionSelect" aria-label="项目默认权限">
+        <option value="">跟随全局默认</option>
+        <option value="approval-required">受监督</option>
+        <option value="auto-accept-edits">自动接受编辑</option>
+        <option value="auto">自动</option>
+        <option value="full-access">完全访问</option>
+      </select>
+    </label>
+    <p class="project-permission-note">项目覆盖 → 设备默认 → 完全访问；全局默认在「系统设置 → 通用 → 新会话默认权限」。</p>
+    <div class="project-dialog-footer">
+      <button type="button" id="projectDelete" class="stop">删除文件夹</button>
+      <span class="push"></span>
+      <button type="button" id="projectCancel" class="quiet">取消</button>
+      <button type="button" id="projectSave" class="primary">保存</button>
+    </div>
+  </div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script src="./app.js" defer></script>
+</body>
+</html>

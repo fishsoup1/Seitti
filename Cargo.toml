@@ -1,0 +1,61 @@
+[package]
+name = "opensilk"
+version = "0.3.0"
+edition = "2024"
+publish = false
+description = "OpenSilk local visual & deterministic web scraping workbench"
+
+[features]
+model-client = ["dep:genai","dep:keyring","dep:reqwest","dep:tokio","dep:zeroize","dep:tracing"]
+default = ["desktop"]
+desktop = ["model-client","dep:webview2-com","dep:wry","dep:windows","dep:tauri","dep:tauri-build","dep:tokio","dep:rfd","dep:product_import_native","dep:sqlx","custom-protocol"]
+custom-protocol = ["tauri?/custom-protocol"]
+
+[dependencies]
+opensilk-phase4 = { path = "phase4/rust" }
+opensilk-runtime-environments = { path = "runtime-environments" }
+genai = { version = "=0.7.7", default-features = false, features = ["native-tls"], optional = true }
+reqwest = { version = "=0.13.2", default-features = false, optional = true }
+zeroize = { version = "1", optional = true }
+uuid = { version = "=1.29.3", features = ["v4"] }
+sha2 = "=0.11.1"
+rusqlite = { version = "=0.32.1", features = ["bundled"] }
+tracing = { version = "=0.1.44", optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order","arbitrary_precision"] }
+url = "2.5"
+tempfile = "3"
+tauri = { version = "=2.12.7", default-features=false, features=["wry","compression","common-controls-v6","tray-icon"], optional=true }
+tokio = { version = "1", features = ["time"], optional=true }
+rfd = { version = "=0.16.0", optional = true, default-features = false }
+sqlx = { version = "=0.8.6", default-features = false, features = ["runtime-tokio","tls-rustls-ring-native-roots","mysql","postgres","bigdecimal"], optional = true }
+
+[build-dependencies]
+tauri-build = { version="=2.7.6", optional=true }
+
+[profile.dev]
+debug = 0
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
+
+[[bin]]
+name = "opensilk-cli"
+path = "src/cli.rs"
+
+[[bin]]
+name = "opensilk"
+path = "src/main.rs"
+required-features = ["desktop"]
+
+[target.'cfg(windows)'.dependencies]
+wry = { version = "=0.57.3", default-features = false, optional = true }
+base64 = "=0.22.1"
+ring = "=0.17.14"
+keyring = { version = "=3.6.3", default-features = false, features = ["windows-native"], optional = true }
+windows-sys = { version = "=0.61.2", features = ["Win32_Foundation", "Win32_Security", "Win32_Security_Credentials", "Win32_Security_Cryptography", "Win32_System_Memory", "Win32_System_JobObjects", "Win32_System_Threading", "Win32_Security_Cryptography_Catalog", "Win32_Security_Cryptography_Sip", "Win32_Security_WinTrust", "Win32_Storage_FileSystem", "Win32_System_Com", "Win32_System_Registry", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
+webview2-com = { version = "=0.39.1", optional=true }
+windows = { version = "=0.62.2", optional=true, features = ["Win32_Foundation","Win32_Security","Win32_Devices_Display","Win32_Graphics_Gdi","Win32_System_Com","Win32_System_Wmi","Win32_System_Variant","Win32_System_Ole","Win32_System_Rpc","Win32_System_Registry","Win32_System_Power","Win32_System_SystemServices","Win32_UI_WindowsAndMessaging","Win32_UI_Shell","Win32_UI_Controls","Win32_System_LibraryLoader","Win32_UI_Input_KeyboardAndMouse","Win32_UI_HiDpi","Win32_System_Threading","Win32_UI_Accessibility"] }
+product_import_native = { path = "code-task-pilot-v1/product_import_native", optional = true }

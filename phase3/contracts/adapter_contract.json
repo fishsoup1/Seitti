@@ -1,0 +1,169 @@
+{
+  "adapter_contract_version": "opensilk.phase3.adapter-contract/v1",
+  "contract_version": "opensilk.phase3.contract/v1",
+  "shared_ledger_contract": "opensilk.phase2.contract/v1",
+  "adapter_binary": "phase3/rust/target/debug/opensilk-phase3-adapter.exe",
+  "module_root": "phase3",
+  "default_feature_flag": {
+    "name": "opensilk.phase3.enabled",
+    "enabled": false,
+    "main_app_wired": false
+  },
+  "integration_status": {
+    "standalone_verifiable": true,
+    "main_app_wired": false,
+    "ui_modified": false,
+    "legacy_scraper_touched": false,
+    "reason": "Phase 3 is delivered as an independent adapter and worker contract; main application wiring is intentionally out of scope."
+  },
+  "database_contract": {
+    "engine": "SQLite",
+    "writer": "Rust Phase 3 adapter using the Phase 2 Rust ledger functions",
+    "single_completion_ledger": "phase2_items / phase2_attempts / phase2_results / phase2_failures",
+    "phase3_additive_tables": [
+      "phase3_schema_meta",
+      "phase3_run_meta",
+      "phase3_run_memory",
+      "phase3_resource_leases",
+      "phase3_resource_requests"
+    ],
+    "worker_python_sqlite_access": false,
+    "worker_receives_db_path": false
+  },
+  "cli_envelope": {
+    "stdout": "exactly one JSON object line per invocation",
+    "success_shape": {"ok": true},
+    "error_shape": {"ok": false, "error": {"code": "string", "message": "string"}},
+    "error_exit_code": 1,
+    "start_exit_codes": {
+      "0": "run completed, completed_with_failures, paused, cancelled, blocked_needs_human, or memory_pressure_drained (see outcome)",
+      "2": "disk_error",
+      "3": "protocol/worker start failure",
+      "70": "injected worker crash fault (before_commit / after_commit_before_ack)",
+      "124": "worker idle/start timeout with forced cleanup"
+    }
+  },
+  "commands": {
+    "create": {
+      "required": ["--db", "--plan", "--worker-kind"],
+      "optional": ["--run-id"],
+      "worker_kind_values": ["http", "browser"],
+      "notes": "Freezes plan via Phase 2 create_run, registers phase3_run_meta and initial memory recommendation 16 (source=initial). Browser defaults requested_concurrency=3; >3 -> browser_concurrency_out_of_range. Phase 3 HTTP >8 -> http_concurrency_out_of_range."
+    },
+    "authorize-site": {
+      "required": ["--db", "--site-key", "--max-in-flight"],
+      "optional": ["--min-interval-ms (default 0)", "--owned-local-demo"],
+      "notes": "Explicit per-site quota; without authorization default is 1 in-flight / 1000 ms. Parallel browser pages require explicit authorization."
+    },
+    "set-cross-task-quota": {
+      "required": ["--db", "--site-key", "--max-in-flight"],
+      "optional": ["--min-interval-ms (default 0)"],
+      "notes": "Caps every run's resolved policy via min(max_in_flight) and max(min_interval_ms), and is enforced against shared phase2_site_leases plus phase3_resource_leases."
+    },
+    "set-memory-recommendation": {
+      "required": ["--db", "--run-id", "--recommendation"],
+      "optional": ["--source (default injected_signal)"],
+      "notes": "0..16; writes phase3_run_memory and emits memory_recommendation_changed on change."
+    },
+    "start": {
+      "required": ["--db", "--run-id", "--python", "--worker-script"],
+      "optional": [
+        "--worker-idle-timeout-ms (default 15000)",
+        "--worker-shutdown-grace-ms (default 2000)",
+        "--stale-worker-ms (default 15000)",
+        "--demo-worker-fault before_commit|after_commit_before_ack|duplicate_commit_after_ack"
+      ],
+      "notes": "Runs synchronous control loop until worker exit; returns JSON summary including outcome/status/counts/browser_stats/worker_stats and auto-cleans worker process tree via Windows Job Object."
+    },
+    "status": {"required": ["--db", "--run-id"]},
+    "pause": {"required": ["--db", "--run-id"]},
+    "resume": {"required": ["--db", "--run-id"], "notes": "Rejected with site_block_unresolved while a site block is unresolved; transitions paused/blocked to ready; explicit start follows."},
+    "stop": {"required": ["--db", "--run-id"]},
+    "stop-acceleration": {"required": ["--db", "--run-id"]},
+    "output": {"required": ["--db", "--run-id"]},
+    "resolve-block": {"required": ["--db", "--site-key"], "optional": ["--note"]}
+  },
+  "worker_protocol": {
+    "framing": "JSON Lines (one UTF-8 JSON object per line) on stdin/stdout; stderr is diagnostic only",
+    "max_message_bytes": 262144,
+    "poll_wait_max_ms": 75,
+    "rpc_timeout_ms": 20000,
+    "control_messages": ["work", "wait", "control", "resource_grant", "commit_ack"],
+    "control_actions": ["pause", "stop", "disk_error", "site_blocked", "protocol_error"],
+    "worker_messages": ["ready", "request_work", "commit", "resource_acquire", "resource_release", "worker_exit"],
+    "resource_acquire": {
+      "fields": ["request_id", "attempt_id", "item_id", "method", "url", "resource_type", "is_navigation"],
+      "method_must_be": "GET",
+      "url_must_be": "literal http://127.0.0.1 URL, non-navigation requests must match item origin, navigation must equal work item URL",
+      "grant_decisions": ["grant", "wait", "deny"]
+    },
+    "resource_release": {"fields": ["request_id"]},
+    "commit": "Phase 2 commit message schema; exactly one terminal ACK per attempt, late duplicates rejected",
+    "browser_ready": {"crawler_count": 0, "browser_count": 1},
+    "http_ready": {"crawler_count": 1, "browser_count": null},
+    "browser_exit_stats": [
+      "browser_count",
+      "context_target",
+      "contexts_created",
+      "contexts_closed",
+      "max_active_contexts",
+      "resource_requests",
+      "resource_grants",
+      "resource_denied",
+      "external_requests_blocked",
+      "redirects_blocked",
+      "popups_blocked",
+      "downloads_blocked",
+      "non_get_blocked",
+      "unauthorized_navigation_blocked"
+    ]
+  },
+  "jsonl_status_and_results": {
+    "cli_commands_emit": "one JSON result line on stdout (JSONL-compatible)",
+    "persistent_audit_streams": [
+      "phase2_run_events JSONL payload_json rows (lifecycle control/result events)",
+      "phase3_resource_requests rows (per-network-request authorization/release audit)"
+    ],
+    "run_event_examples": [
+      "work_claimed",
+      "result_committed",
+      "site_blocked",
+      "memory_recommendation_changed",
+      "acceleration_stopped"
+    ],
+    "status_fields_phase3": [
+      "worker_kind",
+      "context_target",
+      "memory_recommendation",
+      "memory_source",
+      "resource_leases_active",
+      "resource_requests_total",
+      "resource_requests_released"
+    ]
+  },
+  "safety_boundary": {
+    "network_target": "literal http://127.0.0.1 only",
+    "third_party_requests": false,
+    "browser": "standard Playwright Chromium; one browser instance per run; temporary non-persistent BrowserContext per work item; no storage_state; no proxy",
+    "prohibited": [
+      "stealth/anti-detection",
+      "fingerprint handling",
+      "captcha handling",
+      "proxy",
+      "identity rotation",
+      "login-state copying",
+      "access-control bypass",
+      "model-safety bypass",
+      "downloads/popups/new windows/cross-origin/redirects/non-GET",
+      "process termination by image name"
+    ],
+    "access_block": "429/403/401/407/451 (and 503+Retry-After) stop dispatch, persist needs_human + unresolved site block, require manual resolve-block + resume, and never auto-retry."
+  },
+  "future_integration_requirements": [
+    "Keep opensilk.phase3.enabled default off in any future host configuration",
+    "Read adapter_contract.json and phase3_contract.json as the only integration boundary",
+    "Call only the adapter binary/API commands above; do not import Phase 3 Rust internals into legacy ingestion code",
+    "Do not pass credentials, real site tasks, or non-127.0.0.1 URLs",
+    "Preserve UI and existing ingestion entrypoints until a separately approved integration task"
+  ]
+}

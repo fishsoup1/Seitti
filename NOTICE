@@ -1,0 +1,10 @@
+Seitti
+
+The project's original contributions are licensed under the Apache License, Version 2.0, as stated in LICENSE. Third-party materials remain subject to their respective licenses and notices; the project's license does not replace them.
+
+Preserve the upstream license and attribution files included in third-party/, including the Open Vetta Apache-2.0 license and NOTICE, the js-beautify MIT license and source manifest, and the visual workflow/runtime dependency notices.
+
+This NOTICE is not an exhaustive third-party dependency inventory. A complete inventory and applicable notices must be verified before distributing a release.
+
+AI-assisted development is acknowledged in ACKNOWLEDGEMENTS.md; this acknowledgement does not imply affiliation or endorsement.
+Unverified third-party logo assets and the external skill/persona pack are excluded from this public Alpha.
