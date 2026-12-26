@@ -1,6 +1,6 @@
 Seitti
 
-From this license change, original Seitti materials that the maintainer may relicense are distributed under MITNC-1.0, as stated in LICENSE. Earlier Apache-2.0 releases retain their original grants; the prior license text is preserved in LICENSE-APACHE-2.0. Third-party materials remain subject to their respective licenses and notices; no upstream permissions or attributions are withdrawn or replaced.
+From this license change, original Seitti materials that the maintainer may relicense are distributed under MITNC-1.0, as stated in LICENSE. Earlier releases retain their original grants; the historical license remains available at https://github.com/fishsoup1/Seitti/blob/bd9054e1c1c2746b2c4240260ed18be9abf56bfd/LICENSE. Third-party materials remain subject to their respective licenses and notices; no upstream permissions or attributions are withdrawn or replaced.
 
 Preserve the upstream license and attribution files included in third-party/, including the Open Vetta Apache-2.0 license and NOTICE, the js-beautify MIT license and source manifest, and the visual workflow/runtime dependency notices.
 

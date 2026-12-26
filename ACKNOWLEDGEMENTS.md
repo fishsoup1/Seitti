@@ -3,7 +3,7 @@
 ## AI-assisted development
 
 - **OpenAI (ChatGPT)** — AI-assisted technical research, architecture and design review, development coordination, and acceptance-test planning.
-- **DeepSeek** (via Doubao Work/CLI) — AI-assisted implementation of scoped work orders, bug fixing, and regression testing.
+- **DeepSeek** — AI-assisted implementation of scoped work orders, bug fixing, and regression testing.
 - **Google Gemini** — AI-assisted technical exploration and model collaboration.
 - **Moonshot AI (Kimi)** — AI-assisted development and implementation evaluation.
 

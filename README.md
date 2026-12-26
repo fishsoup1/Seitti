@@ -112,7 +112,7 @@ These are development directions, not release guarantees. The mixed-cleaning V2 
 | :--- | :--- |
 | [fishsoup1](https://github.com/fishsoup1) | Project creator, maintainer and product direction |
 | **OpenAI (ChatGPT)** | AI development collaborator: architecture, research, design reviews and acceptance-test planning |
-| **DeepSeek** (via Doubao Work/CLI) | AI implementation collaborator: scoped code changes, bug fixes and regression tests |
+| **DeepSeek** | AI implementation collaborator: scoped code changes, bug fixes and regression tests |
 | **Google Gemini** | AI-assisted technical exploration and model collaboration |
 | **Moonshot AI (Kimi)** | AI-assisted implementation and development evaluation |
 
@@ -129,7 +129,7 @@ Feedback, reproducible bug reports, documentation improvements, and pull request
 
 ## License
 
-Seitti's original materials, to the extent the maintainer holds the right to relicense them, are distributed under [MIT + NO CLAUDE 1.0 (MITNC-1.0)](LICENSE) from this license change. This is a source-available license, not an OSI-approved open-source license. Previously published Apache-2.0 versions retain their [Apache-2.0 license](LICENSE-APACHE-2.0). Third-party materials and notices remain under their respective licenses; see [NOTICE](NOTICE) and [OSS licenses](docs/OSS_LICENSES.md). The license does not withdraw any rights already granted under earlier releases.
+Seitti's original materials, to the extent the maintainer holds the right to relicense them, are distributed under [MIT + NO CLAUDE 1.0 (MITNC-1.0)](LICENSE) from this license change. This is a source-available license, not an OSI-approved open-source license. Earlier versions retain their rights under the [historical license](https://github.com/fishsoup1/Seitti/blob/bd9054e1c1c2746b2c4240260ed18be9abf56bfd/LICENSE). Third-party materials and notices remain under their respective licenses; see [NOTICE](NOTICE) and [OSS licenses](docs/OSS_LICENSES.md). The license does not withdraw any rights already granted under earlier releases.
 
 See [Acknowledgements](ACKNOWLEDGEMENTS.md) for AI-assisted development and design collaboration.
 
