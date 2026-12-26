@@ -8,3 +8,5 @@ This NOTICE is not an exhaustive third-party dependency inventory. A complete in
 
 AI-assisted development is acknowledged in ACKNOWLEDGEMENTS.md; this acknowledgement does not imply affiliation or endorsement.
 Unverified third-party logo assets and the external skill/persona pack are excluded from this public Alpha.
+
+Portions of web/side-dock/quota-view.js and web/side-dock/quota-view.css are adapted from Magpie (https://github.com/yetone/magpie), Copyright (c) 2026 yetone, licensed under the MIT license. See third-party/magpie/LICENSE for the complete permission and copyright notices. The upstream license was verified at v0.1.7627 and f37b6d8a4ecbcc89078fecb6a4d04300d61eef7b; the precise original port revision remains unverified. Upstream MIT-licensed portions retain their MIT permissions, unaffected by the MITNC-1.0 license of Seitti originals.

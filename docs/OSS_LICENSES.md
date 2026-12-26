@@ -77,6 +77,7 @@
 | `open-vetta` | https://github.com/openvetta/open-vetta | `0262ce00` | Apache-2.0 | 主题配色与壳层约定改编 | 保留 `NOTICE` 与 `LICENSE` 并随应用关于弹窗展示 |
 | `resource-branding` | Original neutral icons only | Public Alpha | Apache-2.0 | No third-party logos shipped | See directory NOTICE. |
 | `toolbox-js-beautify` | https://registry.npmjs.org/js-beautify/-/js-beautify-2.0.3.tgz | `2.0.3` | MIT | 官方浏览器包本地内嵌（SHA-256 校验） | 保留 `LICENSE` 与 `SOURCE.json` 完整性校验 |
+| `magpie` | [yetone/magpie](https://github.com/yetone/magpie) · [verified MIT license](https://github.com/yetone/magpie/blob/v0.1.7627/LICENSE) | 实际改编版本待核；v0.1.7627 与 f37b6d8a4ecbcc89078fecb6a4d04300d61eef7b 许可文件同字节 | MIT | `web/side-dock/quota-view.js` / `quota-view.css` 部分改编 | 保留 [完整上游MIT许可证及版权](../third-party/magpie/LICENSE)，上游MIT材料不因本项目MITNC改变授权；发行前核验内嵌版权声明 |
 
 ---
 
