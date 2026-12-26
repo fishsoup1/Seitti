@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/brand/seitti-brand-showcase.png" alt="Seitti approved brand showcase" width="720">
+  <img src="docs/brand/seitti-brand-showcase.svg" alt="Seitti approved brand showcase" width="720">
 </p>
 
 <h1 align="center">Seitti</h1>

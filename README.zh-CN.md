@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/brand/seitti-brand-showcase.png" alt="Seitti 品牌定稿展示" width="720">
+  <img src="docs/brand/seitti-brand-showcase.svg" alt="Seitti 品牌定稿展示" width="720">
 </p>
 
 <h1 align="center">Seitti</h1>
