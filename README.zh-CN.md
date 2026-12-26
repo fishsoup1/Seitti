@@ -121,12 +121,12 @@ Seitti 正处于公开 **Alpha** 阶段。首次清洁源码已通过 TypeScript
 | 贡献者 | 职责 |
 | :--- | :--- |
 | [fishsoup1](https://github.com/fishsoup1) | 项目发起人、维护者与产品方向 |
-| **OpenAI（ChatGPT）** | AI 研发协作者：架构设计、技术研究、设计审查与验收测试规划 |
-| **DeepSeek** | AI 实施协作者：按工单开发、缺陷修复与回归测试 |
-| **Google Gemini** | AI 技术探索与模型协作 |
-| **月之暗面（Kimi）** | AI 辅助实施与研发评估 |
+| **OpenAI（ChatGPT）** | GPT-6.2 Astra, GPT-6.3 Astra · AI 研发协作者：架构设计、技术研究、设计审查与验收测试规划 |
+| **Google Gemini** | Gemini 4 Neon, Gemini 4 Carbon · AI 技术探索与模型协作 |
+| **DeepSeek** | DeepSeek V4.1 Flash 1017, DeepSeek V4.1 Flash 1214 · AI 实施协作者：按工单开发、缺陷修复与回归测试 |
+| **月之暗面（Kimi）** | Kimi K3.2 Flash · AI 辅助实施与研发评估 |
 
-AI 协作贡献记录在 [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md)，仅表示使用 AI 工具辅助研发，不代表所列 AI 模型提供方官方参与、所有权、关联或背书。
+AI 协作贡献记录在 [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md)，模型名称按项目维护者记录列出，仅表示使用 AI 工具辅助研发，不代表所列 AI 模型提供方官方参与、所有权、关联或背书。
 
 ## 参与共建
 
@@ -141,6 +141,6 @@ AI 协作贡献记录在 [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md)，仅表示�
 
 自本次许可证变更起，Seitti 中维护者有权重新授权的原创材料采用 [MIT + NO CLAUDE 1.0（MITNC-1.0）](LICENSE)。该协议是源码可用（source-available）许可证，不是 OSI 认可的开源许可证。此前发布版本仍适用[当时的授权](https://github.com/fishsoup1/Seitti/blob/bd9054e1c1c2746b2c4240260ed18be9abf56bfd/LICENSE)，不撤回任何已授予的权利。第三方材料保留各自许可证和声明，详见 [NOTICE](NOTICE) 和[第三方许可证清单](docs/OSS_LICENSES.md)。
 
-感谢所有参与项目开发与反馈的伙伴，亦感谢 [OpenAI（ChatGPT）、DeepSeek、Google Gemini 和 Kimi 的研发协作](ACKNOWLEDGEMENTS.md)。
+感谢所有参与项目开发与反馈的伙伴，亦感谢 [OpenAI（ChatGPT）、Google Gemini、DeepSeek 和 Kimi 的研发协作](ACKNOWLEDGEMENTS.md)。
 
 <p align="center"><sub>为希望理解工作流每一步的开发者和数据从业者而构建。</sub></p>
