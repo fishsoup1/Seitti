@@ -29,6 +29,10 @@
 
 ---
 
+## 下载与安装
+
+官方发布渠道只有 [GitHub Releases](https://github.com/fishsoup1/Seitti/releases/latest)。当前 `v0.1.0` 为 Windows 10/11 x64 便携包 `Seitti-v0.1.0-x64.zip`，解压后运行 `opensilk.exe`，无需安装器或管理员权限。每个 Release 说明附压缩包 SHA-256；应用内“设置 → 关于”的软件更新同样会在安装前校验该哈希。当前 exe 尚未代码签名，首次启动可能出现 SmartScreen 确认提示。
+
 ## 为什么做 Seitti？
 
 网页采集不仅仅是把网页里的数据提取成表格，还涉及流程设计、运行监控、故障定位与结果校验。
@@ -69,6 +73,13 @@ cargo build --release --locked --bin opensilk
 
 出于兼容性考虑，内部可执行文件仍命名为 `opensilk.exe`。当前是源码预览，不是安装包。可选运行时依赖独立管理，详见[运行时依赖](engines/playwright/python/requirements-runtime.txt)。
 
+## 常见问题与项目边界
+
+- [常见问题](docs/FAQ.md)：AGPL 使用说明、下载校验、软件内更新、数据位置与 Python 运行时。
+- [系统改动](docs/SYSTEM_CHANGES.md)：本地文件、网络访问范围与卸载清理。
+- [项目边界](docs/WHAT_SEITTI_WONT_DO.md)：Seitti 有意不做的方向。
+- [商标与品牌](TRADEMARK.md)：修改版与分支的名称/标识规则。
+
 ## 参与共建
 
 欢迎提交功能建议、可复现的 Bug、文档改进与 Pull Request。 请参考[贡献指南](CONTRIBUTING.md)和[项目目录说明](docs/PROJECT_LAYOUT.md)。
@@ -80,7 +91,7 @@ cargo build --release --locked --bin opensilk
 
 ## 许可证与致谢
 
-自本次许可证变更起，Seitti 中维护者有权重新授权的原创材料采用 [GNU Affero General Public License v3.0（AGPL-3.0-only）](LICENSE)。此前发布版本仍适用[当时的授权](https://github.com/fishsoup1/Seitti/blob/bd9054e1c1c2746b2c4240260ed18be9abf56bfd/LICENSE)，不撤回任何已授予的权利。第三方材料保留各自许可证和声明，详见 [NOTICE](NOTICE) 和[第三方许可证清单](docs/OSS_LICENSES.md)。
+自本次许可证变更起，Seitti 中维护者有权重新授权的原创材料采用 [GNU Affero General Public License v3.0（AGPL-3.0-only）](LICENSE)。此前发布版本仍适用[当时的授权](https://github.com/fishsoup1/Seitti/blob/bd9054e1c1c2746b2c4240260ed18be9abf56bfd/LICENSE)，不撤回任何已授予的权利。第三方材料保留各自许可证和声明，详见 [NOTICE](NOTICE) 和[第三方许可证清单](docs/OSS_LICENSES.md)。项目名称与标识使用规则见 [TRADEMARK.md](TRADEMARK.md)。
 
 感谢所有参与项目开发与反馈的伙伴，亦感谢 [OpenAI（ChatGPT）、Google Gemini、DeepSeek 和 Kimi 的研发协作](ACKNOWLEDGEMENTS.md)。
 

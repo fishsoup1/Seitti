@@ -29,6 +29,10 @@
 
 ---
 
+## Download
+
+Official releases are published only on [GitHub Releases](https://github.com/fishsoup1/Seitti/releases/latest). The current `v0.1.0` build is a portable Windows 10/11 x64 package, `Seitti-v0.1.0-x64.zip`: extract it and run `opensilk.exe`; no installer or administrator rights are required. Each release note lists the zip's SHA-256, and the in-app updater (Settings → About) verifies the same hash before installing. Builds are unsigned today, so SmartScreen may ask for confirmation on first launch.
+
 ## Why Seitti?
 
 Web collection often involves more than extracting a table. You need to design a workflow, inspect how it runs, troubleshoot failures, and make sense of the results.
@@ -65,6 +69,13 @@ cargo build --release --locked --bin opensilk
 
 The binary retains the internal name `opensilk.exe` for compatibility. This is a source preview, not a packaged installer. Optional runtime dependencies are managed separately; see [runtime dependencies](engines/playwright/python/requirements-runtime.txt).
 
+## FAQ and project boundaries
+
+- [FAQ](docs/FAQ.md): AGPL usage, download verification, in-app updates, data location and the optional Python runtime.
+- [System changes](docs/SYSTEM_CHANGES.md): local files, network access and uninstall cleanup.
+- [What Seitti won't do](docs/WHAT_SEITTI_WONT_DO.md): deliberate project boundaries.
+- [Trademark policy](TRADEMARK.md): naming and logo rules for forks and modified builds.
+
 ## Contributing
 
 Feedback, reproducible bug reports, documentation improvements, and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) and [Project layout](docs/PROJECT_LAYOUT.md).
@@ -78,6 +89,6 @@ Feedback, reproducible bug reports, documentation improvements, and pull request
 
 Seitti's original materials, to the extent the maintainer holds the right to relicense them, are distributed under the [GNU Affero General Public License v3.0 (AGPL-3.0-only)](LICENSE) from this license change. Earlier versions retain their rights under the [historical license](https://github.com/fishsoup1/Seitti/blob/bd9054e1c1c2746b2c4240260ed18be9abf56bfd/LICENSE). Third-party materials and notices remain under their respective licenses; see [NOTICE](NOTICE) and [OSS licenses](docs/OSS_LICENSES.md). The license does not withdraw any rights already granted under earlier releases.
 
-See [Acknowledgements](ACKNOWLEDGEMENTS.md) for AI-assisted development and design collaboration.
+See [Acknowledgements](ACKNOWLEDGEMENTS.md) for AI-assisted development and design collaboration, and [TRADEMARK.md](TRADEMARK.md) for the project name and logo policy.
 
 <p align="center"><sub>Built for developers and data practitioners who want to understand every step of a workflow.</sub></p>
