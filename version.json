@@ -1,0 +1,10 @@
+{
+  "version": "0.1.0",
+  "tag": "v0.1.0",
+  "binary": {
+    "x64": {
+      "url": "https://github.com/fishsoup1/Seitti/releases/download/v0.1.0/Seitti-v0.1.0-x64.zip",
+      "hash": "8262c222be71c2312204f23b7c7190742144af8c75fd3258a953537919bb1588"
+    }
+  }
+}
