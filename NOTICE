@@ -1,6 +1,6 @@
 Seitti
 
-From this license change, original Seitti materials that the maintainer may relicense are distributed under MITNC-1.0, as stated in LICENSE. Earlier releases retain their original grants; the historical license remains available at https://github.com/fishsoup1/Seitti/blob/bd9054e1c1c2746b2c4240260ed18be9abf56bfd/LICENSE. Third-party materials remain subject to their respective licenses and notices; no upstream permissions or attributions are withdrawn or replaced.
+From this license change, original Seitti materials that the maintainer may relicense are distributed under GNU Affero General Public License v3.0 (AGPL-3.0-only), as stated in LICENSE. Earlier releases retain their original grants; the historical license remains available at https://github.com/fishsoup1/Seitti/blob/bd9054e1c1c2746b2c4240260ed18be9abf56bfd/LICENSE. Third-party materials remain subject to their respective licenses and notices; no upstream permissions or attributions are withdrawn or replaced.
 
 Preserve the upstream license and attribution files included in third-party/, including the Open Vetta Apache-2.0 license and NOTICE, the js-beautify MIT license and source manifest, and the visual workflow/runtime dependency notices.
 
@@ -9,4 +9,4 @@ This NOTICE is not an exhaustive third-party dependency inventory. A complete in
 AI-assisted development is acknowledged in ACKNOWLEDGEMENTS.md; this acknowledgement does not imply affiliation or endorsement.
 Unverified third-party logo assets and the external skill/persona pack are excluded from this public Alpha.
 
-Portions of web/side-dock/quota-view.js and web/side-dock/quota-view.css are adapted from Magpie (https://github.com/yetone/magpie), Copyright (c) 2026 yetone, licensed under the MIT license. See third-party/magpie/LICENSE for the complete permission and copyright notices. The upstream license was verified at v0.1.7627 and f37b6d8a4ecbcc89078fecb6a4d04300d61eef7b; the precise original port revision remains unverified. Upstream MIT-licensed portions retain their MIT permissions, unaffected by the MITNC-1.0 license of Seitti originals.
+Portions of web/side-dock/quota-view.js and web/side-dock/quota-view.css are adapted from Magpie (https://github.com/yetone/magpie), Copyright (c) 2026 yetone, licensed under the MIT license. See third-party/magpie/LICENSE for the complete permission and copyright notices. The upstream license was verified at v0.1.7627 and f37b6d8a4ecbcc89078fecb6a4d04300d61eef7b; the precise original port revision remains unverified. Upstream MIT-licensed portions retain their MIT permissions, unaffected by the AGPL-3.0 license of Seitti originals.
