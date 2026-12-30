@@ -1,10 +1,10 @@
 {
-  "version": "0.2.6",
-  "tag": "v0.2.6",
+  "version": "0.2.7",
+  "tag": "v0.2.7",
   "binary": {
     "x64": {
-      "url": "https://github.com/fishsoup1/Seitti/releases/download/v0.2.6/Seitti-v0.2.6-x64.zip",
-      "hash": "e8e95bc9f7cb82924b8048482d4917c985f5adb30b295e8f10c78934434f7a7f"
+      "url": "https://github.com/fishsoup1/Seitti/releases/download/v0.2.7/Seitti-v0.2.7-x64.zip",
+      "hash": "68c5c021bce25a922f0463bcd710845468d3808169348ceb0fc49a8c58adcec6"
     }
   },
   "changes": [
@@ -225,6 +225,32 @@
         {
           "id": "fix-16f9c25",
           "title": "verify runtime pin and report availability truthfully"
+        }
+      ]
+    },
+    {
+      "version": "0.2.7",
+      "tag": "v0.2.7",
+      "items": [
+        {
+          "id": "fix-466f0eb",
+          "title": "unify settings switch interaction colors"
+        },
+        {
+          "id": "feat-306bf43",
+          "title": "manage visible table columns"
+        },
+        {
+          "id": "feat-fbf8a98",
+          "title": "unify catalog cards and truthful metadata"
+        },
+        {
+          "id": "fix-54bbe80",
+          "title": "improve export and schedule layout"
+        },
+        {
+          "id": "feat-64a3d99",
+          "title": "add current-page row search and sorting"
         }
       ]
     }
