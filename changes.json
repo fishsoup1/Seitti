@@ -244,5 +244,31 @@
         "title": "add current-page row search and sorting"
       }
     ]
+  },
+  {
+    "version": "0.2.8",
+    "tag": "v0.2.8",
+    "items": [
+      {
+        "id": "feat-4b46d87",
+        "title": "clarify export preview state and format counts"
+      },
+      {
+        "id": "feat-3500515",
+        "title": "inspect current-page row details"
+      },
+      {
+        "id": "fix-7cf9617",
+        "title": "show truthful refresh and stale sample state"
+      },
+      {
+        "id": "fix-34fdae4",
+        "title": "distinguish runtime list loading and unavailable states"
+      },
+      {
+        "id": "feat-493c135",
+        "title": "filter bounded receipt samples by status"
+      }
+    ]
   }
 ]
