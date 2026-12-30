@@ -178,5 +178,15 @@
         "title": "honor desktop text size preference"
       }
     ]
+  },
+  {
+    "version": "0.2.3",
+    "tag": "v0.2.3",
+    "items": [
+      {
+        "id": "fix-e6bc167",
+        "title": "compact regex configuration layout"
+      }
+    ]
   }
 ]
