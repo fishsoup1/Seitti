@@ -138,5 +138,15 @@
         "title": "修复：区分 Agent 未知状态与已确认失败"
       }
     ]
+  },
+  {
+    "version": "0.1.4",
+    "tag": "v0.1.4",
+    "items": [
+      {
+        "id": "fix-workbench-rejected-run",
+        "title": "修复：工作台被拒绝的运行状态不再套用载荷"
+      }
+    ]
   }
 ]
