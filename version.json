@@ -1,10 +1,10 @@
 {
-  "version": "0.1.4",
-  "tag": "v0.1.4",
+  "version": "0.2.0",
+  "tag": "v0.2.0",
   "binary": {
     "x64": {
-      "url": "https://github.com/fishsoup1/Seitti/releases/download/v0.1.4/Seitti-v0.1.4-x64.zip",
-      "hash": "b4f9b8abe0dea065d5fd3f9021fe22f350893b04b768720ee7045d96619c6a39"
+      "url": "https://github.com/fishsoup1/Seitti/releases/download/v0.2.0/Seitti-v0.2.0-x64.zip",
+      "hash": "b6c7e3f107ed131229797732f68cd5fc526356bbebf38f0e4a5c5c329caebf58"
     }
   },
   "changes": [
@@ -155,6 +155,16 @@
         {
           "id": "fix-workbench-rejected-run",
           "title": "修复：工作台被拒绝的运行状态不再套用载荷"
+        }
+      ]
+    },
+    {
+      "version": "0.2.0",
+      "tag": "v0.2.0",
+      "items": [
+        {
+          "id": "feat-workbench-field-pipeline",
+          "title": "新增：工作台字段提取与清洗管线"
         }
       ]
     }
