@@ -1,10 +1,10 @@
 {
-  "version": "0.2.7",
-  "tag": "v0.2.7",
+  "version": "0.2.8",
+  "tag": "v0.2.8",
   "binary": {
     "x64": {
-      "url": "https://github.com/fishsoup1/Seitti/releases/download/v0.2.7/Seitti-v0.2.7-x64.zip",
-      "hash": "68c5c021bce25a922f0463bcd710845468d3808169348ceb0fc49a8c58adcec6"
+      "url": "https://github.com/fishsoup1/Seitti/releases/download/v0.2.8/Seitti-v0.2.8-x64.zip",
+      "hash": "d09f45a2615b20da8738ff735560068ba81d49a0c2fe40ddbad68226645f14cf"
     }
   },
   "changes": [
@@ -251,6 +251,32 @@
         {
           "id": "feat-64a3d99",
           "title": "add current-page row search and sorting"
+        }
+      ]
+    },
+    {
+      "version": "0.2.8",
+      "tag": "v0.2.8",
+      "items": [
+        {
+          "id": "feat-4b46d87",
+          "title": "clarify export preview state and format counts"
+        },
+        {
+          "id": "feat-3500515",
+          "title": "inspect current-page row details"
+        },
+        {
+          "id": "fix-7cf9617",
+          "title": "show truthful refresh and stale sample state"
+        },
+        {
+          "id": "fix-34fdae4",
+          "title": "distinguish runtime list loading and unavailable states"
+        },
+        {
+          "id": "feat-493c135",
+          "title": "filter bounded receipt samples by status"
         }
       ]
     }
