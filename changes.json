@@ -198,5 +198,15 @@
         "title": "protect unreadable conversation history"
       }
     ]
+  },
+  {
+    "version": "0.2.5",
+    "tag": "v0.2.5",
+    "items": [
+      {
+        "id": "feat-68fdd84",
+        "title": "filter task center by real execution state"
+      }
+    ]
   }
 ]
