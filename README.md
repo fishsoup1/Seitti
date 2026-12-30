@@ -31,7 +31,7 @@
 
 ## Download
 
-Official releases are published only on [GitHub Releases](https://github.com/fishsoup1/Seitti/releases/latest). The current `v0.2.0` build is a portable Windows 10/11 x64 package, `Seitti-v0.2.0-x64.zip`: extract it and run `opensilk.exe`; no installer or administrator rights are required. Each release note lists the zip's SHA-256, and the in-app updater (Settings → About) verifies the same hash before installing. Builds are unsigned today, so SmartScreen may ask for confirmation on first launch.
+Official releases are published only on [GitHub Releases](https://github.com/fishsoup1/Seitti/releases/latest). The current `v0.2.1` build is a portable Windows 10/11 x64 package, `Seitti-v0.2.1-x64.zip`: extract it and run `opensilk.exe`; no installer or administrator rights are required. Each release note lists the zip's SHA-256, and the in-app updater (Settings → About) verifies the same hash before installing. Builds are unsigned today, so SmartScreen may ask for confirmation on first launch.
 
 ## Why Seitti?
 

@@ -27,7 +27,7 @@
 ### 如何校验下载的压缩包？
 
 ```powershell
-Get-FileHash .\Seitti-v0.2.0-x64.zip -Algorithm SHA256
+Get-FileHash .\Seitti-v0.2.1-x64.zip -Algorithm SHA256
 ```
 
 把结果与 GitHub Release 说明或 `version.json` 中的 `hash` 对比。软件内更新的下载阶段也会边下载边计算 SHA-256，不一致会直接中止安装。
