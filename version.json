@@ -1,10 +1,10 @@
 {
-  "version": "0.2.5",
-  "tag": "v0.2.5",
+  "version": "0.2.6",
+  "tag": "v0.2.6",
   "binary": {
     "x64": {
-      "url": "https://github.com/fishsoup1/Seitti/releases/download/v0.2.5/Seitti-v0.2.5-x64.zip",
-      "hash": "86aef101276897a1ffe25b6204f6d45ad5fbd2d11468410e28431a5128fef106"
+      "url": "https://github.com/fishsoup1/Seitti/releases/download/v0.2.6/Seitti-v0.2.6-x64.zip",
+      "hash": "e8e95bc9f7cb82924b8048482d4917c985f5adb30b295e8f10c78934434f7a7f"
     }
   },
   "changes": [
@@ -215,6 +215,16 @@
         {
           "id": "feat-68fdd84",
           "title": "filter task center by real execution state"
+        }
+      ]
+    },
+    {
+      "version": "0.2.6",
+      "tag": "v0.2.6",
+      "items": [
+        {
+          "id": "fix-16f9c25",
+          "title": "verify runtime pin and report availability truthfully"
         }
       ]
     }
