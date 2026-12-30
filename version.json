@@ -1,10 +1,10 @@
 {
-  "version": "0.2.1",
-  "tag": "v0.2.1",
+  "version": "0.2.2",
+  "tag": "v0.2.2",
   "binary": {
     "x64": {
-      "url": "https://github.com/fishsoup1/Seitti/releases/download/v0.2.1/Seitti-v0.2.1-x64.zip",
-      "hash": "aeddc05fe71d244de88b89817b1133f0eb6b83bb8c2d077dde057beb50ce96cb"
+      "url": "https://github.com/fishsoup1/Seitti/releases/download/v0.2.2/Seitti-v0.2.2-x64.zip",
+      "hash": "07cf8dd56b68949aa808dac4197dd2c424e00c864b0cccc5dc8c2bfd2ba3b027"
     }
   },
   "changes": [
@@ -175,6 +175,16 @@
         {
           "id": "fix-desktop-global-font",
           "title": "修复：桌面端应用全局用户字体偏好"
+        }
+      ]
+    },
+    {
+      "version": "0.2.2",
+      "tag": "v0.2.2",
+      "items": [
+        {
+          "id": "fix-2cb038e",
+          "title": "honor desktop text size preference"
         }
       ]
     }
