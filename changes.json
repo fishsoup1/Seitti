@@ -218,5 +218,31 @@
         "title": "verify runtime pin and report availability truthfully"
       }
     ]
+  },
+  {
+    "version": "0.2.7",
+    "tag": "v0.2.7",
+    "items": [
+      {
+        "id": "fix-466f0eb",
+        "title": "unify settings switch interaction colors"
+      },
+      {
+        "id": "feat-306bf43",
+        "title": "manage visible table columns"
+      },
+      {
+        "id": "feat-fbf8a98",
+        "title": "unify catalog cards and truthful metadata"
+      },
+      {
+        "id": "fix-54bbe80",
+        "title": "improve export and schedule layout"
+      },
+      {
+        "id": "feat-64a3d99",
+        "title": "add current-page row search and sorting"
+      }
+    ]
   }
 ]
