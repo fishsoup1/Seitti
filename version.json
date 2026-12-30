@@ -1,10 +1,10 @@
 {
-  "version": "0.2.3",
-  "tag": "v0.2.3",
+  "version": "0.2.4",
+  "tag": "v0.2.4",
   "binary": {
     "x64": {
-      "url": "https://github.com/fishsoup1/Seitti/releases/download/v0.2.3/Seitti-v0.2.3-x64.zip",
-      "hash": "1ab595fc42a083fe39a4c2ce97b6320e8161ac17854c344c0b9dbc780df6d23f"
+      "url": "https://github.com/fishsoup1/Seitti/releases/download/v0.2.4/Seitti-v0.2.4-x64.zip",
+      "hash": "27da3da7c4309c856f4b0ddef6ed8040752b740925ed06dfa05b6578799d84ed"
     }
   },
   "changes": [
@@ -195,6 +195,16 @@
         {
           "id": "fix-e6bc167",
           "title": "compact regex configuration layout"
+        }
+      ]
+    },
+    {
+      "version": "0.2.4",
+      "tag": "v0.2.4",
+      "items": [
+        {
+          "id": "fix-9cdcf38",
+          "title": "protect unreadable conversation history"
         }
       ]
     }
