@@ -1,0 +1,122 @@
+[
+  {
+    "version": "0.1.0",
+    "tag": "v0.1.0",
+    "items": [
+      {
+        "id": "in-app-updater",
+        "title": "软件内更新：检查、校验并安装新版本，失败可重试或取消"
+      },
+      {
+        "id": "about-update-card",
+        "title": "关于页更新卡片：下载进度、发布说明入口与更新设置"
+      },
+      {
+        "id": "update-channel-prefs",
+        "title": "更新偏好：自动检查开关与 dev 预览版通道"
+      }
+    ]
+  },
+  {
+    "version": "0.1.1",
+    "tag": "v0.1.1",
+    "items": [
+      {
+        "id": "in-app-update-changes",
+        "title": "软件内更新：累计展示跨版本更新条目，按通道记录已读水位并支持“我知道了”打卡"
+      },
+      {
+        "id": "advanced-collection-entry",
+        "title": "高级采集：任务中心入口、运行跟踪、断点续采与只读运行诊断"
+      },
+      {
+        "id": "advanced-collection-dedup-cache",
+        "title": "高级采集：复合业务键去重，可选 Redis 咨询式缓存与独立自动缓存协同"
+      },
+      {
+        "id": "advanced-completion-journal",
+        "title": "高级采集：不可变完成日志、原子落账与待处理事件恢复"
+      },
+      {
+        "id": "notification-feishu-bark",
+        "title": "通知：新增飞书与 Bark 预设"
+      },
+      {
+        "id": "notification-slack-discord",
+        "title": "通知：新增严格校验的 Slack 与 Discord Webhook"
+      },
+      {
+        "id": "notification-routing",
+        "title": "通知：权威事件路由预览、重复与过期预览隔离、人工暂停通知补发"
+      },
+      {
+        "id": "data-center-typed-json",
+        "title": "数据中心：复制当前页或选中行为带类型 JSON，按一致批次快照过滤并搜索运行批次"
+      },
+      {
+        "id": "database-export-mapping",
+        "title": "数据库导出：字段映射预览与应用，生成参数化 MySQL INSERT 语句"
+      },
+      {
+        "id": "field-import-json-preview",
+        "title": "字段导入：JSON 批量字段预览与输出顺序调整"
+      },
+      {
+        "id": "url-row-bindings",
+        "title": "任务 URL：按命名模板绑定表格行数据，安全展开并编码批量参数"
+      },
+      {
+        "id": "task-owner-and-recycle",
+        "title": "任务管理：回收站安全恢复、按任务所有者隔离历史/导出/备份"
+      },
+      {
+        "id": "schedule-slots-and-modes",
+        "title": "定时调度：调度模式互斥、展示最近调度时段并绑定当前主机审批"
+      },
+      {
+        "id": "picker-link-image",
+        "title": "可视化点选：支持链接与图片属性提取候选"
+      },
+      {
+        "id": "picker-verify-pagination",
+        "title": "可视化点选：校验字段与分页 DOM 身份，审阅下一页候选"
+      },
+      {
+        "id": "extension-market-discovery",
+        "title": "扩展市场：公共 MCP 注册表发现、Skill 清单元数据与根 Skill 清单审阅"
+      },
+      {
+        "id": "template-center-field-review",
+        "title": "模板中心：审核公共字段导出并复制为独立模板"
+      },
+      {
+        "id": "mobile-lan-control",
+        "title": "手机远程控制：局域网 H5 控制台、配对码连接、AI 审批与采集遥控"
+      },
+      {
+        "id": "ai-composer-and-roles",
+        "title": "AI 对话：输入框角色预设、Markdown 渲染与豆包 ACP 完全访问权限模式修复"
+      },
+      {
+        "id": "toolbox-csv-json",
+        "title": "采集工具箱：新增 CSV 与 JSON 安全转换工具"
+      },
+      {
+        "id": "workflow-editor-shortcuts",
+        "title": "流程编辑：工作流树键盘快捷键、安全滚动子树编辑与自动导出校验"
+      },
+      {
+        "id": "runner-export-receipts",
+        "title": "运行与导出：日志和错误导出带文件回执，停止检查点安全收尾"
+      },
+      {
+        "id": "license-agpl-3",
+        "title": "许可证：原创代码采用 AGPL-3.0-only"
+      },
+      {
+        "id": "performance-0-1-1",
+        "title": "性能：优化 SQLite 快照解码、导出、仓库与批量比较的内存分配"
+      }
+    ]
+  }
+]
