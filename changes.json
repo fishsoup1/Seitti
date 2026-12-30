@@ -188,5 +188,15 @@
         "title": "compact regex configuration layout"
       }
     ]
+  },
+  {
+    "version": "0.2.4",
+    "tag": "v0.2.4",
+    "items": [
+      {
+        "id": "fix-9cdcf38",
+        "title": "protect unreadable conversation history"
+      }
+    ]
   }
 ]

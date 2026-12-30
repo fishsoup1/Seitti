@@ -31,7 +31,7 @@
 
 ## 下载与安装
 
-官方发布渠道只有 [GitHub Releases](https://github.com/fishsoup1/Seitti/releases/latest)。当前 `v0.2.3` 为 Windows 10/11 x64 便携包 `Seitti-v0.2.3-x64.zip`，解压后运行 `opensilk.exe`，无需安装器或管理员权限。每个 Release 说明附压缩包 SHA-256；应用内“设置 → 关于”的软件更新同样会在安装前校验该哈希。当前 exe 尚未代码签名，首次启动可能出现 SmartScreen 确认提示。
+官方发布渠道只有 [GitHub Releases](https://github.com/fishsoup1/Seitti/releases/latest)。当前 `v0.2.4` 为 Windows 10/11 x64 便携包 `Seitti-v0.2.4-x64.zip`，解压后运行 `opensilk.exe`，无需安装器或管理员权限。每个 Release 说明附压缩包 SHA-256；应用内“设置 → 关于”的软件更新同样会在安装前校验该哈希。当前 exe 尚未代码签名，首次启动可能出现 SmartScreen 确认提示。
 
 ## 为什么做 Seitti？
 
