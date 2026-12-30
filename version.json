@@ -1,10 +1,10 @@
 {
-  "version": "0.2.0",
-  "tag": "v0.2.0",
+  "version": "0.2.1",
+  "tag": "v0.2.1",
   "binary": {
     "x64": {
-      "url": "https://github.com/fishsoup1/Seitti/releases/download/v0.2.0/Seitti-v0.2.0-x64.zip",
-      "hash": "b6c7e3f107ed131229797732f68cd5fc526356bbebf38f0e4a5c5c329caebf58"
+      "url": "https://github.com/fishsoup1/Seitti/releases/download/v0.2.1/Seitti-v0.2.1-x64.zip",
+      "hash": "aeddc05fe71d244de88b89817b1133f0eb6b83bb8c2d077dde057beb50ce96cb"
     }
   },
   "changes": [
@@ -165,6 +165,16 @@
         {
           "id": "feat-workbench-field-pipeline",
           "title": "新增：工作台字段提取与清洗管线"
+        }
+      ]
+    },
+    {
+      "version": "0.2.1",
+      "tag": "v0.2.1",
+      "items": [
+        {
+          "id": "fix-desktop-global-font",
+          "title": "修复：桌面端应用全局用户字体偏好"
         }
       ]
     }
