@@ -208,5 +208,15 @@
         "title": "filter task center by real execution state"
       }
     ]
+  },
+  {
+    "version": "0.2.6",
+    "tag": "v0.2.6",
+    "items": [
+      {
+        "id": "fix-16f9c25",
+        "title": "verify runtime pin and report availability truthfully"
+      }
+    ]
   }
 ]
