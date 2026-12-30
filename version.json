@@ -1,10 +1,10 @@
 {
-  "version": "0.2.2",
-  "tag": "v0.2.2",
+  "version": "0.2.3",
+  "tag": "v0.2.3",
   "binary": {
     "x64": {
-      "url": "https://github.com/fishsoup1/Seitti/releases/download/v0.2.2/Seitti-v0.2.2-x64.zip",
-      "hash": "07cf8dd56b68949aa808dac4197dd2c424e00c864b0cccc5dc8c2bfd2ba3b027"
+      "url": "https://github.com/fishsoup1/Seitti/releases/download/v0.2.3/Seitti-v0.2.3-x64.zip",
+      "hash": "1ab595fc42a083fe39a4c2ce97b6320e8161ac17854c344c0b9dbc780df6d23f"
     }
   },
   "changes": [
@@ -185,6 +185,16 @@
         {
           "id": "fix-2cb038e",
           "title": "honor desktop text size preference"
+        }
+      ]
+    },
+    {
+      "version": "0.2.3",
+      "tag": "v0.2.3",
+      "items": [
+        {
+          "id": "fix-e6bc167",
+          "title": "compact regex configuration layout"
         }
       ]
     }
