@@ -148,5 +148,15 @@
         "title": "修复：工作台被拒绝的运行状态不再套用载荷"
       }
     ]
+  },
+  {
+    "version": "0.2.0",
+    "tag": "v0.2.0",
+    "items": [
+      {
+        "id": "feat-workbench-field-pipeline",
+        "title": "新增：工作台字段提取与清洗管线"
+      }
+    ]
   }
 ]
