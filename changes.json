@@ -168,5 +168,15 @@
         "title": "修复：桌面端应用全局用户字体偏好"
       }
     ]
+  },
+  {
+    "version": "0.2.2",
+    "tag": "v0.2.2",
+    "items": [
+      {
+        "id": "fix-2cb038e",
+        "title": "honor desktop text size preference"
+      }
+    ]
   }
 ]
