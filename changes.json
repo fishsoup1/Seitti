@@ -118,5 +118,15 @@
         "title": "性能：优化 SQLite 快照解码、导出、仓库与批量比较的内存分配"
       }
     ]
+  },
+  {
+    "version": "0.1.2",
+    "tag": "v0.1.2",
+    "items": [
+      {
+        "id": "perf-datacenter-allocations",
+        "title": "性能：降低本地数据中心比较与选择的分配开销"
+      }
+    ]
   }
 ]
