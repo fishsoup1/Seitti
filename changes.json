@@ -348,5 +348,31 @@
         "title": "maintain focus across advanced data history and detail navigation"
       }
     ]
+  },
+  {
+    "version": "0.2.12",
+    "tag": "v0.2.12",
+    "items": [
+      {
+        "id": "feat-bb1c9a0",
+        "title": "add read-only local notification history with status filters"
+      },
+      {
+        "id": "perf-a83a693",
+        "title": "reduce temporary allocations for filtered table exports"
+      },
+      {
+        "id": "perf-f10c3b2",
+        "title": "reduce local detail table conversion allocations"
+      },
+      {
+        "id": "perf-0c1e3ba",
+        "title": "optimize local TSV and JSON copy formatting"
+      },
+      {
+        "id": "perf-5e5727e",
+        "title": "avoid unnecessary CSV quote replacement in previews"
+      }
+    ]
   }
 ]
