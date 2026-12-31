@@ -270,5 +270,31 @@
         "title": "filter bounded receipt samples by status"
       }
     ]
+  },
+  {
+    "version": "0.2.9",
+    "tag": "v0.2.9",
+    "items": [
+      {
+        "id": "fix-245ab35",
+        "title": "preserve composer keyboard focus and draft deletion targets"
+      },
+      {
+        "id": "fix-0fb97bb",
+        "title": "respect IME composition in global composer shortcuts"
+      },
+      {
+        "id": "fix-d0f8cec",
+        "title": "preserve data table selection and detail focus during IME"
+      },
+      {
+        "id": "fix-ff01378",
+        "title": "distinguish receipt freshness and prevent refresh race"
+      },
+      {
+        "id": "fix-35a3cb0",
+        "title": "keep software update panel feedback current"
+      }
+    ]
   }
 ]
