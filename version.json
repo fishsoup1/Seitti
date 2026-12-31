@@ -1,10 +1,10 @@
 {
-  "version": "0.2.11",
-  "tag": "v0.2.11",
+  "version": "0.2.12",
+  "tag": "v0.2.12",
   "binary": {
     "x64": {
-      "url": "https://github.com/fishsoup1/Seitti/releases/download/v0.2.11/Seitti-v0.2.11-x64.zip",
-      "hash": "f00acae7abc7a2548b397b870fed627639584152cad7529ca90c2af136ae1432"
+      "url": "https://github.com/fishsoup1/Seitti/releases/download/v0.2.12/Seitti-v0.2.12-x64.zip",
+      "hash": "75f054961854572699b40887d6f058f57f228b5b732ec91af7595d0ed5bd4187"
     }
   },
   "changes": [
@@ -355,6 +355,32 @@
         {
           "id": "fix-5dc7c60",
           "title": "maintain focus across advanced data history and detail navigation"
+        }
+      ]
+    },
+    {
+      "version": "0.2.12",
+      "tag": "v0.2.12",
+      "items": [
+        {
+          "id": "feat-bb1c9a0",
+          "title": "add read-only local notification history with status filters"
+        },
+        {
+          "id": "perf-a83a693",
+          "title": "reduce temporary allocations for filtered table exports"
+        },
+        {
+          "id": "perf-f10c3b2",
+          "title": "reduce local detail table conversion allocations"
+        },
+        {
+          "id": "perf-0c1e3ba",
+          "title": "optimize local TSV and JSON copy formatting"
+        },
+        {
+          "id": "perf-5e5727e",
+          "title": "avoid unnecessary CSV quote replacement in previews"
         }
       ]
     }
