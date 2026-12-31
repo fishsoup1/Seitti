@@ -74,6 +74,34 @@ Seitti 希望将这些环节集中在一个桌面工作台中。无论是可视�
 
 上述工作区已在 Alpha 源码中体现。部分高级功能与外部集成仍待开发、验收。
 
+## 核心功能配图
+
+> **以下为 AI 生成的精修界面示意，不是发布版真实截图。** 使用虚构样本数据展示产品方向；当前 Alpha 版本的功能、界面与布局可能有所不同。图中指标不代表真实性能测试结果。
+
+### 可视化采集编辑器
+
+![Seitti 可视化编辑器示意：示例书籍目录、字段点选、流程步骤与数据预览表](docs/feature-illustrations/visual-editor.png)
+
+在同一工作台中检查示例页面、选择字段并查看预览。
+
+### 代码任务与无限画布
+
+![Seitti 无限画布示意：六步文档处理流程及选中节点详情](docs/feature-illustrations/code-canvas.png)
+
+通过清晰的节点标签与详情面板理解已有工作流的结构。
+
+### 任务中心与数据中心
+
+![Seitti 任务中心和数据中心示意：本地任务状态、批次选择、示例数据表](docs/feature-illustrations/task-and-data-center.png)
+
+统一组织任务、查看本地结果，支持批次选择及导出相关操作。
+
+### AI 助手、扩展与项目知识
+
+![Seitti AI 助手示意：虚构表格摘要、本地项目知识和示例扩展卡片](docs/feature-illustrations/ai-and-extensions.png)
+
+结合本地项目上下文审查草稿。扩展卡片用于说明界面方向，并非已验证的安装目录。
+
 <a name="getting-started"></a>
 
 ## 快速开始

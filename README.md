@@ -72,6 +72,34 @@ Seitti brings those stages into a single desktop workspace. It is designed for b
 
 These are areas represented in the Alpha source. Advanced integrations and some workflows are still under development.
 
+## Feature illustrations
+
+> **Design illustrations, not release screenshots.** The four images below are AI-generated concepts using fictional sample data. They describe the intended experience; the current Alpha interface, features and layout may differ. Values shown are not performance benchmarks.
+
+### Visual collection editor
+
+![Seitti interface concept showing a sample book catalog, selected fields, workflow steps and a preview table](docs/feature-illustrations/visual-editor.png)
+
+Inspect a sample page, choose fields and review a preview in one visual workspace.
+
+### Code tasks and workflow canvas
+
+![Seitti workflow canvas concept showing a six-step document processing diagram and selected-node details](docs/feature-illustrations/code-canvas.png)
+
+Read the structure of an existing workflow through clearly labelled steps and a selected-node inspector.
+
+### Task center and data center
+
+![Seitti task center and data center concept showing local task statuses, batch selection and example table rows](docs/feature-illustrations/task-and-data-center.png)
+
+Organize tasks and review local results, including batch selection and export-related controls.
+
+### AI assistance, extensions and project knowledge
+
+![Seitti AI assistance concept with a fictional table summary, local project knowledge and illustrative extension cards](docs/feature-illustrations/ai-and-extensions.png)
+
+Review a draft with local project context. Extension cards are illustrative and not a verified installation catalog.
+
 ## Getting started
 
 **Current target:** Windows 10/11 (x64). Install the [Tauri prerequisites for Windows](https://v2.tauri.app/start/prerequisites/), Rust, Node.js/npm, and the Microsoft C++ build tools. Python is required for optional collection runtimes.
