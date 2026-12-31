@@ -33,6 +33,25 @@
 
 Official releases are published only on [GitHub Releases](https://github.com/fishsoup1/Seitti/releases/latest). The current `v0.2.8` build is a portable Windows 10/11 x64 package, `Seitti-v0.2.8-x64.zip`: extract it and run `opensilk.exe`; no installer or administrator rights are required. Each release note lists the zip's SHA-256, and the in-app updater (Settings → About) verifies the same hash before installing. Builds are unsigned today, so SmartScreen may ask for confirmation on first launch.
 
+## What is Seitti?
+
+Seitti is an **open-source Windows desktop workbench for local, visual web data collection and workflow inspection**. It is intended for developers and data practitioners working with public or explicitly authorized data. It brings field selection, workflow editing, task organization, and result review together in one interface, with a Rust/Tauri desktop core and optional Python runtimes.
+
+| Project fact | Details |
+| :--- | :--- |
+| **Platform** | Windows 10/11 x64; see the [latest official release](https://github.com/fishsoup1/Seitti/releases/latest). |
+| **Deployment** | Portable desktop application; no hosted Seitti service is required. |
+| **Data ownership** | Local workspace and SQLite storage; configured model services, updates, and other enabled connections may use the network. See [System changes](docs/SYSTEM_CHANGES.md). |
+| **Development status** | Alpha. Source features and shipped, independently verified release features are not necessarily the same. |
+| **License** | [AGPL-3.0-only](LICENSE) for the original material covered by the current license; third-party notices remain applicable. |
+
+### Common questions
+
+- **Can I use Seitti without writing code?** Its visual workspace provides field selection and sample previews. More complex workflows may require code and validation.
+- **Do all tasks require an AI model?** No. Local visual workflows and result review are distinct from optional AI assistance; using a configured model may incur that provider's charges and involve network access.
+- **Is Seitti available on macOS or Linux?** Windows x64 is the current supported release target. macOS and Linux builds are not promised.
+- **Is Seitti production-ready?** It is an Alpha project. Check the current release notes and reproduce the workflow with authorized test data before relying on it.
+
 ## Why Seitti?
 
 Web collection often involves more than extracting a table. You need to design a workflow, inspect how it runs, troubleshoot failures, and make sense of the results.
