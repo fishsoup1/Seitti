@@ -322,5 +322,31 @@
         "title": "improve catalog card title readability and detail labels"
       }
     ]
+  },
+  {
+    "version": "0.2.11",
+    "tag": "v0.2.11",
+    "items": [
+      {
+        "id": "fix-ae92062",
+        "title": "preserve IME input in canvas search"
+      },
+      {
+        "id": "fix-cdacd16",
+        "title": "keep notification receipt rows stable during refresh"
+      },
+      {
+        "id": "fix-485ecaf",
+        "title": "retain last valid local usage page when ledger unavailable"
+      },
+      {
+        "id": "fix-9403cd9",
+        "title": "preserve keyboard focus and visual styling in canvas search"
+      },
+      {
+        "id": "fix-5dc7c60",
+        "title": "maintain focus across advanced data history and detail navigation"
+      }
+    ]
   }
 ]
