@@ -296,5 +296,31 @@
         "title": "keep software update panel feedback current"
       }
     ]
+  },
+  {
+    "version": "0.2.10",
+    "tag": "v0.2.10",
+    "items": [
+      {
+        "id": "fix-6736d25",
+        "title": "preserve local catalog search focus and result feedback"
+      },
+      {
+        "id": "fix-5a51730",
+        "title": "preserve data center filter and column popover focus"
+      },
+      {
+        "id": "fix-f22eeb0",
+        "title": "distinguish fresh usage reads from retained ledger states"
+      },
+      {
+        "id": "fix-e8c9f1a",
+        "title": "distinguish empty pages from empty collection history"
+      },
+      {
+        "id": "fix-15d1634",
+        "title": "improve catalog card title readability and detail labels"
+      }
+    ]
   }
 ]
