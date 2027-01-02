@@ -16,7 +16,7 @@
 <p align="center">
   <a href="#download">Download</a> ·
   <a href="#features">Features</a> ·
-  <a href="#compare">Comparison</a> ·
+  <a href="#compare">Competitors</a> ·
   <a href="#screenshots">Screenshots</a> ·
   <a href="#build">Build from source</a> ·
   <a href="https://github.com/fishsoup1/Seitti/issues">Issues</a> ·
@@ -49,27 +49,24 @@ Data stays in a local workspace and SQLite database; network access only happens
 
 <a name="compare"></a>
 
-## Comparison
+## Desktop scraper comparison
 
-- **Free, unmetered**: Open source with no accounts, task caps, or row quotas.
-- **Local-only data**: Zero telemetry; everything stays in `opensilk.sqlite`.
-- **Zero-token runtime**: AI drafts/repairs flows; Scrapy / Playwright run batches deterministically.
-- **Built-in local interfaces**: Loopback HTTP API (OpenAPI), CLI, and MCP—opt-in, no external DB.
+All compared tools are desktop scraping applications (not code libraries or pure API services). Seitti's edge: **fully open-source and free, no accounts or quota walls, 100% local execution, zero-token batch runs, and a desktop workbench with built-in local API/MCP**.
 
-| Dimension | **Seitti** | Octoparse | Firecrawl | Apify | Scrapy | Playwright |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Type** | Desktop scraping workbench | Commercial desktop app | Scraping API / CLI | Cloud actor platform | Async crawler framework | Browser automation lib |
-| **License** | AGPL-3.0 | Proprietary | Core AGPL-3.0 | Closed platform / OSS SDK | BSD | Apache-2.0 |
-| **Pricing** | Free | $19–$299/mo subscriptions | Per-page credits, from $19/mo | CU $0.13–$0.20 per GB·h | Free | Free |
-| **Free tier** | Unlimited tasks & rows | 10 tasks; 2,000 template/AI rows/mo | 1,000 credits/mo | $5 usage/mo hard cap | Unlimited | Unlimited |
-| **Static speed** | Direct HTTP concurrency, no cloud queue | Local concurrency 2 on free; 3× boost paid | Cloud browsers 2–100; rate limits 10/min up | Cloud runs 5–256, billed by RAM | Pure async HTTP, top throughput | Browser overhead on static pages |
-| **Dynamic speed** | Local Playwright concurrency you control | Unlimited local runs from Standard | Rendering uses cloud browser quota | Capped by cloud concurrency & RAM | Not built in; needs driver | Real browser rendering, RAM-bound |
-| **AI cost** | Zero tokens at batch runtime | AI / Browser Use use credits | LLM extraction costs extra credits | Billed by CU time or events | DIY LLM integration | DIY LLM integration |
-| **Data ownership** | Local SQLite, no account | Local tasks local; cloud needs account | Cloud API on its servers | Datasets in Apify cloud by default | Self-managed | Self-managed |
-| **Templates** | 1,994 templates + picker + Python import | Template gallery (plan-gated) | Markdown / JSON output | Actor Store (some paid) | Code reuse | None |
-| **Local API / MCP** | Built in, free, loopback-only | MCP/API counts against plan | Core product (metered in cloud) | Cloud-first APIs | DIY wrapper | DIY wrapper |
+| Dimension | **Seitti** | Octoparse | ParseHub | WebHarvy | EasySpider |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **License & price** | AGPL-3.0, completely free | Closed; $19–$299/mo | Closed; $189–$599/mo | Closed; $99 one-time (1 yr updates) | AGPL-3.0, free & open |
+| **Free usability** | No task, row, or schedule caps | 10 tasks, 2,000 template rows/mo, etc. | 200 pages/run, 5 public projects | 15-day trial only | Unmetered |
+| **Runs where** | On your machine | Local (cloud is paid tier) | **ParseHub cloud servers** | On your machine | On your machine |
+| **Execution speed** | Direct HTTP concurrency; controllable browser concurrency | 2 local runs free; paid 3× boost | Cloud-throttled: free ~200 pages in 40 min, queued | Local embedded browser, no cloud throttle | Browser automation step-by-step |
+| **Scheduling** | Built-in scheduler, unlimited concurrency | Unlimited local runs from Standard | Scheduling from $189/mo | Local task configs & exports | CLI execution for embedding |
+| **Data privacy** | Local SQLite, no accounts/telemetry | Local tasks local; cloud needs account | Data on vendor servers; free projects public | Local storage; online license activation | Local task folders |
+| **AI cost** | AI drafts flows; zero-token batch runs | AI assistant / Browser Use uses credits | Mostly visual rule workflows | Local/cloud LLM extraction supported | Rule-based workflows |
+| **Templates & code** | 1,994 templates + picker + Python import + canvas | Template gallery + rule editor (plan-gated) | Point-and-click rules, no code import | Point-and-click, strong DB/file export | Visual flows + sample task import |
+| **Integrations** | Built-in local HTTP API (OpenAPI), CLI, MCP | MCP/API counts against plan rows/credits | REST API & scheduling require paid plan | File & database exports | CLI calls |
+| **Desktop OS** | Windows 10/11 x64 | Windows / macOS | Windows / macOS / Linux | Windows only | Windows / macOS / Linux |
 
-> Competitor figures checked 2027-01: [Octoparse pricing](https://www.octoparse.com/pricing) & [plan limits](https://helpcenter.octoparse.com/en/articles/6471103-compare-all-octoparse-plans), [Firecrawl pricing](https://www.firecrawl.dev/pricing) (browser concurrency 2/5/25/50/100; `/scrape` rate limits 10/100/500 per min and up), [Apify pricing](https://apify.com/pricing) (concurrency 5/32/128/256; 1 CU = 1 GB RAM for 1 hour). Real-world speed depends on target rate limits and local hardware, so no fixed multiplier benchmarks are claimed. Seitti is Alpha, officially packaged for Windows x64.
+> Sources (checked 2027-01): [Octoparse pricing](https://www.octoparse.com/pricing) & [plan limits](https://helpcenter.octoparse.com/en/articles/6471103-compare-all-octoparse-plans), [ParseHub pricing](https://www.parsehub.com/pricing), [WebHarvy site](https://www.webharvy.com/index.html) & [purchase](https://www.webharvy.com/buy-fs.html), [EasySpider GitHub](https://github.com/NaiboWang/EasySpider). Seitti is currently Alpha, officially packaged for Windows x64.
 
 <a name="screenshots"></a>
 
