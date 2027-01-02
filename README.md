@@ -72,33 +72,43 @@ Seitti brings those stages into a single desktop workspace. It is designed for b
 
 These are areas represented in the Alpha source. Advanced integrations and some workflows are still under development.
 
-## Feature illustrations
+## Real interface screenshots
 
-> **Design illustrations, not release screenshots.** The four images below are AI-generated concepts using fictional sample data. They describe the intended experience; the current Alpha interface, features and layout may differ. Values shown are not performance benchmarks.
+> **All screenshots below are captured directly from the real Windows desktop client** (Tauri 2 + Edge WebView2 connected to the real Rust backend), not AI-generated interface concepts. Dark appearance, 1440×900 viewport. Captured from a local build; Alpha features and layout evolve, so refer to the latest Release for packaged details.
 
-### Visual collection editor
+### AI collection workbench
 
-![Seitti interface concept showing a sample book catalog, selected fields, workflow steps and a preview table](docs/feature-illustrations/visual-editor.png)
+![Real screenshot of the Seitti AI collection workbench](docs/screenshots/ai-workbench.png)
 
-Inspect a sample page, choose fields and review a preview in one visual workspace.
+Describe a collection task in natural language or paste a URL / cURL in a new conversation, with skill, permission and model selection, plus project and session history in the sidebar.
 
-### Code tasks and workflow canvas
+### Template center and parameterized tasks
 
-![Seitti workflow canvas concept showing a six-step document processing diagram and selected-node details](docs/feature-illustrations/code-canvas.png)
+![Real screenshot of the template center](docs/screenshots/template-center.png)
 
-Read the structure of an existing workflow through clearly labelled steps and a selected-node inspector.
+Built-in site templates (1,994 in this build) filterable by industry and engine (Scrapy static, Playwright dynamic rendering, or auto routing). Inspect fields and parameters in template detail, then click “立即使用” (Use now) to create an editable task:
 
-### Task center and data center
+![Real screenshot of template parameters and detail](docs/screenshots/template-detail.png)
 
-![Seitti task center and data center concept showing local task statuses, batch selection and example table rows](docs/feature-illustrations/task-and-data-center.png)
+### Task center and run monitoring
 
-Organize tasks and review local results, including batch selection and export-related controls.
+![Real screenshot of the task center](docs/screenshots/task-center.png)
 
-### AI assistance, extensions and project knowledge
+Four tabs — Task overview, Scheduled tasks, Collected data, and Run monitoring — with status breakdowns, host resource usage, grouping filters and task cards (cards shown are sample tasks created in an isolated workspace and not executed).
 
-![Seitti AI assistance concept with a fictional table summary, local project knowledge and illustrative extension cards](docs/feature-illustrations/ai-and-extensions.png)
+### Extensions: MCP and Skills markets
 
-Review a draft with local project context. Extension cards are illustrative and not a verified installation catalog.
+![Real screenshot of the MCP market in Extensions](docs/screenshots/extensions-market.png)
+
+Browse and filter MCP servers and skills by category and source, and manage installations. Market entries shown come from bundled historical snapshots (labelled in-app); verify sources before installing.
+
+### Resource directory and local tools
+
+![Real screenshot of the resource directory](docs/screenshots/resources-directory.png)
+
+Curated site directory across collection frameworks, browser automation, HTTP clients and reverse-engineering tooling, alongside a purely local JSON formatter/converter toolbox:
+
+![Real screenshot of local JSON formatting in the toolbox](docs/screenshots/tools-json.png)
 
 ## Getting started
 

@@ -74,33 +74,43 @@ Seitti 希望将这些环节集中在一个桌面工作台中。无论是可视�
 
 上述工作区已在 Alpha 源码中体现。部分高级功能与外部集成仍待开发、验收。
 
-## 核心功能配图
+## 界面实拍（真实客户端截图）
 
-> **以下为 AI 生成的精修界面示意，不是发布版真实截图。** 使用虚构样本数据展示产品方向；当前 Alpha 版本的功能、界面与布局可能有所不同。图中指标不代表真实性能测试结果。
+> **以下均为真实桌面客户端实拍截图**，直接截取 Windows 桌面程序（Tauri 2 + Edge WebView2，连接真实 Rust 后端），非 AI 生成的界面示意图。界面为深色外观，视口 1440×900。截图取自本地构建版本（Alpha 版本功能与布局持续演进，具体以最新 Release 为准）。
 
-### 可视化采集编辑器
+### AI 采集工作台
 
-![Seitti 可视化编辑器示意：示例书籍目录、字段点选、流程步骤与数据预览表](docs/feature-illustrations/visual-editor.png)
+![Seitti AI 采集工作台首页真实截图](docs/screenshots/ai-workbench.png)
 
-在同一工作台中检查示例页面、选择字段并查看预览。
+「新建对话」一句话描述采集需求、粘贴网址或 cURL，支持挂载技能与选择模型；左侧管理项目、置顶会话与历史会话。
 
-### 代码任务与无限画布
+### 模板中心与参数化建任务
 
-![Seitti 无限画布示意：六步文档处理流程及选中节点详情](docs/feature-illustrations/code-canvas.png)
+![模板中心真实截图](docs/screenshots/template-center.png)
 
-通过清晰的节点标签与详情面板理解已有工作流的结构。
+内置 **1,994** 个站点采集模板，支持按行业与采集方式（Scrapy 静态采集 / Playwright 动态渲染 / 自动路由）筛选。在模板详情中查看字段与参数说明，填写参数后点击「立即使用」生成可编辑任务：
 
-### 任务中心与数据中心
+![模板详情与参数输入真实截图](docs/screenshots/template-detail.png)
 
-![Seitti 任务中心和数据中心示意：本地任务状态、批次选择、示例数据表](docs/feature-illustrations/task-and-data-center.png)
+### 任务中心与运行监控
 
-统一组织任务、查看本地结果，支持批次选择及导出相关操作。
+![任务中心真实截图](docs/screenshots/task-center.png)
 
-### AI 助手、扩展与项目知识
+任务中心集成**任务概览、定时任务、采集数据、运行监控**四个页签，展示任务状态环、主机资源占用、分组筛选与任务运行卡片（图中为本地隔离工作区中创建的示例任务，未运行）。
 
-![Seitti AI 助手示意：虚构表格摘要、本地项目知识和示例扩展卡片](docs/feature-illustrations/ai-and-extensions.png)
+### 扩展中心：MCP 市场与技能市场
 
-结合本地项目上下文审查草稿。扩展卡片用于说明界面方向，并非已验证的安装目录。
+![扩展中心 MCP 市场真实截图](docs/screenshots/extensions-market.png)
+
+浏览 MCP 服务与技能市场、按分类和来源筛选并管理安装。图中市场条目来自本地历史快照（界面内已标注核验状态），安装前请核对来源。
+
+### 资料速查与本地采集工具箱
+
+![资料速查真实截图](docs/screenshots/resources-directory.png)
+
+内置采集框架、浏览器自动化、HTTP 请求、逆向与反检测等分类的真实站点目录；采集工具箱提供纯本地的 JSON 格式化、压缩与转换：
+
+![采集工具箱真实截图](docs/screenshots/tools-json.png)
 
 <a name="getting-started"></a>
 
