@@ -49,24 +49,24 @@ Data stays in a local workspace and SQLite database; network access only happens
 
 <a name="compare"></a>
 
-## Desktop scraper comparison
+## Competitor comparison
 
-All compared tools are desktop scraping applications (not code libraries or pure API services). Seitti's edge: **fully open-source and free, no accounts or quota walls, 100% local execution, zero-token batch runs, and a desktop workbench with built-in local API/MCP**.
+Covers **desktop scrapers** (Octoparse, Houyi, ParseHub, WebHarvy, EasySpider), **general RPA** (Yingdao), and **scraping services/tools** (Firecrawl). Seitti's edge: open-source free with no quotas, offline-ready without login, shortest startup path, browserless HTTP scraping, and a desktop workbench with built-in local HTTP API/CLI/MCP.
 
-| Dimension | **Seitti** | Octoparse | ParseHub | WebHarvy | EasySpider |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **License & price** | AGPL-3.0, completely free | Closed; $19–$299/mo | Closed; $189–$599/mo | Closed; $99 one-time (1 yr updates) | AGPL-3.0, free & open |
-| **Free usability** | No task, row, or schedule caps | 10 tasks, 2,000 template rows/mo, etc. | 200 pages/run, 5 public projects | 15-day trial only | Unmetered |
-| **Runs where** | On your machine | Local (cloud is paid tier) | **ParseHub cloud servers** | On your machine | On your machine |
-| **Execution speed** | Direct HTTP concurrency; controllable browser concurrency | 2 local runs free; paid 3× boost | Cloud-throttled: free ~200 pages in 40 min, queued | Local embedded browser, no cloud throttle | Browser automation step-by-step |
-| **Scheduling** | Built-in scheduler, unlimited concurrency | Unlimited local runs from Standard | Scheduling from $189/mo | Local task configs & exports | CLI execution for embedding |
-| **Data privacy** | Local SQLite, no accounts/telemetry | Local tasks local; cloud needs account | Data on vendor servers; free projects public | Local storage; online license activation | Local task folders |
-| **AI cost** | AI drafts flows; zero-token batch runs | AI assistant / Browser Use uses credits | Mostly visual rule workflows | Local/cloud LLM extraction supported | Rule-based workflows |
-| **Templates & code** | 1,994 templates + picker + Python import + canvas | Template gallery + rule editor (plan-gated) | Point-and-click rules, no code import | Point-and-click, strong DB/file export | Visual flows + sample task import |
-| **Integrations** | Built-in local HTTP API (OpenAPI), CLI, MCP | MCP/API counts against plan rows/credits | REST API & scheduling require paid plan | File & database exports | CLI calls |
-| **Desktop OS** | Windows 10/11 x64 | Windows / macOS | Windows / macOS / Linux | Windows only | Windows / macOS / Linux |
+| Dimension | **Seitti** | Octoparse | Houyi | Yingdao RPA | Firecrawl | ParseHub | WebHarvy | EasySpider |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Type** | OSS desktop workbench | Commercial scraper | Commercial scraper | General RPA | Scraping API/CLI | Desktop builder, cloud run | Paid desktop scraper | OSS desktop scraper |
+| **Price** | Free (AGPL-3.0) | $19–$299/mo | From ¥89/mo (free tier) | Closed (free non-commercial) | Cloud from $19/mo | $189–$599/mo | $99 one-time (1 yr updates) | Free (AGPL-3.0) |
+| **Free limits** | No task/row caps | 10 tasks, 2,000 rows/mo | 100 tasks, 1 device online | Monthly renewal, no API | 1,000 credits/mo | 200 pages/run, public | 15-day trial | None |
+| **App launch speed** | Instant portable open, no login | Login to load plan | Login + cloud task sync | Login + load Studio/Robot | No desktop app (CLI instant) | Client login & project sync | Fast local open, no login | Direct open, no login |
+| **Runtime speed** | Browserless HTTP; light Rust core | Embedded browser, plan-gated concurrency | Chrome-engine driven, concurrent | Step-by-step UI driving overhead | Cloud rendering, zero local load | Cloud rendering offloads local | Local embedded browser | Browser automation steps |
+| **Execution speed** | Self-controlled concurrency, unmetered | 2 local runs free; 3× paid boost | 3 boost engines free (up to 10× claimed) | Page-paced; multi-robot needs Enterprise | Cloud browsers 2–100, 10/min+ | Free ~5 pages/min, queued | Local runs, no cloud throttle | Bounded by browser resources |
+| **Data & account** | No account, local SQLite | Account-tied plan | Mandatory account, cloud task sync | Mandatory account | Key for Cloud API | Vendor cloud; public free projects | Local, online activation | Local folders |
+| **AI cost** | Zero tokens on batch runs | AI credits/quotas | Built-in smart detection | AI points (100 pts = ¥1) | Extra credits for LLM | Rule-based | Optional local/cloud LLM | Rule-based |
+| **Templates & code** | 1,994 templates + Python import | Template gallery (plan-gated) | Smart detect + flowchart | App market (limits on shared) | Markdown/JSON output | Point-click only | Point-click, strong export | Sample import |
+| **API & schedule** | Free local HTTP API/CLI/MCP + cron | Tier-gated API/MCP | 1-min min cron + API/Webhook | Full API Enterprise only | API/MCP core | From $189/mo | File/DB exports | CLI |
 
-> Sources (checked 2027-01): [Octoparse pricing](https://www.octoparse.com/pricing) & [plan limits](https://helpcenter.octoparse.com/en/articles/6471103-compare-all-octoparse-plans), [ParseHub pricing](https://www.parsehub.com/pricing), [WebHarvy site](https://www.webharvy.com/index.html) & [purchase](https://www.webharvy.com/buy-fs.html), [EasySpider GitHub](https://github.com/NaiboWang/EasySpider). Seitti is currently Alpha, officially packaged for Windows x64.
+> Sources (checked 2027-01): [Octoparse](https://www.octoparse.com/pricing) & [limits](https://helpcenter.octoparse.com/en/articles/6471103-compare-all-octoparse-plans), [Houyi pricing](https://www.houyicaiji.com/?type=pricing), [Yingdao plans](https://www.yingdao.com/buy/) & [AI quota](https://www.yingdao.com/yddoc/rpa/zh-CN/981491111123689472), [Firecrawl](https://www.firecrawl.dev/pricing), [ParseHub](https://www.parsehub.com/pricing), [WebHarvy](https://www.webharvy.com/buy-fs.html), [EasySpider](https://github.com/NaiboWang/EasySpider). Houyi's "10×" is vendor-claimed; app launch speed is compared by startup chain (login/cloud-sync/runtime loading vs instant open), not a fixed ms benchmark. Seitti is Alpha, packaged for Windows x64.
 
 <a name="screenshots"></a>
 

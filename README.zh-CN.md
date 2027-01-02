@@ -49,24 +49,24 @@
 
 <a name="compare"></a>
 
-## 桌面采集软件对比
+## 竞品对比
 
-以上对比对象均为独立桌面采集客户端（不含代码框架与纯 API 服务）。Seitti 的核心差异：**全开源免费、无账号与额度墙、纯本地执行、批量采集不消耗 Token，且同时提供桌面工作台与本机 API/MCP**。
+对比对象覆盖**桌面采集软件**（八爪鱼、后羿、ParseHub、WebHarvy、EasySpider）、**通用 RPA**（影刀）与**抓取服务/工具**（Firecrawl）。Seitti 的核心优势是：全开源免费无额度墙、免登录纯本地运行、冷启动链路最短、静态采集免开浏览器，且桌面工作台与本机 HTTP API/CLI/MCP 一体。
 
-| 维度 | **Seitti** | 八爪鱼 Octoparse | ParseHub | WebHarvy | EasySpider |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **授权与价格** | AGPL-3.0，完全免费 | 闭源；付费 $19–$299/月 | 闭源；付费 $189–$599/月 | 闭源；买断 $99（含 1 年更新） | AGPL-3.0，免费开源 |
-| **免费可用性** | 无任务数、行数、定时限制 | 限 10 任务、模板 2,000 行/月等 | 200 页/次、5 个公开项目 | 仅 15 天试用 | 无额度限制 |
-| **运行位置** | 本机直跑 | 本机（云端另属付费能力） | **ParseHub 云服务器** | 本机 | 本机 |
-| **执行速度** | HTTP 直连并发；动态并发自控 | 免费本地并发 2；付费有 3× 加速 | 云端限速排队：免费约 40 分钟跑 200 页 | 本机内嵌浏览器直跑，无云端限速 | 浏览器自动化逐页执行 |
-| **定时与并发** | 内置定时调度，并发自控 | Standard 起本地并发不限 | 定时调度需 $189/月起 | 以本机任务配置与导出为主 | 支持命令行独立运行嵌入 |
-| **数据隐私** | 纯本地 SQLite，无账号遥测 | 本地任务本机存，云能力绑账号 | 结果存厂商云端，免费项目公开 | 本机存储，授权需联网激活 | 本地任务文件夹 |
-| **AI 成本** | AI 生成流程，批量运行零 Token | AI 助手/Browser Use 按积分额度 | 传统点选规则为主 | 支持本地/云端 LLM 抽取 | 规则流程为主 |
-| **模板与代码** | 1,994 模板+点选+Python 导入+画布 | 模板库+规则编辑（受套餐约束） | 点选规则配置，无代码工程导入 | 点选配置，强在文件/数据库导出 | 可视化流程+示例任务导入 |
-| **接口集成** | 内置本机 HTTP API（OpenAPI）/CLI/MCP | MCP/API 计入套餐行数与积分 | REST API 与定时需付费档 | 以文件与数据库导出为主 | 命令行调用为主 |
-| **桌面平台** | Windows 10/11 x64 | Windows / macOS | Windows / macOS / Linux | 仅 Windows | Windows / macOS / Linux |
+| 维度 | **Seitti** | 八爪鱼 | 后羿采集器 | 影刀 RPA | Firecrawl | ParseHub | WebHarvy | EasySpider |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **类型** | 开源桌面工作台 | 商业采集器 | 商业采集器 | 通用 RPA | 抓取 API/CLI | 桌面设计云跑 | 买断桌面采集 | 开源采集器 |
+| **授权价格** | 免费 AGPL-3.0 | $19–$299/月 | ¥89/月起（含免费版） | 闭源订阅（社区免费非商用） | 云 $19/月起（核心开源） | $189–$599/月 | 买断 $99（1 年更新） | 免费 AGPL-3.0 |
+| **免费限制** | 无任务/行数限制 | 10 任务、2,000 行/月 | 100 任务、1 台在线（导出不限） | 每月续期、无 API | 1,000 credits/月 | 200 页/次、公开项目 | 15 天试用 | 无限制 |
+| **应用打开速度** | 便携直开、免登录无同步 | 需登录账号加载套餐 | 需登录并同步云端任务 | 登录并加载设计器/引擎 | 无桌面端（CLI 即起） | 客户端登录同步项目 | 免登录轻量直开 | 免登录直接打开 |
+| **运行速度** | HTTP 免开浏览器；Rust 调度轻 | 内嵌浏览器跑，并发受档位限 | Chrome 内核驱动，多任务并发 | 逐指令驱动浏览器，模拟开销大 | 云端渲染处理，本地零占用 | 云端渲染，本机只占设计器 | 内嵌浏览器本机直跑 | 浏览器流程逐步执行 |
+| **执行速度** | 本机并发自控，无限速配额 | 免费并发 2；付费 3× 加速 | 免费 3 加速引擎（标称最高 10×） | 受页面响应节奏限，多机并发需企业版 | 云并发 2–100，限速 10/分起 | 免费限速约 5 页/分，超出排队 | 本机直跑，无云端限速 | 本机并发受浏览器资源限 |
+| **数据与账号** | 无账号，纯本地 SQLite | 绑账号，云功能走云端 | 强制登录，任务配置存云端 | 强制登录 | 云 API 需 Key | 存云端，免费项目公开 | 本地存，激活需联网 | 纯本地文件夹 |
+| **AI 成本** | AI 生成后批量零 Token | AI 按积分/额度 | 智能识别规则，不按 Token | AI 按积分（100 积分=1 元） | LLM 抽取另扣 credits | 传统点选规则 | 可选本地/云 LLM | 规则流程为主 |
+| **模板与代码** | 1,994 模板+Python 导入+画布 | 模板库（限套餐） | 智能识别+流程图自建 | 应用市场（部分限时长） | Markdown/JSON 输出 | 点选规则无代码导入 | 点选配置强导出 | 示例导入无市场 |
+| **接口调度** | 定时+本机 API/CLI/MCP 免费 | 定时/API/MCP 按档收费 | 定时最小 1 分钟+API/Webhook | 完整 API 仅企业版 | API/MCP 为核心 | 定时与 API 需 $189/月起 | 文件/数据库导出为主 | 命令行执行 |
 
-> 数据来源（2027-01 核对）：[Octoparse 定价](https://www.octoparse.com/pricing)与[套餐对比](https://helpcenter.octoparse.com/en/articles/6471103-compare-all-octoparse-plans)、[ParseHub 定价](https://www.parsehub.com/pricing)、[WebHarvy 官网](https://www.webharvy.com/index.html)与[购买页](https://www.webharvy.com/buy-fs.html)、[EasySpider GitHub](https://github.com/NaiboWang/EasySpider)。Seitti 当前为 Alpha 阶段，官方仅提供 Windows x64 包。
+> 来源（2027-01 核对）：[八爪鱼定价](https://www.octoparse.com/pricing)与[套餐限制](https://helpcenter.octoparse.com/en/articles/6471103-compare-all-octoparse-plans)、[后羿定价](https://www.houyicaiji.com/?type=pricing)、[影刀版本说明](https://www.yingdao.com/buy/)与[AI 额度](https://www.yingdao.com/yddoc/rpa/zh-CN/981491111123689472)、[Firecrawl 定价](https://www.firecrawl.dev/pricing)、[ParseHub 定价](https://www.parsehub.com/pricing)、[WebHarvy](https://www.webharvy.com/buy-fs.html)、[EasySpider](https://github.com/NaiboWang/EasySpider)。注：后羿“10× 加速”为厂商标称；「应用打开速度」按启动链路（免登录直开 vs 登录/云同步/加载运行时）客观对比，未做固定毫秒基准。Seitti 为 Alpha 阶段，官方仅发 Windows x64 包。
 
 <a name="screenshots"></a>
 
