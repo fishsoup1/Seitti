@@ -59,8 +59,8 @@
 | **价格（国内版优先）** | 免费 AGPL-3.0 | 个人 ¥79/月（年付 ¥599）；团队 ¥359/月 | 专业版 ¥89/月（年付 ¥699） | 创业版 ¥499/月；企业 ¥59,800/5 账号/年 | Local 免费开源；Cloud Hobby $19/月 | Standard $189/月 | 买断 $99（1 年更新） | 免费 AGPL-3.0 |
 | **免费版/试用限制** | 无任务/行数/额度限制 | 100 任务、本地并发 2、手动导出 5 万条/月 | 100 任务、1 台在线，导出不限 | 社区版限个人非商用、每月续期 | Local 无云端配额；Cloud 1,000 credits/月 | 200 页/次、5 个公开项目 | 15 天试用 | 无限制 |
 | **应用打开速度**（冷启动窗口可见） | **1.44 s**（1.34–1.60 s，完整本地工作台），DOM 1.51 s | **6.68 s**（5.94–6.78 s），DOM 6.68 s | **8.60 s**（3.31–9.67 s） | **7.85 s**（7.76–8.49 s） | 纯 CLI 无 GUI；进程启动实测 **43 ms** | **0.99 s**（0.88–1.00 s，未登录登录壳窗口） | **15.01 s**（14.54–22.32 s，含启动联网检查） | **2.75 s**（2.74–2.95 s），DOM 3.25 s |
-| **运行速度**（内部采集耗时；空闲内存） | 单任务 10 页内部采集 **5.60 s**（并发 10 关自动限速）/ **7.75 s**（默认自动限速）；静态免浏览器；空闲 **677 MB** | 自报采集 **36–37 s**；空闲 **726 MB** | 未测执行；空闲 **748 MB** | 脚本内部 **0.77 s**（热运行）；空闲 **674 MB** | 抓取子进程 **2.87 s**；纯本地运行 | 未测执行（云端执行）；空闲 **548 MB** | 未测执行；内嵌浏览器空闲 **约 1.4 GB** | 引擎内部 **16.57 s**；空闲 **432 MB** |
-| **执行速度**（10 页采集+清洗+导出） | **6.59 s**（单任务 10 URL 单进程，并发 10）；默认参数 **8.69 s** | **49.37 s**（GUI 本地采集+导出） | 未实测（免费版强制登录） | **1.17 s**（Python 积木热运行口径） | **3.05 s**（Local CLI 10 并发） | 未实测（强制登录，云端执行） | 未实测（仅测冷启动） | **35.12 s**（无 GUI 执行器） |
+| **运行速度**（内部采集耗时；空闲内存） | 原生 Rust 引擎 10 页内部采集 **1.03 s**（含 robots 预检）；Scrapy 路径 **5.60 s** / 默认 **7.75 s**；静态免浏览器；空闲 **677 MB** | 自报采集 **36–37 s**；空闲 **726 MB** | 未测执行；空闲 **748 MB** | 脚本内部 **0.77 s**（热运行）；空闲 **674 MB** | 抓取子进程 **2.87 s**；纯本地运行 | 未测执行（云端执行）；空闲 **548 MB** | 未测执行；内嵌浏览器空闲 **约 1.4 GB** | 引擎内部 **16.57 s**；空闲 **432 MB** |
+| **执行速度**（10 页采集+清洗+导出） | **1.30 s**（原生 Rust 引擎 `--engine native`，冷启动 CLI）；常驻 HTTP **0.93 s**；Scrapy 路径 **6.59 s** | **49.37 s**（GUI 本地采集+导出） | 未实测（免费版强制登录） | **1.17 s**（Python 积木热运行口径） | **3.05 s**（Local CLI 10 并发） | 未实测（强制登录，云端执行） | 未实测（仅测冷启动） | **35.12 s**（无 GUI 执行器） |
 | **账号与数据** | 无账号，仅存本地 SQLite | 需登录；本地任务存本机 | 强制登录，配置加密同步云端 | 强制登录客户端 | Local 纯本地无需 Key；Cloud 需 Key | 存云端，免费项目公开 | 本地存储，激活联网 | 纯本地文件夹 |
 | **AI 成本** | AI 编译流程后执行零 Token | 按额度/套餐 | 智能识别不按 Token | AI 积分制 | Local 自管模型；Cloud LLM 抽取耗 credits | 规则点选，无内置 LLM | 可选本地 Ollama / 云 LLM | 规则流程为主 |
 | **接口与调度** | 本地 HTTP API / CLI / MCP / 定时全免费（API 默认关） | 本地定时个人版起；API/MCP 按档收费 | 定时最小 1 分钟 + API/Webhook | 完整 API 仅企业版 | API / MCP 为核心能力 | 定时与 API 需 Standard 起 | 定时任务 + 文件/数据库导出 | 支持命令行独立执行 |
@@ -74,7 +74,7 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **影刀 RPA** 6.4.22（社区版） | 7.85 s | **1.17 s**（1.08–1.23 s，3 轮） | 6.6 ms | 3 轮均 100/100 唯一 | 设计器内「插入代码段(Python)」积木（urllib 10 线程）点运行→原生 CSV 落盘；本地运行时已热启动 |
 | **Firecrawl Local** v0.1.1 | 纯 CLI 43 ms 启动 | **3.05 s**（2.66–7.43 s，5 轮） | 180.5 ms | 5 轮均 100/100 唯一 | CLI 子进程启动→`--format rawHtml --concurrency 10 --browser never` 抓取→解析清洗导出 CSV |
-| **Seitti**（`opensilk-cli.exe run`） | **1.44 s**（GUI） | **6.59 s**（6.38–6.79 s，5 轮）；默认参数 **8.69 s**（8.38–8.80 s） | 5.0 ms | 5 轮均 100/100 唯一 | 单个官方任务含 10 个 `URLList` 起始 URL→1 个 Scrapy 工作进程并发抓取→`run-results` 读回→统一清洗导出 CSV（含 CLI 冷启动与 SQLite 入库） |
+| **Seitti**（原生 Rust 引擎 `--engine native`） | **1.44 s**（GUI）；原生 CLI 纯命令行无窗口 | **1.30 s**（1.15–1.46 s，7 轮） | 4.0 ms | 7 轮均 100/100 唯一 | 每轮新起 `opensilk-cli run`（10 个 `URLList` 起始 URL）→ Rust 进程内并发抓取（reqwest + scraper，含 robots 预检）→ 官方 SQLite 入库 → 新进程 `run-results` 读回（87 ms）→ 统一清洗导出 CSV |
 | **EasySpider** 0.6.5 | 2.75 s（GUI） | **35.12 s**（33.34–38.29 s，3 轮） | 8.0 ms | 3 轮均 100/100 唯一 | 官方无 GUI 执行器进程启动→浏览器自动化采集并导出原生 CSV→外部统一清洗 |
 | **八爪鱼国内版** 10.2.1（免费版） | 6.68 s（GUI） | **49.37 s**（47.02–50.54 s，3 轮） | 3.1 ms | 3 轮原生均 100 条、0 重复 | 任务列表点本地启动→内置浏览器采集（自报 36–37 s）→GUI 导出原生 CSV→外部统一清洗 |
 | **后羿采集器** / **ParseHub** / **WebHarvy** | 8.60 s / 0.99 s / 15.01 s | 未同测全流程 | — | — | 后羿与 ParseHub 免费版强制账号登录，未代输用户凭据；WebHarvy 试用版仅测冷启动 |
@@ -82,7 +82,7 @@
 读表注意（口径差异如实说明）：
 
 - **影刀 1.17 s 是 Python 代码积木热运行口径**（复用已启动的 Python 运行时跑裸 `urllib` 10 线程、无框架冷导入与 robots 预检，内部 0.77 s），不是可视化浏览器点选组件口径；**ParseHub 0.99 s 只是未登录登录壳窗口可见**（项目与任务在登录后从云端拉取，采集在云端执行），Seitti 1.44 s 则是含本地 Rust 服务、SQLite 与模板库加载的完整工作台窗口可见；**Seitti / Firecrawl / EasySpider 包含各自进程冷启动与框架初始化开销**；**八爪鱼**含 GUI 启动与导出窗口操作。不同实现方式的真实落地耗时差异很大，因此不做“几倍领先”式换算。
-- **Seitti 为何是这个数字（真实拆解，不回避短板）**：静态采集执行器是每次运行新拉起一个 Python 子进程跑 Scrapy（非纯 Rust HTTP 栈、无常驻 Python 进程池），仅冷导入 `scrapy + curl_cffi + twisted + lxml + parsel` 实测就要 **2.99 s**（裸 Python 0.19 s），约占全流程近半；默认 `autoThrottle` 还会按延迟压低实际并发（默认内部采集 7.75 s，关掉后 5.60 s）。Rust 宿主本身不慢：本地 HTTP 服务 `serve` 启动就绪实测 **0.57 s**、结果读取 0.12 s、清洗写 CSV **5 ms**。早期把 10 页拆成 10 个独立 CLI 进程×10 个独立工作区跑出的 18.14 s 属于多进程争抢口径，已弃用，统一改用官方单任务多 URL 口径。因本机 TUN 代理解析 fake-IP，测试使用官方 `--allow-private`（目标 `robots.txt` 返回 404，按规则放行）。
+- **Seitti 原生 Rust 静态引擎（`--engine native`）已消除 Python 冷导入与每次拉起 Python 子进程的开销**：HTTP（reqwest，Windows 原生 Schannel）、HTML/CSS 抽取（scraper）、robots.txt 预检（404 等其他码按 RFC 9309 放行，401/403 禁抓，遵守 Allow/Disallow）与官方 SQLite 入库全部在 Rust 进程内完成，单二进制 **19.62 MB**、不依赖 Python。同一任务与清洗口径下：内部 10 页采集从 Scrapy 的 **5.60 s**（默认自动限速 7.75 s）降至 **1.03 s**；冷启动 CLI 全流程从 **6.59 s**（默认参数 8.69 s）降至 **1.30 s**（1.148–1.463 s，7 轮中位）；常驻 HTTP `POST /v1/scrape`（`engine: "native"`）热态中位 **0.93 s**（7 轮，含 SQLite 入库与数据直接返回），服务启动就绪 **0.29 s**。当前静态任务传 `--engine native` 启用原生路径，动态交互/浏览器步骤仍走 Scrapy / Playwright。原生路径每轮都做冷进程启动、robots 预检、SQLite 持久化与官方读回，只比影刀热运行裸脚本口径（1.17 s，无 robots 预检与 SQLite 入库）慢 0.13 s。因本机 TUN 代理解析 fake-IP，测试使用 `--allow-private`。
 - 竞品价格与限制来源：[八爪鱼国内套餐](https://www.bazhuayu.com/plan?b)与[功能对比](https://www.bazhuayu.com/docs/zh/product/pricing/plans)、[后羿定价](https://www.houyicaiji.com/?type=pricing)、[影刀版本](https://www.yingdao.com/buy/)与[企业套餐](https://www.yingdao.com/encyclopedia/detail?uuid=987893237067911168)、[Firecrawl](https://www.firecrawl.dev/pricing)、[ParseHub](https://www.parsehub.com/pricing)、[WebHarvy](https://www.webharvy.com/buy-fs.html)、[EasySpider](https://github.com/NaiboWang/EasySpider)。Seitti 为 Alpha 阶段，官方仅发布 Windows x64 包。
 
 <a name="screenshots"></a>
