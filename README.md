@@ -51,21 +51,25 @@ Data stays in a local workspace and SQLite database; network access only happens
 
 ## Comparison
 
-- **No subscriptions, no quotas**: No accounts, paywalls, saved-task limits, or per-row charges. Templates and local scheduling work out of the box.
-- **Data stays on your machine**: No project server or telemetry. Configs, logs, and results live in local `opensilk.sqlite`. Bring your own model key for AI—or skip AI entirely.
-- **AI drafts, deterministic engines run**: AI helps create and debug workflows; batch and scheduled runs execute on Scrapy / Playwright with zero token spend at runtime.
-- **Desktop workbench + local API in one**: Visual selection, templates, and Python imports on one side; a built-in localhost HTTP API (`/v1` with OpenAPI), CLI, and MCP on the other—opt-in, with no Node, Docker, or external database required.
+- **Free, unmetered**: Open source with no accounts, task caps, or row quotas.
+- **Local-only data**: Zero telemetry; everything stays in `opensilk.sqlite`.
+- **Zero-token runtime**: AI drafts/repairs flows; Scrapy / Playwright run batches deterministically.
+- **Built-in local interfaces**: Loopback HTTP API (OpenAPI), CLI, and MCP—opt-in, no external DB.
 
-| Dimension | **Seitti** | Octoparse | Firecrawl | Scrapy / Playwright |
-| :--- | :--- | :--- | :--- | :--- |
-| **Form factor** | Open-source desktop workbench: visual selection + templates + AI + Python projects | Closed-source commercial desktop client: workflows, templates, AI assistant | Developer scraping API / CLI (plus Firecrawl Local CLI); no desktop GUI | Code frameworks only, no GUI |
-| **License & cost** | Fully open source (AGPL-3.0); no plans, task caps, or row quotas | Commercial subscription ($19–$299/mo tiers); free plan caps 10 saved tasks, 2,000 rows/mo for templates/AI/MCP/API, and export limits | Core AGPL open source; Cloud API meters credits per page (~1,000 pages/mo free, paid from $19/mo); LLM/JSON extraction costs extra credits | Open source (BSD / Apache-2.0) |
-| **Data & accounts** | No accounts, telemetry, or vendor server; everything in local `opensilk.sqlite` | Custom desktop tasks run locally; template/AI/API quotas and cloud runs depend on account plans | Cloud API processes data on its servers; full self-host server needs Docker, Redis, PostgreSQL, etc. | Fully local, but storage, dedup, and scheduling are DIY |
-| **AI runtime cost** | AI generates the workflow; deterministic engines run batches with zero token usage | AI assistant, Browser Use, etc. consume quotas or credits | Cloud AI extraction consumes extra credits per page | Integrate and pay an LLM provider yourself |
-| **Templates & code** | 1,994 built-in templates + field picking + import Python projects and code canvas | Template gallery + workflow editor (subject to plan rules) | Outputs LLM-ready Markdown / JSON, not Python scraper project management | No built-in template center; code-based reuse |
-| **Local API / MCP** | Built-in `serve` HTTP server, CLI, and MCP bound to `127.0.0.1` (opt-in) with OpenAPI spec; unmetered | MCP / API calls count against plan rows and credit rules | API / MCP / CLI at the core; cloud metered in credits | Wrap your own web service |
+| Dimension | **Seitti** | Octoparse | Firecrawl | Apify | Scrapy | Playwright |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Type** | Desktop scraping workbench | Commercial desktop app | Scraping API / CLI | Cloud actor platform | Async crawler framework | Browser automation lib |
+| **License** | AGPL-3.0 | Proprietary | Core AGPL-3.0 | Closed platform / OSS SDK | BSD | Apache-2.0 |
+| **Pricing** | Free | $19–$299/mo subscriptions | Per-page credits, from $19/mo | CU $0.13–$0.20 per GB·h | Free | Free |
+| **Free tier** | Unlimited tasks & rows | 10 tasks; 2,000 template/AI rows/mo | 1,000 credits/mo | $5 usage/mo hard cap | Unlimited | Unlimited |
+| **Static speed** | Direct HTTP concurrency, no cloud queue | Local concurrency 2 on free; 3× boost paid | Cloud browsers 2–100; rate limits 10/min up | Cloud runs 5–256, billed by RAM | Pure async HTTP, top throughput | Browser overhead on static pages |
+| **Dynamic speed** | Local Playwright concurrency you control | Unlimited local runs from Standard | Rendering uses cloud browser quota | Capped by cloud concurrency & RAM | Not built in; needs driver | Real browser rendering, RAM-bound |
+| **AI cost** | Zero tokens at batch runtime | AI / Browser Use use credits | LLM extraction costs extra credits | Billed by CU time or events | DIY LLM integration | DIY LLM integration |
+| **Data ownership** | Local SQLite, no account | Local tasks local; cloud needs account | Cloud API on its servers | Datasets in Apify cloud by default | Self-managed | Self-managed |
+| **Templates** | 1,994 templates + picker + Python import | Template gallery (plan-gated) | Markdown / JSON output | Actor Store (some paid) | Code reuse | None |
+| **Local API / MCP** | Built in, free, loopback-only | MCP/API counts against plan | Core product (metered in cloud) | Cloud-first APIs | DIY wrapper | DIY wrapper |
 
-> Competitor details checked in 2027-01 against [Octoparse pricing](https://www.octoparse.com/pricing), [Firecrawl GitHub](https://github.com/firecrawl/firecrawl), and [Firecrawl pricing](https://www.firecrawl.dev/pricing); plans and quotas may change. Seitti is currently Alpha, ships official Windows x64 builds only, and does not offer hosted cloud scraping or native macOS/Linux packages.
+> Competitor figures checked 2027-01: [Octoparse pricing](https://www.octoparse.com/pricing) & [plan limits](https://helpcenter.octoparse.com/en/articles/6471103-compare-all-octoparse-plans), [Firecrawl pricing](https://www.firecrawl.dev/pricing) (browser concurrency 2/5/25/50/100; `/scrape` rate limits 10/100/500 per min and up), [Apify pricing](https://apify.com/pricing) (concurrency 5/32/128/256; 1 CU = 1 GB RAM for 1 hour). Real-world speed depends on target rate limits and local hardware, so no fixed multiplier benchmarks are claimed. Seitti is Alpha, officially packaged for Windows x64.
 
 <a name="screenshots"></a>
 

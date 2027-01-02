@@ -51,21 +51,25 @@
 
 ## 与常见方案对比
 
-- **零订阅、零额度**：无账号体系、付费墙、保存任务数上限或采集行数计费，模板与定时调度开箱即用。
-- **数据不出本机**：无项目方服务器、无遥测，配置、日志与结果统一存入本地 `opensilk.sqlite`；AI 使用自己的模型 Key，也可以完全不用 AI。
-- **AI 生成流程，确定性引擎执行**：AI 只负责生成草稿与辅助调试，批量采集和无人值守任务跑在 Scrapy / Playwright 上，运行期不消耗 Token。
-- **桌面工作台 + 本地接口一体**：既能点选、套模板、导入 Python 项目，又能开启内置本机 HTTP API（`/v1` + OpenAPI）、CLI 与 MCP，默认关闭且无需 Node、Docker 或外部数据库。
+- **零成本无配额**：开源免费，无账号、无任务数/行数限制。
+- **数据全留本地**：无遥测，只写本地 `opensilk.sqlite`。
+- **执行不烧 Token**：AI 只生成/修复流程，批量与定时任务由 Scrapy / Playwright 确定性执行。
+- **本机接口开箱即用**：内置回环 HTTP API（OpenAPI）、CLI、MCP，默认关闭，无需外部数据库。
 
-| 对比维度 | **Seitti** | 八爪鱼 Octoparse | Firecrawl | Scrapy / Playwright |
-| :--- | :--- | :--- | :--- | :--- |
-| **形态** | 开源桌面工作台：可视化点选 + 模板 + AI + Python 工程 | 闭源商业桌面客户端：点选、模板、AI 助手 | 面向开发者的抓取 API / CLI（另有 Firecrawl Local 命令行），无桌面 GUI | 代码级框架，无桌面 GUI |
-| **授权与费用** | AGPL-3.0 全开源；无套餐、无任务数与行数额度 | 商业订阅（付费档 $19–$299/月）；免费版限 10 个任务、模板/AI/MCP/API 共 2,000 行/月及单次导出上限 | 核心 AGPL 开源；云 API 按页计 credits（免费约 1,000 页/月，付费 $19/月起），LLM/JSON 抽取额外扣费 | BSD / Apache-2.0 开源免费 |
-| **数据与账号** | 无账号、无遥测、无项目方服务器；数据仅存本地 `opensilk.sqlite` | 本地自建任务可在本机运行；模板/AI/API 额度与云端运行依赖账号套餐 | 云 API 经其云端处理；自托管完整服务端需 Docker、Redis、PostgreSQL 等组件 | 完全本地，但存储、去重、调度需自行实现 |
-| **AI 运行成本** | AI 生成流程后由确定性引擎批量执行，运行期零 Token | AI 助手、Browser Use 等按额度或积分计费 | 云端 AI 抽取按页额外消耗 credits | 需自行接入 LLM 并承担每次调用费用 |
-| **模板与代码协同** | 1,994 个内置模板 + 字段点选 + 导入 Python 采集项目与代码画布 | 模板库 + 流程编辑器（模板与导出受套餐规则约束） | 输出面向 LLM 的 Markdown / JSON，非 Python 爬虫工程管理 | 无内置模板中心，复用靠代码工程 |
-| **本地 API / MCP** | 内置 `serve` 本地服务与 CLI/MCP，仅监听 `127.0.0.1`（opt-in），附 OpenAPI 规范，不按调用量收费 | 提供 MCP / API，调用计入套餐行数与积分规则 | API / MCP / CLI 为核心能力，云端按 credits 计量 | 需自行封装 Web 服务 |
+| 维度 | **Seitti** | 八爪鱼 Octoparse | Firecrawl | Apify | Scrapy | Playwright |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **定位** | 桌面采集工作台 | 商业桌面采集器 | 抓取 API / CLI | 云采集平台（Actors） | 异步爬虫框架 | 浏览器自动化库 |
+| **开源许可** | AGPL-3.0 | 闭源商业 | 核心 AGPL-3.0 | 平台闭源 / SDK 开源 | BSD | Apache-2.0 |
+| **收费模式** | 完全免费 | 订阅 $19–$299/月 | 按页 credits，$19/月起 | 按算力 CU $0.13–$0.20/GB·h | 免费 | 免费 |
+| **免费额度** | 不限任务数与行数 | 10 个任务；模板/AI 2,000 行/月 | 1,000 credits/月 | $5 用量/月（超出即停） | 无限制 | 无限制 |
+| **静态速度** | HTTP 直连并发，无云端排队 | 免费本地并发 2；付费 3× 本地加速 | 云端浏览器并发 2–100，限速 10/分起 | 云端并发 5–256，按内存计费 | 纯异步 HTTP，吞吐上限最高 | 开浏览器跑静态页，开销偏大 |
+| **动态速度** | 本机 Playwright 并发，实例数自控 | Standard 起本地并发不限 | 动态渲染占用云端并发配额 | 云端浏览器并发与总内存受限 | 原生不支持，需外接驱动 | 真实浏览器渲染，吃本机内存 |
+| **AI 成本** | 生成后运行零 Token | AI / Browser Use 按积分额度 | LLM 抽取额外扣 credits | 按 CU 时长或事件计费 | 需自行接入 | 需自行接入 |
+| **数据归属** | 本地 SQLite，无账号 | 本机任务本地跑，云能力绑账号 | 云 API 经其服务器处理 | 默认存 Apify 云端数据集 | 本地自管 | 本地自管 |
+| **模板生态** | 1,994 模板+点选+Python 导入 | 模板库+流程编辑（限套餐） | 输出 Markdown / JSON | Store 现成 Actor（部分另收费） | 纯代码复用 | 无采集模板 |
+| **本地 API/MCP** | 内置免费，仅监听本机 | MCP/API 计入套餐行数 | API/MCP 是核心（云端按量） | 云端 API 成熟 | 需自行封装 | 需自行封装 |
 
-> 竞品信息核对于 2027-01（[Octoparse 定价](https://www.octoparse.com/pricing)、[Firecrawl GitHub](https://github.com/firecrawl/firecrawl) 与 [定价](https://www.firecrawl.dev/pricing)），套餐额度可能调整。Seitti 当前处于 Alpha 阶段，官方构建仅面向 Windows x64，暂不提供云端托管采集或 macOS/Linux 原生安装包。
+> 竞品参数核对于 2027-01：[Octoparse 定价](https://www.octoparse.com/pricing)与[套餐对比](https://helpcenter.octoparse.com/en/articles/6471103-compare-all-octoparse-plans)、[Firecrawl 定价](https://www.firecrawl.dev/pricing)（并发 2/5/25/50/100，`/scrape` 限速 10/100/500 次每分起）、[Apify 定价](https://apify.com/pricing)（并发 5/32/128/256，CU 为 1 GB 内存跑 1 小时）。实际采集速度取决于目标站限流与本机配置，未列固定倍数基准。Seitti 为 Alpha 阶段，官方仅提供 Windows x64 包。
 
 <a name="screenshots"></a>
 
